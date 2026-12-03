@@ -13,3 +13,7 @@ python docs/opentextbook/check_growth.py
 ```
 
 公开归档范围覆盖章节、候选练习、答案与编辑复算。四周保留题继续单独管理。教材公开可读，真实课堂的适用审查、参与选择和成效仍由具体实施方案处理。
+
+## 第二章 · 阿七签名，阿珍验收
+
+[学生章与公开练习](chapter-02.md)从一次车间返工讲到主板回流焊。教师可另开[答案与出题复核](chapter-02-teacher.md)。[感知理论研究设计与 OpenIRB 审阅](../research/flow-weld-signature.md)记录署名、心流体验和盲评各自的证据。
