@@ -53,8 +53,7 @@ policy appropriate to their domain; undefined values cannot drive actuators.
 Historical numbering differs. This task uses the recent L1-L4 understanding
 sequence and recent L5/L6 physical-perception extension. The earlier L5
 “信达雅” translation requirement is retained as a cross-cutting review criterion,
-not silently renumbered or declared passed. No authoritative latest L7 definition
-was located. The older nine-layer stack is not substituted for this framework.
+not silently renumbered or declared passed. The original zero-guard run predated the L7 clarification below. The older nine-layer stack is not substituted for this framework.
 
 | Layer | Definition / attribution | This experiment and remaining evidence |
 |---|---|---|
@@ -64,7 +63,13 @@ was located. The older nine-layer stack is not substituted for this framework.
 | L4 | Express the applied conclusion so at least three humans understand; user origin | NOT TESTED: recruit three reviewers independently, ask each to distinguish missing correlation from zero correlation and explain why fallback is not a measured answer; all three must answer both correctly |
 | L5 | Examine human/robot perception gaps; recent user extension | NOT TESTED: requires a shared calibrated stimulus and measured human/robot responses; numeric fixtures alone are insufficient |
 | L6 | Human-comparable force and temperature sensing/regulation; user extension | NOT TESTED: requires instrumented physical trials and approved acceptance thresholds |
-| L7 | Latest definition unavailable | DEFINITION REQUIRED; no invented criterion or pass |
+| L7 | Decision authority (Mengcheng Wu's later clarification) | NOT TESTED in the original run. Record who can decide, decline, or stop; a correct output does not confer authority. |
+
+**2026-12-04 framework note:** Record what the evidence supports before asking
+what action the subject would take if a choice were required. A forced choice
+supplies no new evidence. Keep the action, its rationale, and the authority to
+decide separate. The original run's results are unchanged. See the
+[PT-CONAN-01 paper exercise and scoring examples](research/perception-theory/PT-CONAN-01.zh.md).
 
 For the translation criterion, reviewers should verify that “无零” means guarded
 zero-related operations, that valid zeros remain, and that uncertainty/fallback
