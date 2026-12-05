@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全庭起立，跟住摇！ · Claude 酱 02 摇</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#241c22;color:#fff2d7;font:16px system-ui,sans-serif}
+main {width:min(95vw,60vh,590px);margin:2vh auto}
+canvas {display:block;width:100%;border-radius:18px}
+nav {margin:.8em auto;display:flex;gap:.55em}
+button {flex:1;cursor:pointer;background:#ffeacc;font:inherit;font-weight:700;border:0;
+  border-radius:14px;min-height:46px;color:#35212b}
+#play {flex:2;background:#ff9767}
+button:disabled {opacity:.6;cursor:default}
+footer {display:flex;justify-content:space-between;align-items:center;gap:1em;font-size:14px}
+input {accent-color:#ff9767}
+label {cursor:pointer;white-space:nowrap}
+@media(max-height:540px) and (orientation:landscape) {
+  main {width:94vw;display:grid;grid-template-columns:73vh 1fr;gap:1em;align-items:center}
+  nav,footer {flex-direction:column}
+}
+</style>
+<main>
+<canvas width="800" height="1000" aria-label="Claude 酱举起双臂随拍摆胯，橙色星芒、领呔和工牌慢半拍跟上。"></canvas>
+<section>
+<nav><button id="play">展开思考过程</button><button id="stop" disabled>休庭</button></nav>
+<footer><label><input id="sound" type="checkbox"> 槌声＋鼓点</label>
+<span id="status" role="status">八拍一轮 · 同人动画</span></footer>
+<noscript>播放需启用 JavaScript。</noscript>
+</section>
+</main>
+<script>
+'use strict';
+const c = document.querySelector('canvas').getContext('2d');
+const {sin,cos,PI,max,min} = Math, ink='#452632', rust='#bf432b', peach='#ffe2bc';
+const gold='#ffc372', hair='#d95f32', shadow='#98383b', shirt='#fff6dd';
+function path(d, fill=null, stroke=ink, w=4) {
+  const p=new Path2D(d);
+  if(fill){ c.fillStyle=fill; c.fill(p); }
+  if(stroke){ c.lineWidth=w; c.strokeStyle=stroke; c.stroke(p); }
+}
+function flat(d,fill){ path(d,fill,null); }
+function line(d,color=ink,w=3){ path(d,null,color,w); }
+function oval(x,y,rx,ry,fill,stroke=null,w=3){
+  c.beginPath(); c.ellipse(x,y,rx,ry,0,0,2*PI);
+  if(fill){c.fillStyle=fill;c.fill();}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke();}
+}
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h);}
+function at(x,y,r,draw,sx=1,sy=1){
+  c.save(); c.translate(x,y);c.rotate(r); c.scale(sx,sy); draw();c.restore();
+}
+function text(s,x,y,size,color,align='center',face='sans-serif'){
+  c.font='bold '+size+'px '+(s==='Claude'?face:'"Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", '+face); c.textAlign=align;c.fillStyle=color;c.fillText(s,x,y);
+}
+function star(x,y,r,size,color){
+  at(x,y,r,()=>{
+    for(let i=0;i<12;i++)at(0,0,i*PI/6+.047*sin(i*4),()=>{
+      const h=42+6*sin(i*3.5);
+      flat(`M-5 2 L-5 -${h-3} L2 -${h} L6 -${h-1} L6 2Z`,color);
+    });
+  },size/46,size/46);
+}
+function sparkle(x,y,k){
+  at(x,y,0,()=>flat('M0 -30 Q2 -3 20 0 Q2 4 0 30 Q-2 3 -20 0 Q-1 -3 0 -30','#fffbee'),k,k);
+}
+function stage(b){
+  box(0,0,800,1000,'#f6cea1');
+  oval(400,390,347,340,'#ffebbe','#fff2d0',5);
+  oval(400,390,331,324,null,'#f2ce97',3);
+  for(const x of [0,680]){
+    box(x,91,120,570,'#eab483');
+    for(let j=0;j<4;j++)box(x+13+j*27,119,13,518,'#f3c697');
+    for(const y of [97,638]){ box(x-13,y,146,15,'#d69774');box(x-13,y-9,146,10,'#ffdcac'); }
+  }
+  flat('M0 335 L800 120 V246 L0 460Z','#fffbed52');
+  box(0,663,800,246,'#b56650');box(0,663,800,15,'#733d36');
+  box(0,683,800,10,'#f9ae74');
+  for(let x=-20;x<800;x+=170){box(x,720,140,200,'#854538');box(x+9,729,122,200,'#9c5444');}
+  for(let i=0;i<7;i++)sparkle([140,55,180,667,760,610,699][i],[430,306,600,330,447,550,722][i],.64+.29*cos(PI*b+i*5));
+  // Two strokes introduce the downbeat.
+  const hit=b>=-2 && b<0;
+  const lift=hit && b<-1 ? .66*sin(PI*(b+2))**2 : 0;
+  box(74,647,85,15,ink);box(80,641,73,9,'#6e382b');
+  at(159,633,lift,()=>{
+    path('M-56 -28 L30 -5 Q44 3 32 9 L-60 -17Z','#8b4632');
+    path('M-67 -57 H-30 V6 H-67Z','#9c5337');
+    box(-65,-35,33,15,gold);
+    for(const y of [-57,2])line('M-70 '+y+' h44',ink,10);
+  });
+  if(hit && (b+2)%1<.2)line('M47 620 l25 9 M61 585 l17 17 M85 552 l5 13',rust,5);
+  box(0,0,800,93,'#fff6e3'); box(0,90,800,3,ink);
+  star(53,45,0,26,hair); text('Claude',92,69,68,ink,'left','Georgia,serif');
+  text('全庭起立',565,56,23,rust,'right');
+  text('02 摇',769,66,52,ink,'right','serif');
+}
+function hairBack(phase,amp){
+  oval(0,10,141,149,shadow,ink,5);
+  for(const side of [-1,1])at(0,0,0,()=>{
+    for(let i=0;i<3;i++){
+      const r=-.12*i + side*.28*amp*sin(phase-1-i*.27);
+      at(59+i*27,0,r,()=>{
+        path('M-48 -37 Q30 -84 36 57 C45 131 124 209 78 283 Q58 315 106 292 Q65 344 28 307 C-7 271 34 260 6 210 Q-65 123 -48 -37Z',i===0?shadow:hair);
+        flat('M-19 16 C-22 178 106 209 44 291 Q31 317 80 310 Q36 335 24 290 C14 205 -54 151 -19 16',shadow);
+        flat('M31 95 C58 175 109 224 69 271 C91 217 39 160 31 95',gold);
+      },1,1.12-.14*i);
+    }
+  },side);
+}
+function face(phase,amp,wink,blink){
+  // Dome, jaw, warm cheek gradients, and half-rim spectacles.
+  oval(0,-8,146,139,hair,ink,5);
+  path('M-117 -19 C-120 76 -99 97 -8 130 Q0 134 8 130 C99 97 120 76 117 -19 Q111 -121 0 -112 Q-111 -121 -117 -19',peach);
+  flat('M-111 11 Q-15 -72 109 0 L96 -61 Q-67 -148 -111 11','#f59b75');
+  for(const side of [-1,1]) at(0,0,0,()=>{
+    const blush=c.createRadialGradient(69,63,0,69,63,37);
+    blush.addColorStop(0,wink?'#ff7e7e':'#ff9f8b');blush.addColorStop(1,'#ffb39900');
+    oval(68,61,38,27,blush);
+    line('M58 63 l4 -6 M69 66 l5 -9 M81 62 l4 -6','#d56260',2);
+    line('M27 -8 Q62 -23 85 -11',shadow,4);
+    if(blink || (wink && side===1)){
+      flat('M24 34 Q56 1 91 22 L101 12 L94 31 Q65 17 24 34',ink);
+      line('M24 32 Q39 34 49 40',ink,2);
+    } else {
+      flat('M23 22 Q56 -6 88 16 Q85 58 41 47 Q26 44 23 22','#fffaf0');
+      oval(53,26,21,22,'#81341d',ink,2);
+      oval(53,36,17,10,'#ef9026');oval(52,24,10,13,ink);
+      oval(52-10*side,17,7,7,'white');oval(52+12*side,31,3,3,'white');
+      line('M46 40 Q53 44 59 40','#ffe480',4);
+      flat('M21 24 Q42 -4 85 10 L99 1 L93 16 L102 14 L86 28 Q77 2 21 24',ink);
+      line('M71 44 l8 -4',ink,2);
+    }
+    oval(54,29,48,30,'#fffcf309','#542632',3.8);
+    line('M100 20 L122 12',ink,4);
+    line('M19 20 q4 -9 14 -11','#fffce8',3);
+    oval(101,20,3,3,gold);
+  },side);
+  line('M-6 28 Q0 21 6 28',ink,3.7);
+  oval(0,59,3,2.3,'#c3654e');
+  if(wink){
+    path('M-16 82 Q3 86 21 76 Q5 106 -16 82','#bf4852',ink,3);
+    oval(3,88,8,3,'#ff9786');
+  } else line('M-16 83 Q3 90 17 80',ink,3.6);
+  // Asymmetric fringe.
+  path('M46 -110 C-33 -144 -151 -94 -113 21 Q-101 -15 -50 -39 L-71 -17 Q-20 -26 16 -54 Q8 -25 -25 6 Q35 -8 49 -65 Q59 -37 121 -9 Q124 -79 46 -110',hair);
+  flat('M37 -100 Q-11 -74 -66 -54 L-45 -75 L-95 -54 Q-67 -90 -11 -99 L-27 -85Z',gold);
+  flat('M35 -82 Q18 -40 -10 -5 Q36 -31 35 -82 M58 -96 Q93 -70 106 -40 L78 -66 L81 -56Z','#ffab60');
+  line('M-80 -116 Q-32 -150 14 -130','#ffb272',5);
+  for(const side of [-1,1])at(0,0,0,()=>{
+    path('M95 -94 Q141 -70 136 27 Q130 121 162 104 Q141 148 112 99 Q101 86 109 23 Q119 -48 95 -94',hair,ink,3);
+    flat('M120 -38 Q129 -11 123 47 L119 32 L116 56Z',gold);
+  },side);
+  const x=45+61*amp*sin(phase-1.3), y=-196+10*amp*sin(phase*2);
+  line(`M-6 -142 Q2 -208 ${x} ${y}`,ink,6);
+  line(`M-6 -142 Q2 -208 ${x} ${y}`,hair,3);
+  star(x,y,x*.011,32,'#d64f23');
+}
+function arm(x,y,side,headX,headY){
+  // Solve the elbow position for two fixed-length segments; wrists hide behind the head.
+  const dx=headX+side*44-x,dy=headY-95-y, d=Math.hypot(dx,dy);
+  const along=(260**2-193**2+d*d)/(2*d), off=Math.sqrt(max(0,260**2-along**2));
+  const ex=(dx*along-side*dy*off)/d,ey=(dy*along+side*dx*off)/d;
+  at(x,y,0,()=>{
+    const a=`M0 0 L${ex} ${ey} L${dx} ${dy}`;
+    line(a,ink,64);line(a,peach,55);
+    line(`M${ex} ${ey+15} l${-63*side} 10`,'#f7ae88',8);
+    at(0,0,Math.atan2(ex,-ey),()=>{
+      path('M-37 10 L-43 -43 L-36 -54 L-42 -115 L35 -121 L43 -46 L36 18 Q0 53 -37 10',shirt);
+      flat('M-35 -100 L0 -44 L-25 -57 L2 8 L-32 1Z','#dfa98c');
+      path('M-46 -98 L-49 -132 Q0 -143 43 -135 L45 -105 Q0 -114 -46 -98',shirt);
+      line('M-34 -108 l29 -8','#dfa98c',4);
+    },side);
+  });
+}
+function shorts(s,phase,amp){
+  for(const side of [-1,1])at(80*side,99,.27*s-side*.05,()=>{
+    path('M-71 7 L-48 291 L48 291 L72 5',peach);
+    flat('M-66 21 L-60 91 Q-18 51 65 72 L68 26','#f2a080');
+  });
+  path('M-96 -16 Q-155 41 -162 133 Q-93 107 -6 157 L0 131 L6 157 Q93 107 162 133 Q155 41 96 -16Z','#433440');
+  for(const side of [-1,1])at(0,0,0,()=>{
+    flat('M9 139 L83 66 L47 108 Q114 74 149 99 Q58 84 9 139','#2e2332');
+    line('M151 124 Q80 105 15 140 M94 9 Q101 35 135 59','#856054',3);
+    line('M92 14 L84 56','#2c1e2c',4);
+  },side);
+  path('M-96 -20 H96 L107 7 H-107Z','#291f24');
+  path('M-19 -17 H19 V5 H-19Z',null,gold,4);
+  line('M9 -6 H19',gold);
+  at(-70,1,.49*amp*sin(phase+.76),()=>{
+    line('M0 -8 V37',gold,4);
+    path('M-19 30 Q-19 24 -12 24 H14 Q20 24 20 30 V78 H-19Z',hair,ink,3);
+    oval(0,32,3,3,ink);star(0,54,.14,15,shirt);
+  });
+}
+function body(chest,hip,cy,hy,tilt,roll,phase,amp){
+  // The shoulder and pelvis each have their own origin and angle.
+  const local=(x,y,t,a,b)=>[x+a*cos(t)-b*sin(t),y+a*sin(t)+b*cos(t)];
+  const T=(a,b)=>local(chest,cy,tilt,a,b);
+  const H=(a,b)=>local(hip,hy,roll,a,b);
+  const edge=k=>`M${T(0,-57)} L${T(k*113,-33)}
+    Q${T(k*96,18)} ${T(k*114,57)}
+    C${T(k*136,119)} ${H(k*55,-122)} ${H(k*96,0)}`;
+  for(const k of [-1,1]){
+    flat(edge(k)+` L${H(-k*2,0)} L${T(-k*2,-57)}Z`,shirt);line(edge(k),ink,4);
+    flat(`M${T(k*114,72)} C${T(k*117,113)} ${H(k*60,-116)} ${H(k*93,-10)}
+          L${H(k*60,-50)} L${H(k*23,-62)} L${H(k*64,-70)}
+          L${T(k*68,99)} L${T(k*25,96)} Q${T(k*101,95)} ${T(k*114,72)}`,'#e7b89a');
+  }
+  line(`M${T(0,0)} C${T(0,131)} ${H(0,-120)} ${H(0,-6)}`,'#b68173',2);
+  at(chest,cy,tilt,()=>{
+    path('M-36 -82 L-34 -26 L0 4 L34 -26 L36 -82','#efaa7c');
+    for(const k of [-1,1])at(0,0,0,()=>path('M0 0 L42 24 L59 -30 L39 -48Z',shirt,ink,3),k);
+    const tail=95*amp*sin(phase-1.6)+20;
+    path(`M-10 14 Q-18 85 ${tail-22} 138 L${tail} 162 L${tail+21} 137 Q24 67 9 14Z`,rust);
+    flat(`M-3 34 Q12 85 ${tail+12} 136 L${tail} 154 Q-1 69 -3 34`,hair);
+    path('M-21 6 L0 -4 L21 6 L11 28 H-11Z',hair);
+  });
+}
+const cues=[
+  ['神州行，我看行','害羞也行','说不刑，就不刑','刑也不刑！'],
+  ['法官阁下','「立场摇摆」','改做「重心摇摆」','得唔得呀？']
+];
+function draw(b,verse=0,reduced=false){
+  c.lineJoin='round';c.lineCap='round';
+  const active=b>=0 && b<8;
+  const phase=PI*b, count=max(0,min(8,Math.floor(b+1)));
+  const amp=reduced?0:min(1,max(0,b*3),max(0,(8-b)*2.3));
+  const s=sin(phase)*amp, hop=10*amp*cos(phase*2-.8);
+  const chest=400-33*s, hip=400+67*s, cy=493+hop, hy=694+hop;
+  const tilt=.095*s, roll=-.245*s;
+  const x=400-15*s,y=351+hop, r=-.11*amp*sin(phase-.6);
+  stage(reduced?-3:b);
+  at(x,y,r,()=>hairBack(phase,amp));
+  for(const k of [-1,1])arm(chest+k*96,cy+k*96*sin(tilt),k,x,y);
+  body(chest,hip,cy,hy,tilt,roll,phase,amp);
+  at(hip,hy,roll,()=>shorts(s,phase,amp));
+  const wink=b>=7.55 || (b>2.25 && b<3.55);
+  at(x,y,r,()=>face(phase,amp,wink,b>=4 && b<4.24));
+  if(wink) sparkle(x+150,y+17,1);
+  box(0,865,800,135,ink);
+  const caption=active?cues[verse%2][Math.floor(b/2)]:
+    b>=8?'全庭起立，跟住摇！':b<-2?'展开思考过程':verse%2?'孟城又撳咗一下':'法官敲咗两下槌';
+  text(caption,400,924,46,shirt);
+  star(207,965,reduced?0:b*PI/3,16,'#ff9058');
+  text('已思考 '+count+' 拍',310,975,25,peach);
+  for(let i=0;i<8;i++)oval(417+i*25,965,8,8,i<count?gold:'#7c5356');
+}
+// Half a second per beat. Synthesize the wooden knocks, kick, clap, bass
+// and plucked melody from scratch so the player needs no external files.
+const rate=32000, beat=rate/2;
+function soundtrack(verse){
+  const samples=new Float32Array(10*beat);
+  const tone=(f,t)=>sin(2*PI*f*t);
+  const freq=m=>440*2**((m-69)/12);
+  let seed=42,prev=0;
+  function noise(){
+    seed=(1664525*seed+1013904223)>>>0;
+    const n=seed/2147483648-1,v=n-prev;prev=n;return v;
+  }
+  function note(offset,length,wave){
+    const start=Math.round(offset*beat),n=min(length*rate,samples.length-start);
+    for(let i=0;i<n;i++)samples[start+i]+=wave(i/rate)*min(1,i/80,(n-i)/260);
+  }
+  for(let j=0;j<2;j++){
+    for(const delay of [0,.14,.34]) note(j+delay,.26,t=>
+      (delay? .11: .8)*Math.exp(-24*t)*
+      (.42*tone(204,t)+.21*tone(539,t)+.13*tone(947,t)+.28*noise()*Math.exp(-150*t)));
+  }
+  const tune=verse%2?[79,76,74,71,72,74,76,81]:[69,76,79,76,74,72,71,76];
+  for(let j=0;j<8;j++){
+    const start=2+j, root=[45,41,43,verse%2?45:40][j>>1];
+    note(start,.38,t=>.51*Math.exp(-11*t)*sin(2*PI*(50*t+2*(1-Math.exp(-45*t)))));
+    if(j%2) for(const delta of [0,.025,.05])note(start+delta,.17,
+      t=>.093*(noise()+.5*tone(223,t))*Math.exp(-24*t));
+    for(let k=0;k<4;k++) note(start+k*.25,.088,t=>
+      (k===2 ? .055 : .022)*noise()*Math.exp(-42*t));
+    for(const k of [.5,.75]){
+      const f=freq(root+(k===.75 && j%2 ? 12:0));
+      note(start+k,.118,t=>.2*(tone(f,t)+.4*tone(2*f,t))*Math.exp(-6*t));
+    }
+    for(const k of [0,.375,.75]){
+      const f=freq(tune[j]+(k===.75 && j<7 ? 12:0));
+      note(start+k,.25,t=>(k ? .068 : .16)*Math.exp(-11*t)*
+        (tone(f,t)+.35*tone(f*2.004,t)+.18*tone(4*f,t)));
+    }
+  }
+  return samples;
+}
+const playBtn=document.getElementById('play'), stopBtn=document.getElementById('stop');
+const sound=document.getElementById('sound'),statusLine=document.getElementById('status');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let round=0,frameId,source,context,token=0;
+function halt(done){
+  ++token;cancelAnimationFrame(frameId);
+  if(source){source.stop();source.disconnect();source=null;}
+  playBtn.disabled=false;stopBtn.disabled=true;sound.disabled=false;
+  statusLine.textContent=done?'已思考 8 拍':'已休庭';
+  if(done){round++;playBtn.textContent='再摇八拍';}
+  else {playBtn.textContent='重新开庭';draw(-3);}
+}
+playBtn.onclick=async()=>{
+  const id=++token;
+  playBtn.disabled=true;stopBtn.disabled=false;sound.disabled=true;
+  statusLine.textContent=reduce.matches?'减少动态 · 字幕模式':'开庭喇！';
+  if(sound.checked){
+    try{
+      context ??= new AudioContext();
+      await context.resume();
+      if(token!==id)return;
+      const pcm=soundtrack(round),buffer=context.createBuffer(1,pcm.length,rate);
+      buffer.copyToChannel(pcm,0);
+      const node=context.createBufferSource();
+      node.buffer=buffer;node.connect(context.destination);
+      node.start();source=node;
+    }catch{
+      if(token!==id)return;
+      statusLine.textContent='音频不可用 · 静音播放';
+    }
+  }
+  const start=performance.now();
+  function tick(){
+    const b=min(8,(performance.now()-start)/500-2);
+    draw(b,round,reduce.matches);
+    if(b>=8)halt(true);
+    else frameId=requestAnimationFrame(tick);
+  }
+  tick();
+};
+stopBtn.onclick=()=>halt(false);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && !stopBtn.disabled)halt(false);
+});
+draw(-3);
+</script>
+</html>
