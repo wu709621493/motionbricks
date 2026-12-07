@@ -1,0 +1,98 @@
+{
+  "added": {
+    "delta_percentage_points": 60.0,
+    "english_only": {
+      "recall": 0.4,
+      "unique_roots": 2
+    },
+    "multilingual": {
+      "recall": 1.0,
+      "unique_roots": 5
+    },
+    "reference_roots": 5,
+    "screened_per_arm": 6
+  },
+  "checks": {
+    "added_recall": true,
+    "conflict_null": true,
+    "counterevidence_preserved": true,
+    "cycle_null": true,
+    "duplicate_seed": true,
+    "empty_gold": true,
+    "four_seeds_one_root": true,
+    "independent_control": true,
+    "missing_ref_null": true,
+    "negative_gain_control": true,
+    "no_gain_control": true,
+    "order_invariance": true,
+    "outside_gold": true,
+    "rootless_leaf_null": true,
+    "self_cycle_detected": true,
+    "shared_root": true,
+    "unequal_budget": true,
+    "unverified_link_null": true
+  },
+  "data_type": "synthetic_fixture_only",
+  "independent": {
+    "complete": true,
+    "cycle": false,
+    "missing": [],
+    "root_stances": {
+      "S1": [
+        "support"
+      ],
+      "S2": [
+        "support"
+      ]
+    },
+    "rootless_leaves": [],
+    "seed_count": 2,
+    "seed_to_root_ratio": 1.0,
+    "stance_conflicts": [],
+    "unresolved": []
+  },
+  "null": {
+    "delta_percentage_points": 0.0,
+    "english_only": {
+      "recall": 0.4,
+      "unique_roots": 2
+    },
+    "multilingual": {
+      "recall": 0.4,
+      "unique_roots": 2
+    },
+    "reference_roots": 5,
+    "screened_per_arm": 6
+  },
+  "passed": 18,
+  "repeated": {
+    "complete": true,
+    "cycle": false,
+    "missing": [],
+    "root_stances": {
+      "S1": [
+        "support"
+      ]
+    },
+    "rootless_leaves": [],
+    "seed_count": 4,
+    "seed_to_root_ratio": 4.0,
+    "stance_conflicts": [],
+    "unresolved": []
+  },
+  "study_id": "PT-PYI-CPLA-001",
+  "total": 18,
+  "worse": {
+    "delta_percentage_points": -20.0,
+    "english_only": {
+      "recall": 0.4,
+      "unique_roots": 2
+    },
+    "multilingual": {
+      "recall": 0.2,
+      "unique_roots": 1
+    },
+    "reference_roots": 5,
+    "screened_per_arm": 6
+  }
+}
