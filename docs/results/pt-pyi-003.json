@@ -1,0 +1,62 @@
+{
+  "assertion_groups_passed": 6,
+  "game": {
+    "cumulative": [
+      [
+        30,
+        60,
+        102
+      ],
+      [
+        30,
+        60,
+        105
+      ]
+    ],
+    "damage": [
+      [
+        30,
+        30,
+        42
+      ],
+      [
+        30,
+        30,
+        45
+      ]
+    ],
+    "differing_hp_in_1_to_120": [
+      103,
+      104,
+      105
+    ],
+    "hits_at_100_hp": [
+      3,
+      3
+    ],
+    "relative_total_difference_pct": 2.9412,
+    "totals": [
+      102,
+      105
+    ],
+    "weapon_order": [
+      "Polaris",
+      "Dark Star"
+    ],
+    "zero_means_not_reached_in_three_hits": true
+  },
+  "limitations": [
+    "not production PyIgnite",
+    "no actual game timing, armor, or character stats",
+    "synthetic truth-table counts are not empirical probabilities"
+  ],
+  "numpy_version": "2.3.5",
+  "perception": {
+    "control_without_entitlement": 4,
+    "design_rank_with_intercept": 5,
+    "perceived_ownership_without_autonomy": 4,
+    "perceived_ownership_without_control": 4,
+    "synthetic_state_count": 16
+  },
+  "synthetic_only": true
+}
