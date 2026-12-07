@@ -1,0 +1,25 @@
+{
+  "assertion_groups_passed": 5,
+  "cost": {
+    "auto_break_even_attempt_cost": 1500.0,
+    "auto_expected_cost_equal_attempt_cost": 1111.11,
+    "manual_expected_cost": 1666.67
+  },
+  "design": {
+    "confounded_rank": 2,
+    "crossed_coefficients": [
+      100.0,
+      0.0,
+      12.0
+    ],
+    "crossed_rank": 3,
+    "naive_operator_gap": 12.0
+  },
+  "synthetic_only": true,
+  "variance": {
+    "auto_sd": 4.123106,
+    "biased_auto_rmse": 10.816654,
+    "manual_rmse": 8.774964,
+    "manual_sd": 8.774964
+  }
+}
