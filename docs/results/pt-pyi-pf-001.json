@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "all_correct": true,
+    "block_order": true,
+    "injected_delta": true,
+    "null": true,
+    "reject_empty": true,
+    "reject_invalid_count": true,
+    "reject_missing": true,
+    "reject_nan": true,
+    "reject_noninteger": true,
+    "swap_sign": true
+  },
+  "data_type": "synthetic_fixture_only",
+  "injected": {
+    "blocks": 8,
+    "framed_accuracy": 0.6875,
+    "framed_minus_masked": 0.1875,
+    "masked_accuracy": 0.5
+  },
+  "null": {
+    "blocks": 8,
+    "framed_accuracy": 0.5,
+    "framed_minus_masked": 0.0,
+    "masked_accuracy": 0.5
+  },
+  "passed": 10,
+  "questions_per_block": 4,
+  "study_id": "PT-PYI-PF-001",
+  "total": 10
+}
