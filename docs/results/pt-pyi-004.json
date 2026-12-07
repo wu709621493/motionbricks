@@ -1,0 +1,22 @@
+{
+  "affordance": {
+    "cue_rule_mismatch_states": 2,
+    "false_negative_states": 1,
+    "false_positive_states": 1,
+    "states": 4
+  },
+  "assertion_groups_passed": 7,
+  "cooperative_puzzle": {
+    "display_toggle_invariant": true,
+    "hidden_essential_a_states": 2,
+    "states": 16,
+    "success_states": 4,
+    "visible_noncontributor_a_states": 6
+  },
+  "limitations": [
+    "truth-table counts not empirical probabilities",
+    "fictional puzzle rules stipulated, not inferred",
+    "no human, game-engine or production PyIgnite validation"
+  ],
+  "synthetic_only": true
+}
