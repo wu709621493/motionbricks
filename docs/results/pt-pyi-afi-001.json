@@ -1,0 +1,96 @@
+{
+  "cases": {
+    "access_gap": {
+      "application": {
+        "choice": "small",
+        "net": 5
+      },
+      "model": {
+        "choice": "small",
+        "net": 5
+      }
+    },
+    "frontier_wins": {
+      "application": {
+        "choice": "frontier",
+        "net": 16
+      },
+      "model": {
+        "choice": "frontier",
+        "net": 16
+      }
+    },
+    "no_eligible": {
+      "application": {
+        "choice": "defer",
+        "net": 0
+      },
+      "model": {
+        "choice": "defer",
+        "net": 0
+      }
+    },
+    "no_positive_value": {
+      "application": {
+        "choice": "defer",
+        "net": 0
+      },
+      "model": {
+        "choice": "defer",
+        "net": 0
+      }
+    },
+    "over_budget": {
+      "application": {
+        "choice": "small",
+        "net": 5
+      },
+      "model": {
+        "choice": "small",
+        "net": 5
+      }
+    },
+    "simple": {
+      "application": {
+        "choice": "traditional",
+        "net": 8
+      },
+      "model": {
+        "choice": "frontier",
+        "net": 1
+      }
+    },
+    "small_wins": {
+      "application": {
+        "choice": "small",
+        "net": 9
+      },
+      "model": {
+        "choice": "frontier",
+        "net": 5
+      }
+    },
+    "unsafe_frontier": {
+      "application": {
+        "choice": "small",
+        "net": 5
+      },
+      "model": {
+        "choice": "small",
+        "net": 5
+      }
+    }
+  },
+  "checks": {
+    "access_gap": true,
+    "frontier_wins": true,
+    "no_eligible": true,
+    "no_positive_value": true,
+    "over_budget": true,
+    "simple": true,
+    "small_wins": true,
+    "unsafe_frontier": true
+  },
+  "passed": 8,
+  "synthetic": true
+}
