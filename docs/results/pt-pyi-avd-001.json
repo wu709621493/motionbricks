@@ -1,0 +1,68 @@
+{
+  "study": "PT-PYI-AVD-001",
+  "data_type": "fully synthetic deterministic design, no empirical estimates",
+  "profiles": {
+    "A": 45,
+    "B": 55,
+    "C": 65,
+    "D": 75
+  },
+  "illustrative_weights": {
+    "dress": 6,
+    "degree_label": 5,
+    "accent_label": 4,
+    "meeting_room": 3,
+    "odor": 2
+  },
+  "row_count": 128,
+  "modes": {
+    "decoupled": {
+      "cue_marginal_gaps": {
+        "dress": 0,
+        "degree_label": 0,
+        "accent_label": 0,
+        "meeting_room": 0,
+        "odor": 0
+      },
+      "within_profile_spans": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "strict_rank_reversals": 0,
+      "ties": 0,
+      "ordered_cross_profile_pairs": 6144,
+      "profile_means": {
+        "A": 45,
+        "B": 55,
+        "C": 65,
+        "D": 75
+      }
+    },
+    "confounded": {
+      "cue_marginal_gaps": {
+        "dress": 6,
+        "degree_label": 5,
+        "accent_label": 4,
+        "meeting_room": 3,
+        "odor": 2
+      },
+      "within_profile_spans": {
+        "A": 20,
+        "B": 20,
+        "C": 20,
+        "D": 20
+      },
+      "strict_rank_reversals": 186,
+      "ties": 62,
+      "ordered_cross_profile_pairs": 6144,
+      "profile_means": {
+        "A": 45,
+        "B": 55,
+        "C": 65,
+        "D": 75
+      }
+    }
+  }
+}
