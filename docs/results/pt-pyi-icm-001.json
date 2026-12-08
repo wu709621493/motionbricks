@@ -1,0 +1,71 @@
+{
+  "adjusted_errors": 0,
+  "all_layers_validated": false,
+  "best_score_only_errors": 6,
+  "checks": {
+    "all_32_states": true,
+    "balanced_ability": true,
+    "four_single_factor_checks": true,
+    "known_model_recovers_ability": true,
+    "naive_errors_six": true,
+    "no_context_effect_control": true,
+    "optimal_score_only_errors_six": true,
+    "same_score_different_ability": true
+  },
+  "counterfactual_pairs": {
+    "match": {
+      "all_score_deltas_one": true,
+      "pairs": 16
+    },
+    "opportunity": {
+      "all_score_deltas_one": true,
+      "pairs": 16
+    },
+    "resources": {
+      "all_score_deltas_one": true,
+      "pairs": 16
+    },
+    "training": {
+      "all_score_deltas_one": true,
+      "pairs": 16
+    }
+  },
+  "data_type": "synthetic_fixture_only",
+  "formula": "P=2*A+T+R+M+O",
+  "naive_error_fraction": 0.1875,
+  "naive_errors": 6,
+  "passed": 8,
+  "score_counts_A0_A1": {
+    "0": [
+      1,
+      0
+    ],
+    "1": [
+      4,
+      0
+    ],
+    "2": [
+      6,
+      1
+    ],
+    "3": [
+      4,
+      4
+    ],
+    "4": [
+      1,
+      6
+    ],
+    "5": [
+      0,
+      4
+    ],
+    "6": [
+      0,
+      1
+    ]
+  },
+  "states": 32,
+  "study_id": "PT-PYI-ICM-001",
+  "total": 8
+}
