@@ -1,0 +1,19 @@
+{
+  "evidence": "synthetic ideal model only",
+  "example": {
+    "HLB_token_per_L_C": 58.138888888888886,
+    "L_C_per_million_tokens": 17200.191113234592,
+    "electric_kwh": 25.0,
+    "ideal_temperature_rise_C": 17.20019111323459,
+    "recovered_heat_kwh": 20.0,
+    "token_per_kWh": 40000.0
+  },
+  "example_assumptions": {
+    "hours": 2.5,
+    "liters": 1000,
+    "power_kw": 10,
+    "recovery": 0.8,
+    "tokens_hypothetical": 1000000
+  },
+  "status": "12 checks passed"
+}
