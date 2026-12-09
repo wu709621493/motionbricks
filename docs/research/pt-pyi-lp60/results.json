@@ -1,0 +1,43 @@
+{
+  "scope": "synthetic fixed grammar only",
+  "cases": [
+    {
+      "start": 1,
+      "stop": 100,
+      "result": 5050,
+      "ir_equal": true
+    },
+    {
+      "start": 0,
+      "stop": 0,
+      "result": 0,
+      "ir_equal": true
+    },
+    {
+      "start": -2,
+      "stop": 2,
+      "result": 0,
+      "ir_equal": true
+    },
+    {
+      "start": 10,
+      "stop": 10,
+      "result": 10,
+      "ir_equal": true
+    },
+    {
+      "start": 2,
+      "stop": 10,
+      "result": 54,
+      "ir_equal": true
+    }
+  ],
+  "zh_rejections": [
+    "范围无效",
+    "未支持的数字"
+  ],
+  "human_study": "NOT_RUN",
+  "sami": "NOT_IMPLEMENTED",
+  "ai_comparison": "NOT_RUN",
+  "production_pyignite": "NOT_RUN"
+}
