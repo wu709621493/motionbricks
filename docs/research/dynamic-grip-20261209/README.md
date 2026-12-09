@@ -125,3 +125,8 @@ H=0 时，两机新增 roll 的最优收益为 0；H=16 mm 时，双轴相对于
 - [v3 三指支点模型](v3_v4/model_v3.py)；[v4 湿度摩擦模型](v3_v4/model_v4.py)；[全部320组 WPM 摘要与失败状态](v3_v4/results_summary.csv)。
 
 Python 3.13.5 本地复跑及自检通过：80+240 组，完整结果哈希与旧本地结果一致；源码远端回读 blob 哈希已核验。完整多字段 CSV 可复现生成；公开摘要保留全部行、WPM 舍入三位小数。独立数值案例，不代表人体实测、正式 IRB 批准或生产 PyIgnite 内核更新。
+
+
+## 纪念社论 / Memorial editorial
+
+[《无法可修饰的一对手》——纪念 Steve Jobs](in-memory-of-steve-jobs.zh.md)。作为 ThumbMark 的独立人文附篇，讨论以人为本的设计；不属于数值验证结果，也不将 2017 年发布的 iPhone X 归为乔布斯本人设计。
