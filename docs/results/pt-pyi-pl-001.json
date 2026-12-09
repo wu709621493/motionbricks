@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "abstention_coverage": true,
+    "all_abstain": true,
+    "balanced_fixture_macro_recall": true,
+    "conditional_accuracy_can_mislead": true,
+    "half_life": true,
+    "initial_residual": true,
+    "interval_contains_observed_fraction": true,
+    "ventilation_order": true,
+    "zero_ventilation": true
+  },
+  "literature_descriptive_2_of_61": {
+    "fraction": 0.03278688524590164,
+    "not_population_prevalence": true,
+    "wilson_95_interval": [
+      0.009037890398362391,
+      0.11189490419495614
+    ]
+  },
+  "status": "synthetic_only",
+  "synthetic_scoring": {
+    "A": {
+      "conditional_accuracy": 0.75,
+      "coverage": 0.8,
+      "macro_recall": 0.6,
+      "overall_accuracy": 0.6
+    },
+    "B": {
+      "conditional_accuracy": 1.0,
+      "coverage": 0.3,
+      "macro_recall": 0.3,
+      "overall_accuracy": 0.3
+    }
+  },
+  "ventilation_only_residual": {
+    "0.5": {
+      "0": 1.0,
+      "120": 0.36787944117144233,
+      "30": 0.7788007830714049,
+      "5": 0.9591894571091382
+    },
+    "2": {
+      "0": 1.0,
+      "120": 0.01831563888873418,
+      "30": 0.36787944117144233,
+      "5": 0.8464817248906141
+    },
+    "6": {
+      "0": 1.0,
+      "120": 6.14421235332821e-06,
+      "30": 0.049787068367863944,
+      "5": 0.6065306597126334
+    }
+  }
+}
