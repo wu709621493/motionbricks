@@ -1,0 +1,13 @@
+{
+  "cases": 2304,
+  "checks": {
+    "boundary_violation_blocks": 2160,
+    "incomplete_understanding_blocks": 2016,
+    "stance_invariance": 2304,
+    "valid_disagreement_passes": 1,
+    "withdrawal_blocks": 1152
+  },
+  "human_data": false,
+  "kind": "synthetic_logic_only",
+  "validated_measurement": false
+}
