@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+src/lace_*/tables.py
+build/
+*.egg-info/
