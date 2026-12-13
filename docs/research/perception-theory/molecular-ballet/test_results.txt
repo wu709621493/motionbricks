@@ -1,0 +1,3 @@
+PASS: numerical invariants across 282 time samples; COM, atom anchors, rigid geometry, vibrational mode patterns, orthogonal cameras.
+PASS: Chromium UI checks — presets, dual view, amplitude isolation, camera/reference selection, quiz invalidation, JSON export, playback/reset, 390px layout (no horizontal overflow); no browser runtime errors.
+Limitations: tests verify synthetic kinematics and interface behavior only, not physical dynamics, accessibility with assistive technology, real-world learning gains or AI speedups.
