@@ -1,0 +1,24 @@
+{
+  "passed": 14,
+  "total": 14,
+  "checks": {
+    "all_pair_and_child_normalized": true,
+    "independent_scalar_pair_reference": true,
+    "all_no_S_pairs_symmetric": true,
+    "S_direction_reverse_transposes_pair_matrix": true,
+    "no_L_status_independent": true,
+    "L_preserves_status_marginal": true,
+    "L_does_not_change_mating": true,
+    "all_information_nonnegative": true,
+    "chain_rule": true,
+    "data_processing_for_unordered_ancestry": true,
+    "shapley_efficiency": true,
+    "maternal_paternal_same_genetic_distribution": true,
+    "positive_direction_gap_when_k_gt_1": true,
+    "monte_carlo_absolute_joint_error_lt_0.005": true
+  },
+  "scalar_max_error": 2.7755575615628914e-17,
+  "mc_max_error": 0.0027374077189977475,
+  "mc_draws": 4800000,
+  "numpy": "2.3.5"
+}
