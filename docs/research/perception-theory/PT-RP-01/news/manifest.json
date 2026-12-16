@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "document_version": "2026-12-16",
+  "conversion": "paragraph-docx-to-markdown-v1",
+  "files": [
+    {
+      "path": "Robot-Skier.docx",
+      "size_bytes": 38232,
+      "sha256": "130a1ddf45725cd54d5f7f3737654ab8cb2317ceb17dcc718edb9233027e3529"
+    },
+    {
+      "path": "Robot-Skier.md",
+      "size_bytes": 1577,
+      "sha256": "0c6dd4c9116452939a0e5ba8d9395ff3755bcdd39f2742af9db0ea87520dc611"
+    }
+  ]
+}
