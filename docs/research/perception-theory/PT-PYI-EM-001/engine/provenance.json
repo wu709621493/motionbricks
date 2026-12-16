@@ -1,0 +1,46 @@
+{
+  "project": "MotionBricks PyIgnite 0.2.0",
+  "repo": "wu709621493/motionbricks",
+  "pin": "e9d18cbc15a0fe910dab6642b3c14909fb50882e",
+  "upstream_path": "tools/pyignite",
+  "source_files": [
+    {
+      "path": "README.md",
+      "url": "https://github.com/wu709621493/motionbricks/blob/e9d18cbc15a0fe910dab6642b3c14909fb50882e/tools/pyignite/README.md",
+      "git_blob_sha1": "7c1d716697daf05715c428a1276be1cee86026f4",
+      "sha256": "e8b9e01535cf91429c4ac6a6d330747e4c617ffb8d6a300af651b86636fed5d1"
+    },
+    {
+      "path": "pyignite/__init__.py",
+      "url": "https://github.com/wu709621493/motionbricks/blob/e9d18cbc15a0fe910dab6642b3c14909fb50882e/tools/pyignite/pyignite/__init__.py",
+      "git_blob_sha1": "62783450bf16da1be5a283a784daecef53a6cf73",
+      "sha256": "57120488422faee278035f532133f98946f0cf4c8b6778c285e6d1070ffab4d5"
+    },
+    {
+      "path": "kernels.cpp",
+      "url": "https://github.com/wu709621493/motionbricks/blob/e9d18cbc15a0fe910dab6642b3c14909fb50882e/tools/pyignite/kernels.cpp",
+      "git_blob_sha1": "1212fa179a6b9c03197df1aac3b093dc303d0dd4",
+      "sha256": "ae9a61ad3ff479b10cbaa6e8c0655ed1afde000fd618f6dcfea4e1149b1e721b"
+    },
+    {
+      "path": "pyignite/position.py",
+      "url": "https://github.com/wu709621493/motionbricks/blob/e9d18cbc15a0fe910dab6642b3c14909fb50882e/tools/pyignite/pyignite/position.py",
+      "git_blob_sha1": "8d689bd9371172945c07900d168b785e78189058",
+      "sha256": "5d9298ac76964008ffcfce9135add8787384e9a2799995d0d11813793b1ebe76"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://github.com/wu709621493/motionbricks/blob/e9d18cbc15a0fe910dab6642b3c14909fb50882e/tools/pyignite/LICENSE",
+      "git_blob_sha1": "f6083b8e8a68bc9274a066ef2989f28225b6c5fc",
+      "sha256": "94571f8dc8a121eff4e57add70ee015ae2878f7a8bc464f35f7dc8ff6897e1a1"
+    },
+    {
+      "path": "build.py",
+      "url": "https://github.com/wu709621493/motionbricks/blob/e9d18cbc15a0fe910dab6642b3c14909fb50882e/tools/pyignite/build.py",
+      "git_blob_sha1": "74b45f43bc5fd1716bbc1e8ae59ee55675be37ca",
+      "sha256": "6c8d960d257ee7d45ddeac6ed2aeccbcc99a737ba23b7a0a502fd95d302de9f8"
+    }
+  ],
+  "retrieved": "2026-12-16",
+  "license_note": "Unmodified source subset, Apache-2.0. Original documentation and assets under CC-BY-4.0. See LICENSE."
+}

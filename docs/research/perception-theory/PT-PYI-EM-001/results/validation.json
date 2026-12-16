@@ -1,0 +1,43 @@
+{
+  "id": "PT-PYI-EM-001",
+  "version": "0.1",
+  "source": "published counts and synthetic only",
+  "smoke": {
+    "version": "0.2.0",
+    "source_checksums_verified": 6,
+    "repeat_equal": true,
+    "max_abs_difference_to_float64": {
+      "fused": 0.0,
+      "scalar": 0.0,
+      "numpy": 2.235844842601864e-10
+    }
+  },
+  "timing_rows": 600281,
+  "timing_max_abs_err_seconds": {
+    "fused": 5.245208740678464e-07,
+    "scalar": 5.245208740678464e-07,
+    "numpy": 5.245208740678464e-07
+  },
+  "checks_passed": 19,
+  "checks": [
+    "pinned_pyignite_0_2_0",
+    "published_margins",
+    "focal_counts",
+    "two_context_accuracy",
+    "mutual_information_bounds",
+    "conditional_probability_sums",
+    "timing_grid_size",
+    "partition",
+    "repeat_native_fused",
+    "monotone_under_assumptions",
+    "timing_signs_vs_fp64",
+    "three_backends_max_abs_error_lt_2e-6",
+    "timing_break_even_and_plateau",
+    "null_cases",
+    "joint_marginals",
+    "reply_action_directions",
+    "MI_analytic",
+    "MI_endpoints",
+    "identical_objection_logs"
+  ]
+}

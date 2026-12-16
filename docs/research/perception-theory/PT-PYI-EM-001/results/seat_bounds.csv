@@ -1,0 +1,3 @@
+seat,n,comfortable_voice_sum,comfortable_nod_sum,comfortable_leave_sum,sorry_voice_sum,sorry_nod_sum,sorry_leave_sum,delta_comfort_from_printed,delta_sorry_from_printed,assumed_comfort_total_change,assumed_sorry_total_change,lower,upper
+ordinary,98,297,265,257,285,276,242,0.41,0.44,40,43,0,83
+priority,98,307,273,263,278,255,238,0.45,0.41,44,40,0,83

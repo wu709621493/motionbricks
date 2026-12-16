@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#113637">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>講完『唔該借借』，等幾耐？</title>
+<style>
+:root{--ivory:#f9f6ed;--paper:#fffdf7;--ink:#113637;--muted:#486364;--line:#c9d4cb;--teal:#006d63;--tint:#e1efe8;--amber:#f1bb64;--rust:#9c4611;--serif:'Songti TC','Noto Serif CJK TC','Source Han Serif TC',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif;background:var(--ivory);font-variant-numeric:tabular-nums}
+main,.inner{width:min(1100px,91%);margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:var(--serif);font-weight:700;text-wrap:balance}
+header{background:var(--ink);color:var(--ivory)}
+.inner{padding:22px 0 32px}
+.top,.head,.row,.scale,.footer,.legend,.metric{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top,.footer{font:bold 12px/1.55 var(--mono);letter-spacing:.09em}
+.top{color:var(--amber);padding:0 0 15px;border-bottom:1px solid #486163}
+.top span:last-child{font:14px/1.5 sans-serif;letter-spacing:.12em;color:#e2ece5}
+h1{font-size:clamp(30px,4.8vw,55px);line-height:1.4;letter-spacing:.018em;margin:22px 0 10px}
+header p{color:#e1ece6;line-height:1.8}
+header b{color:var(--amber)}
+section{padding:36px 0 30px}
+section+section{border-top:1px solid #8ca8a1}
+.head{justify-content:flex-start;gap:16px}
+.no{font:italic 34px/1.35 Georgia,serif;color:var(--rust)}
+h2{font-size:clamp(22px,3vw,31px);line-height:1.45}
+.intro{margin:8px 0 20px;max-width:57em;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(310px,1fr);gap:22px}
+.layout>*{min-width:0}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(16px,2vw,24px)}
+h3{font-size:17px;line-height:1.5}
+.big{display:block;font:bold clamp(30px,4.3vw,43px)/1.15 var(--mono);letter-spacing:-.055em;color:var(--teal)}
+.big.neg{color:var(--rust)}
+.small,.explain,.metric small{font-size:14px;color:var(--muted);line-height:1.65}
+.metric{align-items:flex-end;gap:6px;flex-wrap:wrap;margin:7px 0 9px}
+#message{font-size:15px;color:var(--ink);margin-bottom:10px}
+.chart{width:100%;display:block;height:210px;touch-action:pan-y;cursor:crosshair}
+.chart text{font:12px var(--mono);fill:var(--muted)}
+.legend,.scale{color:var(--muted);font-size:13px}
+.legend{flex-wrap:wrap;justify-content:flex-start;margin-bottom:3px}
+.legend span:before{content:"";display:inline-block;width:18px;border-top:3px solid var(--teal);margin-right:6px;vertical-align:middle}
+.legend span+span:before{border-top:2px dashed #536d69}
+label{cursor:pointer;font-weight:600;font-size:15px}
+var{font:bold 15px var(--mono);font-style:italic;color:var(--teal);display:inline-block;min-width:18px}
+output{font:700 16px var(--mono);color:var(--teal);white-space:nowrap}
+button{border:1px solid #8eafa5;background:var(--paper);color:var(--teal);border-radius:8px;font-family:inherit;font-size:14px;line-height:1.4;font-weight:600;min-height:40px;padding:7px 13px;cursor:pointer}
+button:hover{background:var(--tint)}
+button[aria-pressed=true]{background:var(--teal);color:#fff}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b3670a;outline-offset:3px}
+input[type=range]{cursor:pointer;accent-color:var(--teal);display:block;width:100%;height:33px;margin:2px 0 0}
+.ctrl+.ctrl{border-top:1px solid #dbe3da;padding-top:12px;margin-top:13px}
+.ctrl p{margin:4px 0 1px}
+.primary{margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.primary label{font-size:16px}
+.primary output{font-size:19px}
+.explain{margin-top:16px;padding:13px 16px;background:var(--tint);border-radius:8px;color:#194c45}
+.explain strong{color:var(--teal)}
+#breakpoint{font-size:15px}
+.settings>.row{margin-bottom:15px}
+.settings>.row button{min-height:35px}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:10px 0}
+details{margin-top:10px;color:var(--muted);font-size:15px}
+details p{max-width:64em;margin:4px 0 10px}
+code{font:14px/1.6 var(--mono);border-radius:5px;padding:3px 6px;background:#e8eee7;color:var(--ink);overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:16px 0 10px;text-align:center}
+th,td{padding:10px 3px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td{font:600 18px/1.5 var(--mono)}
+td[id]{font-size:23px}
+td[colspan]{text-align:left}
+tfoot td{font-size:16px;color:var(--muted)}
+#noGo{color:#7f3a09}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 12px}
+.btns button{flex-grow:1;min-height:42px}
+.metrics{display:grid;gap:13px}
+.metrics>div+div{border-top:1px solid var(--line);padding-top:12px}
+.metrics .big{font-size:30px;margin:5px 0 2px;line-height:1.4}
+.metrics .big small{letter-spacing:0;font:500 15px/1.5 sans-serif}
+#mis{color:var(--rust)}
+#reading{margin-top:10px}
+.note{margin:20px 0 2px;font:bold 19px/1.75 var(--serif);text-wrap:pretty}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted)}
+.footer{flex-wrap:wrap;letter-spacing:.03em}
+noscript{display:block;padding:24px}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr;gap:14px}
+.settings{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.settings>.row{grid-column:1/-1;margin:0}
+.settings .ctrl{border-top:1px solid #dbe3da;padding-top:12px;margin-top:13px}
+}
+@media(max-width:560px){
+main,.inner{width:92%}
+.top{font-size:10px;letter-spacing:.06em;gap:5px}
+.top span:last-child{font-size:12px;letter-spacing:.04em}
+body{font-size:15px}
+h1{font-size:clamp(26px,7.3vw,36px)}
+h1 span{display:inline-block}
+section{padding:25px 0 22px}
+.head{gap:10px}
+.no{font-size:28px}
+.inner{padding:17px 0 24px}
+.settings{display:block}
+.btns button{padding:7px 8px}
+.row{gap:6px}
+.panel{padding:15px}
+.chart{height:175px}
+.legend{font-size:12px}
+label,.primary label{font-size:14px}
+input[type=range]{height:40px}
+.btns{gap:5px}
+#reading{font-size:15px}
+}
+@media(max-width:390px){.row{flex-wrap:wrap}.legend{gap:7px}.big{font-size:27px}.metrics .big{font-size:25px}}
+@media(max-width:365px){.row{flex-wrap:wrap}.primary output{font-size:16px}.top{flex-wrap:wrap}.top span:last-child{font-size:11px}.btns button{font-size:13px}.panel{padding:12px}}
+@media print{body{background:#fff;color:#000;font-size:13px}.inner,main{width:100%}header,.top,header b,header p,.top span:last-child{background:#fff;color:#000}h1{font-size:30px}section+section{break-before:page}.layout{grid-template-columns:1.3fr 1fr;gap:12px}.panel{padding:12px}.settings{display:block}.chart{height:160px}.ctrl+.ctrl{margin-top:5px;padding-top:5px}button,input,.scale{display:none!important}section,.inner{padding:10px 0}.chart{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="inner">
+<div class="top"><span>PERCEPTION THEORY　/　EXCUSE ME</span><span>感知理論　互動實驗</span></div>
+<h1>講完『唔該借借』，<span>等幾耐？</span></h1>
+<p>有人喺你面前行過，提早出聲會唔會幫到你？如果你話「等陣」，佢又會唔會停低？</p>
+<p><b>兩個合成示範</b>各自回答一個問題。全部數值都係模型假設，未經真人測試，亦無建議大家應該等幾多秒。</p>
+</div>
+</header>
+<noscript>請在瀏覽器開啟 JavaScript 以使用互動示範。所有計算均在裝置上完成。</noscript>
+<main>
+<section aria-labelledby="s1">
+<div class="head"><span class="no">01</span><h2 id="s1">開口提醒，會唔會反而打擾？</h2></div>
+<p class="intro">提早講一聲，聽者可以先停低手上嘅事。但聽清楚嗰句說話，本身都要分神。拖動滑桿，睇吓幾時準備嘅好處抵得過分神嘅代價。</p>
+<div class="layout">
+<div class="panel">
+<h3>相對於無聲通過，聽者淨省幾多？</h3>
+<div aria-live="polite" aria-atomic="true">
+<div class="metric"><strong class="big" id="gain"></strong><small>等效秒 · 正值代表負擔減少</small></div>
+<p id="message"></p>
+</div>
+<figure>
+<figcaption class="legend"><span>淨節省（等效秒）</span><span>與無聲通過相同</span></figcaption>
+<svg class="chart" id="curve" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="橫軸為停頓秒數，縱軸為淨節省"></svg>
+</figure>
+<div class="primary">
+<div class="row"><label for="g"><var>g</var> 講完到行過嘅停頓</label><output id="vg" for="g"></output></div>
+<input id="g" type="range" min="0" max="2" step=".05" value=".6">
+<div class="scale"><span>0 秒，講完就行</span><span>2 秒</span></div>
+</div>
+<p class="explain" id="breakpoint"></p>
+</div>
+<div class="panel settings">
+<div class="row"><h3>改變假設</h3><button type="button" id="reset">還原預設</button></div>
+<div class="ctrl">
+<div class="row"><label for="d"><var>d</var> 反應延遲</label><output id="vd" for="d"></output></div>
+<p class="small">由聽完提示到開始準備嘅時間。</p>
+<input id="d" type="range" min="0" max="1" step=".05" value=".2">
+</div>
+<div class="ctrl">
+<div class="row"><label for="p"><var>p</var> 聽懂提示嘅機會</label><output id="vp" for="p"></output></div>
+<p class="small">環境嘈雜或語言不通時，可試將佢調低。</p>
+<input id="p" type="range" min="0" max="1" step=".05" value=".8">
+</div>
+<div class="ctrl">
+<div class="row"><label for="c"><var>c</var> 提示成本</label><output id="vc" for="c"></output></div>
+<p class="small">一開聲就佔用嘅注意力，以等效秒計算。</p>
+<input id="c" type="range" min="0" max="1" step=".05" value=".2">
+</div>
+<div class="ctrl">
+<div class="row"><label for="B"><var>B</var> 可避免嘅最大損失</label><output id="vB" for="B"></output></div>
+<p class="small">聽得明又有足夠時間準備時，最多可省幾多。</p>
+<input id="B" type="range" min="0" max="2" step=".05" value="1">
+</div>
+</div>
+</div>
+<details>
+<summary>點計淨節省同臨界點？</summary>
+<p>假設聽者聽懂後，經過反應延遲，再用 0.8 秒就做好準備。準備比例 <code>W = min(1, max(0, (g − d) / 0.8))</code>。淨節省 <code>G = p × B × W − c</code>。計算使用完整數值，顯示時才作四捨五入。</p>
+<p>當 <code>0 &lt; c &lt; p × B</code>，收支相抵嘅停頓係 <code>d + 0.8 × c / (p × B)</code> 秒。當成本為零，未開始準備時收支相抵。若最大預期節省仍然低過成本，等幾耐都無淨節省。</p>
+<p>「等效秒」將分神同避免損失放喺同一把假設尺度上。模型無計通過者等待嘅代價，亦無計等待過長令聽者再次分神嘅可能。曲線變平由公式決定，無法推算最佳禮儀時間。</p>
+</details>
+</section>
+<section aria-labelledby="s2">
+<div class="head"><span class="no">02</span><h2 id="s2">你話「等陣」，佢會唔會停低？</h2></div>
+<p class="intro">想像有 100 次虛構借路，每次都用同一句話、等同樣耐。50 次答「可以」，50 次答「等陣」。無論點調，總有 50 次通過。試吓改變邊啲人得到等候。</p>
+<div class="layout">
+<div class="panel">
+<h3>同一個通過率，三種情況</h3>
+<div class="btns" role="group" aria-label="回覆同動作嘅配對預設">
+<button data-k="0" aria-pressed="false">順住回覆</button><button data-k="25" aria-pressed="true">互相獨立</button><button data-k="50" aria-pressed="false">完全相反</button>
+</div>
+<table aria-label="100 次合成借路情境，按回覆及動作分類">
+<thead><tr><th scope="col">回覆</th><th scope="col">即時通過</th><th scope="col">停低等候</th><th scope="col">合計</th></tr></thead>
+<tbody>
+<tr><th scope="row">可以</th><td id="yesGo"></td><td id="yesWait"></td><td>50</td></tr>
+<tr><th scope="row">等陣</th><td id="noGo"></td><td id="noWait"></td><td>50</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">合計</th><td>50</td><td>50</td><td>100</td></tr></tfoot>
+</table>
+<div class="primary">
+<div class="row"><label for="k"><var>k</var> 聽到「等陣」仍然通過</label><output id="vk" for="k"></output></div>
+<input type="range" id="k" min="0" max="50" step="1" value="25">
+<div class="scale"><span>0 次</span><span>50 次</span></div>
+</div>
+<p id="reading" class="explain" aria-live="polite"></p>
+</div>
+<div class="panel metrics">
+<div><h3>答「等陣」後仍通過</h3><span id="mis" class="big"></span><p class="small">只睇答「等陣」嗰 50 次。</p></div>
+<div><h3>兩組通過率之差</h3><span id="diff" class="big"></span><p class="small" id="detail"></p></div>
+<div><h3>回覆與動作嘅互資訊</h3><span id="info" class="big"></span><p class="small">數值越高，單靠回覆就越容易估到動作。要分清係順住定反住做，仲要睇上面嘅正負號。</p></div>
+</div>
+</div>
+<details>
+<summary>點解兩個極端都有 1 bit？</summary>
+<p>令 <code>q = k / 50</code>，則「可以」後嘅通過率係 <code>1 − q</code>，「等陣」後係 <code>q</code>，兩者相減得 <code>1 − 2q</code>。已知回覆後，表內動作剩低嘅平均不確定性為二元熵 <code>H₂(q) = −q log₂ q − (1−q) log₂ (1−q)</code>，用極限約定 0 log₂ 0 為 0。</p>
+<p>兩種動作各佔一半，未睇回覆前有 1 bit 不確定性。互資訊 <code>I = 1 − H₂(q)</code>。無論完全跟從或完全反向，知道回覆就可以準確推算動作，所以都係 1 bit。若兩組通過率相同，知道回覆就無助預測。</p>
+</details>
+<p class="note">一句「唔該借借」可以提你預備。你講「等陣」嗰陣，佢有冇真係等，係另一條問題。</p>
+<p class="intro">以上只比較虛構配對，無法單憑統計關聯判斷因果、意圖或自願程度。所有例子均有明確回覆，沉默另記為未有回覆，唔當成答允或拒絕。</p>
+</section>
+<footer class="footer"><span>EXCUSE ME　/　OPENIRB × PYIGNITE</span><span>離線示範 · 瀏覽器本機計算 · 無收集資料</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value);
+const eps=1e-10,fmt=(x,n=2)=>x.toFixed(n);
+const sign=x=>x>eps?'+':x< -eps?'−':'';
+const exact=x=>Number(x.toFixed(8)).toString();
+const percent=x=>Math.round(100*x)+'%';
+const display=x=>Math.abs(x)<eps?'0.000':sign(x)+(Math.abs(x)<.01?exact(Math.abs(x)):fmt(Math.abs(x),3));
+const text=(id,v)=>{$(id).textContent=v};
+const setControl=(id,value)=>{text('v'+id,value);$(id).setAttribute('aria-valuetext',value)};
+const vals=()=>['g','d','p','c','B'].map(num);
+const W=(g,d)=>Math.max(0,Math.min(1,(g-d)/.8));
+function threshold(d,m,c){
+ if(m<eps&&c<eps)return '任何停頓都一樣。預期節省同提示成本都係零。';
+ if(c>m+eps)return '等幾耐都抵唔過提示成本。最多可省 '+exact(m)+' 等效秒，仍低過成本 '+exact(c)+'。';
+ if(Math.abs(c-m)<eps)return '停頓至少 '+fmt(d+.8)+' 秒先啱啱抵銷成本。再等都無額外淨節省。';
+ if(c<eps)return '成本為零。停頓唔超過 '+fmt(d)+' 秒時收支相抵，超過後先有淨節省。';
+ const cut=d+.8*c/m;
+ const digits= Math.abs(cut-Number(fmt(cut)))<eps?2:4;
+ return '收支相抵嘅停頓'+(digits===4?'約':'係')+' '+fmt(cut,digits)+' 秒。再等多一陣就有淨節省，到 '+fmt(d+.8)+' 秒時見頂。';
+}
+function plot(){
+ const [g,d,p,c,B]=vals(),m=p*B,curve=x=>m*W(x,d)-c;
+ const svg=$('curve'),w=svg.clientWidth,h=svg.clientHeight;
+ if(!w||!h)return;
+ const l=49,r=w-13,t=12,b=h-30;
+ const bottom=Math.min(-.25,-c),upper=Math.max(.25,m-c);
+ const ylo=Math.floor((bottom+eps)*4)/4,yhi=Math.ceil((upper-eps)*4)/4;
+ const x=g=>l+g*(r-l)/2,y=G=>b-(G-ylo)*(b-t)/(yhi-ylo);
+ const point=g=>x(g)+','+y(curve(g));let s='';
+ const line=(a,b,c,d,extras='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" '+extras+'/>';
+ const label=(a,b,c,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+c+'</text>';
+ for(const i of [0,.5,1,1.5,2]){
+   s+=line(x(i),t,x(i),b,'stroke="#e1e8df"');
+   s+=label(x(i),b+19,i===2?'2s':i);
+ }
+ for(const v of [yhi,0,ylo]){
+   s+=line(l,y(v),r,y(v),v===0?'stroke="#536d69" stroke-dasharray="5 4" stroke-width="1.5"':'stroke="#cdd8d1"');
+   s+=label(l-7,y(v)+4,sign(v)+exact(Math.abs(v)),'end');
+ }
+ const points=[0,d,d+.8,2].map(point).join(' ');
+ s+='<polygon points="'+x(0)+','+y(0)+' '+points+' '+x(2)+','+y(0)+'" fill="#006d63" fill-opacity=".075"/>';
+ s+='<polyline points="'+points+'" fill="none" stroke="#006d63" stroke-width="3.5" stroke-linejoin="round"/>';
+ s+=line(x(g),t,x(g),b,'stroke="#ad5d13" stroke-dasharray="3 3" stroke-width="1.5"');
+ s+='<circle cx="'+x(g)+'" cy="'+y(curve(g))+'" r="6.5" fill="#f1bb64" stroke="#113637" stroke-width="2"/>';
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.setAttribute('aria-label','停頓由零至兩秒。淨節省由 '+display(-c)+' 等效秒，至 '+display(m-c)+' 等效秒。現時停頓 '+fmt(g)+' 秒，淨節省 '+display(curve(g))+' 等效秒。');
+ svg.innerHTML=s;
+}
+function update(){
+ const [g,d,p,c,B]=vals(),m=p*B,ratio=W(g,d),gain=m*ratio-c;
+ setControl('g',fmt(g)+' 秒');setControl('d',fmt(d)+' 秒');setControl('p',percent(p));setControl('c',fmt(c)+' 等效秒');setControl('B',fmt(B)+' 等效秒');
+ text('gain',display(gain));$('gain').classList.toggle('neg',gain< -eps);
+ text('message',(Math.abs(gain)<eps?'剛好抵銷。':gain>0?'提示減輕負擔。':'提示增加負擔。')+' 聽懂時可完成 '+exact(ratio*100)+'% 準備。');
+ text('breakpoint',threshold(d,m,c));plot();
+}
+function pair(){
+ const k=num('k'),q=k/50;
+ const info=q===0||q===1?1:1+q*Math.log2(q)+(1-q)*Math.log2(1-q);
+ const diff=100-4*k;
+ setControl('k',k+' 次');
+ for(const [id,n] of Object.entries({yesGo:50-k,yesWait:k,noGo:k,noWait:50-k})){
+  text(id,n);$(id).style.backgroundColor='rgba('+(id==='noGo'?'241,187,100,':'95,184,164,')+(.04+.39*n/50)+')';
+ }
+ text('mis',k+' / 50　'+percent(q));
+ $('diff').innerHTML=sign(diff)+Math.abs(diff)+' <small>個百分點</small>';
+ $('diff').classList.toggle('neg',diff<0);
+ text('detail','「可以」後 '+percent(1-q)+'，減去「等陣」後 '+percent(q)+'。');
+ $('info').innerHTML=fmt(info,3)+' <small>bit</small>';
+ const interpretation=k===0?'全部人都順住回覆行動。':k===50?'全部人都反住回覆行動。呢個係刻意設計嘅反例。':k===25?'無論點答，通過率都係五成。單睇回覆估唔到動作。':k<25?'答「可以」後較常通過，仍有 '+k+' 次答「等陣」後通過。':'答「等陣」後反而較常通過。';
+ text('reading',interpretation);
+ for(const button of document.querySelectorAll('[data-k]'))button.setAttribute('aria-pressed',String(k===Number(button.dataset.k)));
+}
+for(const id of ['g','d','p','c','B'])$(id).addEventListener('input',update);
+$('reset').addEventListener('click',()=>{for(const id of ['g','d','p','c','B'])$(id).value=$(id).defaultValue;update()});
+$('k').addEventListener('input',pair);
+for(const button of document.querySelectorAll('[data-k]'))button.addEventListener('click',()=>{$('k').value=button.dataset.k;pair()});
+const svg=$('curve');
+function setChart(e){
+ const rect=svg.getBoundingClientRect();
+ $('g').value=Math.max(0,Math.min(2,Math.round((e.clientX-rect.left-49)/(rect.width-62)*40)/20));
+ update();
+}
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;if(e.pointerType==="touch")return;svg.setPointerCapture(e.pointerId);setChart(e)});
+svg.addEventListener('pointermove',e=>{if(e.pointerType!=="touch"&&svg.hasPointerCapture(e.pointerId))setChart(e)});
+window.addEventListener('resize',plot);
+if('ResizeObserver' in window)new ResizeObserver(plot).observe(svg);
+update();pair();
+</script>
+</body>
+</html>

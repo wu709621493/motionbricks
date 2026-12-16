@@ -1,0 +1,5 @@
+seat,extreme,synthetic_n,comfort_voice_sum,comfort_leave_sum,sorry_voice_sum,sorry_leave_sum,both_increased
+ordinary,min,98,297,257,285,242,0
+ordinary,max,98,297,257,285,242,83
+priority,min,98,307,263,278,238,0
+priority,max,98,307,263,278,238,83
