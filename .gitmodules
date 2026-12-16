@@ -1,0 +1,3 @@
+[submodule "third_party/ai-dimsum"]
+	path = third_party/ai-dimsum
+	url = https://github.com/NonceGeek/dim-sum-app.git

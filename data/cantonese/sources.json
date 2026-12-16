@@ -1,0 +1,48 @@
+{
+  "checked_on": "2026-12-17",
+  "platform": {
+    "name": "AI-DimSum",
+    "site": "https://aidimsum.com/",
+    "catalog": "https://search.aidimsum.com/en/library",
+    "catalog_entries": 44,
+    "app": {
+      "repo": "https://github.com/NonceGeek/dim-sum-app",
+      "commit": "b6bd0787759cbef73ebd40da15fee63992b35fd5",
+      "path": "third_party/ai-dimsum",
+      "mode": "gitlink"
+    }
+  },
+  "samples": [
+    {
+      "repo": "https://github.com/NonceGeek/dim-sum-cantonese-corpus",
+      "commit": "8c87639f841446b57ade58177878a5e22312f31f",
+      "directory": "dim-sum-cantonese-corpus",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "repo": "https://github.com/NonceGeek/dim-sum-example-audio-corpus",
+      "commit": "56baf14481529034f6d2e35ae5c3b1c957c80654",
+      "directory": "dim-sum-example-audio-corpus",
+      "license": "Apache-2.0",
+      "unmatched": {
+        "transcript_ids": [
+          3563
+        ],
+        "audio_ids": [
+          3565
+        ]
+      }
+    }
+  ],
+  "benchmark": {
+    "name": "CRS-Bench",
+    "title": "粤语真实语音上下文交互能力评测基准",
+    "announcement": "https://news.gzhu.edu.cn/info/1002/49697.htm",
+    "partner": "GOMAX LAB",
+    "status": "no_verified_download",
+    "release_url": null,
+    "license": null,
+    "revision": null,
+    "downloaded": false
+  }
+}

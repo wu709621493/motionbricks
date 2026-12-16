@@ -1,0 +1,6 @@
+# Preserve the exact mixed line endings and bytes of the upstream snapshots.
+dim-sum-cantonese-corpus/** -filter !diff !merge -text
+dim-sum-example-audio-corpus/** -filter !diff !merge -text
+catalog.tsv text eol=lf
+sources.json text eol=lf
+SHA256SUMS text eol=lf
