@@ -1,0 +1,34 @@
+{
+  "id": "PT-PYI-EM-001",
+  "version": "0.2",
+  "profiles": 256,
+  "engine": "0.2.0",
+  "note": "Conditional on n=98 complete unweighted paired integer ratings, 4 rounded means only per seat. Not observed counts.",
+  "errors": {
+    "scalar": 2.980232238769531e-07,
+    "numpy": 1.7881393432617188e-07,
+    "fused": 2.980232238769531e-07
+  },
+  "n_checks": 19,
+  "checks": [
+    "scalar_all_256",
+    "scalar_repeat",
+    "numpy_all_256",
+    "numpy_repeat",
+    "fused_all_256",
+    "fused_repeat",
+    "positive_profiles",
+    "ordinarymin_synthetic_n",
+    "ordinarymin_all_four_sums",
+    "ordinarymin_attainment",
+    "ordinarymax_synthetic_n",
+    "ordinarymax_all_four_sums",
+    "ordinarymax_attainment",
+    "prioritymin_synthetic_n",
+    "prioritymin_all_four_sums",
+    "prioritymin_attainment",
+    "prioritymax_synthetic_n",
+    "prioritymax_all_four_sums",
+    "prioritymax_attainment"
+  ]
+}
