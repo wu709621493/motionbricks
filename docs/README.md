@@ -35,6 +35,7 @@
 
 | 主题 | 入口 |
 | --- | --- |
+| 感知理论与文明传承 | [Project ONE SENTENCE｜天雷定心匣与七级石阶](research/perception-theory/PT-OS-01/README.md) |
 | 工程实验 | [CPU 推理参考](cpu_reference.md) · [跨进程整数后端](radix_ipc.md) · [PyIgnite](pyignite.md) |
 | 研究与数据 | [研究专题](research/) · [Project Lost Track｜追寻失踪者](research/lost-track-20261216.md) · [过路兵与「收买谎言」](research/perception-theory/PT-EP-01/README.md) · [连笔 f、出师表与 Pollock](research/perception-theory/PT-CFC-01/README.md) · [大学先修班与普通班的学习能力培养](research/perception-theory/PT-SLT-01/README.md) · [从「102」石碑到「I read bigly」](research/perception-theory/PT-LPA-01/README.md) · [请各位留意屏幕上的这把锁](research/perception-theory/PT-VID-01/README.md) · [Project EXCUSE ME｜打扰、让座与选择](research/perception-theory/PT-PYI-EM-001/README.md) · [阿雪的毛毡与迟了十五分钟的妙答](research/perception-theory/PT-RP-01/README.md) · [从 organism 到 orgasm 的「无我境界」](research/perception-theory/PT-NI-01/README.md) · [乡村女孩的星期三](research/perception-theory/PT-VG-01/README.md) · [尼古丁、咖啡因与复杂工作耐力](research/nicotine_caffeine_cognitive_endurance_zh.md) · [VR 局部镇痛与患者自选医护形象](research/vr_localized_analgesia_zh.md) · [航天急救医学与工程博士项目倡议](research/space_emergency_medicine_phd_proposal_zh.md) · [行过油坊，条瘾会唔会静一阵？](research/peanut_oil_aroma_opioid_craving_zh.md) · [仓库数据集](../data/) |
 | 建筑与设计 | [历史建筑档案](heritage/) · [概念设计](concepts/) · [往旅行者方向寄出的第二封信](concepts/voyager_second_letter/README.md) |
