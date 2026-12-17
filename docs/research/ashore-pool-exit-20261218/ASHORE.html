@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>還想游，幾時上岸？</title>
+<style>body{margin:4vh auto;padding:0 5%;max-width:740px;background:#f1f7f7;color:#143449;font:16px/1.65 system-ui}main{background:white;border-radius:20px;padding:4%}h1{margin:0}b{color:#076e76}svg,input{width:100%;accent-color:#086775}label{display:block;padding-top:10px}small{color:#4b6474}#keys{display:flex;flex-wrap:wrap;gap:12px;font-weight:bold}button{border:1px solid #a5bcbc;background:white;color:inherit;padding:7px 15px;border-radius:20px}
+section{padding:1em 0 3em}
+select{font:inherit;max-width:100%;padding:6px}
+.watch{max-width:310px;margin:18px auto;border-radius:34px;background:#103342;color:white;padding:24px}
+.watch strong{font-size:1.18em;color:#a3eee3}
+.watch button{color:#103342}
+button{font:inherit;cursor:pointer}
+</style>
+<b>感知理論　／　泳池離水</b><h1>還想游，幾時上岸？</h1>
+<p>虛構曲線示範。橫軸是相對時長，沒有分鐘換算。圖中任何位置均不代表安全界線。</p>
+<main><div id="keys"></div><svg viewBox="0 0 540 285" role="img" aria-label="三種目標的相對分數曲線與首次想停的位置"></svg>
+<div id="read" aria-live="polite"></div>
+<label>首次想停的位置　<b id="pos"></b><input id="wish" type="range" min="0" max="100" value="75"></label>
+<label>上岸後舒適度的峰值位置　<b id="peak"></b><input id="comfort" type="range" min="20" max="80" value="45"></label>
+<button onclick="wish.value=75;comfort.value=45;draw()">重設</button></main>
+<p>每條曲線的分數為 100 × exp[−((x − μ)/30)²]，μ 是各自的假設峰值位置。淡色帶標出舒適度達自身峰值 90% 的範圍。黑色虛線只表示首次想停，移動它不會改變任何曲線。</p>
+<small>三個目標各自歸一化，分數不能當作回訪機率或互相比較效益。這些峰值、曲線形狀及 90% 門檻均為示例。實際離水要考慮扶手、協助及站立能力。若頭暈或異常氣促，立即停止並求助。</small>
+<script>
+const $=id=>document.getElementById(id),wish=$('wish'),comfort=$('comfort');
+function draw(){
+let c=+comfort.value,w=+wish.value,d=30*Math.sqrt(-Math.log(.9)),X=x=>40+4.8*x,Y=y=>235-2.1*y;
+let s='<rect fill="#f9ebdf" x="'+X(c-d)+'" y="25" width="'+9.6*d+'" height="210"/>',k='';
+for(let i=0;i<=100;i+=20)s+='<path stroke="#cedde0" d="M40 '+Y(i)+'h480"/><g fill="#436075" text-anchor="middle" font-size="15"><text x="18" y="'+(Y(i)+5)+'">'+i+'</text><text x="'+X(i)+'" y="256">'+i+'</text></g>';
+s+='<g fill="#436075" font-size="15"><text x="5" y="15">相對分數</text><text x="238" y="280">相對時長</text></g>';
+for(let [name,m,color] of [['生理淨收益',60,'#006e70'],['離水後舒適',c,'#ae4909'],['再次到訪',35,'#6850ac']]){
+let a=[];for(let x=0;x<=100;x++)a.push(X(x)+','+Y(100*Math.exp(-(((x-m)/30)**2))));
+s+='<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+a.join(' ')+'"/><circle cx="'+X(m)+'" cy="25" r="5" fill="'+color+'"/>';
+k+='<span style="color:'+color+'">'+name+' '+m+'</span>'}
+document.querySelector('svg').innerHTML=s+'<path stroke="#143449" stroke-width="2" stroke-dasharray="5 4" d="M'+X(w)+' 20v215"/>';
+$('keys').innerHTML=k;$('pos').textContent=w;$('peak').textContent=c;
+$('read').textContent='舒適區間 '+(c-d).toFixed(1)+' 至 '+(c+d).toFixed(1)+'。首次想停落在區間'+(w<c-d?'之前':w>c+d?'之後':'之內')+'。'}
+wish.oninput=comfort.oninput=draw;draw()
+</script><section>
+<h2>950 米，仲差一個來回？</h2>
+<p>「方便管理，唔代表了解極限」</p>
+<p>手錶介面示例 · 所有資料均為模擬。試切換訊號，再提前結束，觀察已游距離和提示怎樣變化。</p>
+<label>連續葡萄糖監測（CGM）
+<select id="signal">
+<option>水下失聯</option><option>正常更新</option><option>重新連線補傳</option>
+</select></label>
+<div class="watch" aria-live="polite">
+<strong id="distance"></strong>
+<p id="data"></p>
+<p>剩餘體力及離水能力無法從讀數判定。</p>
+<p id="note"></p>
+<button id="end">結束並保留紀錄</button>
+<button id="ashore" hidden>我已平安上岸（選填）</button>
+</div>
+<button id="again">重試手錶情境</button>
+</section>
+<script>
+const signal=$('signal'),end=$('end');
+const ashore=$('ashore');
+let finished=false,confirmed=false;
+function showWatch(){
+  $('distance').textContent=finished?'已記錄 950 米':'已游 950 米 · 目標 1,000 米';
+  $('data').textContent=[
+    'CGM 連線中斷。上次更新於 12 分鐘前，當前讀數未知。',
+    'CGM 剛更新（模擬時間 10:30）。讀數在個人設定範圍內。',
+    'CGM 歷史紀錄已補回。仍在等待最新讀數。'
+  ][signal.selectedIndex];
+  $('note').textContent=finished?'紀錄已保留。請確認能安全離水，需要時請人協助。':'可隨時結束，休息不會中斷打卡。';
+  if(confirmed) $('note').textContent='今日平安無事，一樣值得慶祝。';
+  ashore.hidden=!finished||confirmed;
+  end.hidden=finished;
+}
+signal.onchange=showWatch;
+end.onclick=()=>{finished=true;showWatch();ashore.focus()};
+ashore.onclick=()=>{confirmed=true;showWatch();$('again').focus()};
+$('again').onclick=()=>{signal.selectedIndex=0;finished=false;confirmed=false;showWatch()};
+showWatch();
+</script>
+</html>
