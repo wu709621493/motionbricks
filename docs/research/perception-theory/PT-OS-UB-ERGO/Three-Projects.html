@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>同一筆紀錄，幾多種可能？｜感知理論 · 三項研究</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f5eb;--ink:#183e3a;--sea:#155955;--muted:#47635e;--orange:#a8431f;--line:#c3cec3;--mint:#e4eee4;--light:#fffef9}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.73 system-ui,"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+main{max-width:996px;padding:0 38px;margin:auto}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,.lead,.big,blockquote{font-family:"Songti TC","Songti SC","Noto Serif CJK TC",serif}
+h1{font-size:clamp(32px,4.7vw,49px);letter-spacing:.01em;line-height:1.4;margin:25px 0 11px}
+h2{font-size:clamp(25px,3vw,33px);line-height:1.42;margin:10px 0}
+h3{font-size:16px}
+header{padding-top:28px}
+.top{border-bottom:1px solid var(--sea);padding:0 0 13px;display:flex;align-items:center;justify-content:space-between}
+small,.eyebrow,.meta,.caption,footer{font-size:13px;color:var(--muted)}
+.eyebrow,.meta,.mono,.tag{font:600 12px/1.55 ui-monospace,"SFMono-Regular","DejaVu Sans Mono",monospace;letter-spacing:.07em}
+.eyebrow,b.num{color:var(--orange)}
+.meta{font-size:11px}
+.lead{font-size:19px;line-height:1.75;max-width:42em}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 5px}
+nav a{font-size:13px;text-decoration:none;padding:7px 14px;border:1px solid var(--line);border-radius:3px}
+nav a:hover,button:hover{background:var(--mint);border-color:var(--sea)}
+section{padding:36px 0 32px;border-bottom:1px solid var(--line)}
+section>p{max-width:52em}
+.block{border:1px solid var(--line);background:var(--light);margin-top:21px;border-radius:8px;overflow:hidden}
+.bar{padding:14px 22px;background:var(--mint);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bar label{font-weight:650;font-size:14px}
+select,button{border:1px solid #8bada0;border-radius:5px;background:var(--light);padding:7px 12px;cursor:pointer;color:var(--ink);font:inherit;font-size:15px;min-height:40px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.cols{display:grid;grid-template-columns:1fr 1.12fr;gap:24px;padding:22px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:3px 0 14px}
+.big{font-size:34px;line-height:1.3;font-weight:700;display:block;font-variant-numeric:tabular-nums}
+.accent,.big.em{color:var(--orange)}
+.nums small{font-size:13px}
+.slot{padding:19px 22px}
+.slot .caption{margin-top:9px}
+.steps{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 13px}
+.steps button{padding:5px;min-width:38px;min-height:39px;font-weight:bold}
+button[aria-pressed=true]{background:var(--sea);color:white}
+ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:t}
+li{counter-increment:t;padding:8px 0;border-top:1px solid var(--line);font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+li:before{content:counter(t);font:600 11px/21px monospace;color:#fff;background:var(--sea);text-align:center;width:21px;height:21px;border-radius:50%;margin-right:4px}
+li b{margin-left:auto;color:var(--orange)}
+.note{background:#f5eee2;border-left:3px solid var(--orange);padding:13px 17px;font-size:15px;margin-top:17px}
+details{margin-top:13px;font-size:14px;color:var(--muted)}
+summary{font-weight:650;color:var(--ink);cursor:pointer}
+details p{margin-top:8px}
+.range{flex:1;min-width:130px;max-width:460px;accent-color:var(--sea);cursor:pointer}
+output{min-width:30px;text-align:center;font-weight:700;color:var(--orange);font-size:20px}
+.badge{font-size:13px;display:inline-block;background:var(--mint);padding:3px 10px;border-radius:20px}
+#plot{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:100%;margin-bottom:10px}
+.bucket{display:grid;grid-template-rows:26px 75px 27px;align-items:end;text-align:center;font-size:14px}
+.rail{display:flex;align-items:flex-end;justify-content:center;height:75px;border-bottom:1px solid #66827e}
+.rail i{background:var(--sea);width:75%;max-width:55px;border-radius:4px 4px 0 0}
+.neg i{background:var(--orange)}
+.zero i{background:#7b8374}
+.bucket span{font-size:13px}
+.ubhead,.footline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:4px 0 0}
+td,th{padding:10px 12px;border-bottom:1px solid #d7dfd7;font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-size:13px;font-weight:600}
+tbody tr:last-child td{border:0}
+td:last-child,th:last-child{text-align:right}
+td:first-child{font-weight:bold;color:var(--orange)}
+#cards td:last-child{font-weight:bold}
+#cards tr.marked{background:#eaf2ea}
+.masks{display:flex;gap:8px 21px;flex-wrap:wrap}
+.masks label{font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--sea);margin:0}
+#egout{min-height:38px;margin-top:8px}
+blockquote{margin:24px 0 4px;font-size:20px;line-height:1.65;color:var(--sea)}
+footer{padding:22px 0 44px;overflow-wrap:anywhere}
+footer p{margin-top:9px}
+footer small{color:var(--orange)}
+.tag{color:var(--sea);letter-spacing:.02em}
+@media(max-width:690px){
+main{padding:0 17px}
+body{font-size:15px}.lead{font-size:17px}
+.top{gap:8px}.meta{font-size:10px;text-align:right}
+header{padding-top:19px}
+h1{margin-top:22px}
+.cols{grid-template-columns:1fr;gap:17px;padding:16px}
+.bar,.slot{padding:14px}
+.bar{gap:8px}
+section{padding:28px 0}
+.steps button{min-width:31px;padding:4px;min-height:38px;flex:1}
+.eyebrow{font-size:11px}
+th,td{padding:9px 3px;font-size:13px}
+#ergo .slot{padding:11px}
+#ergo table{table-layout:fixed}
+#ergo th:first-child{width:10%}
+#ergo th:nth-child(2){width:19%}
+#ergo th:nth-child(3){width:24%}
+#ergo th:nth-child(4){width:23%}
+nav a{padding:6px 9px;font-size:12px}
+nav{gap:6px}li{font-size:13px}
+#plot{margin-top:9px}.big{font-size:30px}
+.range{flex-basis:100%;max-width:none;order:3}
+select{max-width:100%}
+blockquote{font-size:18px}
+}
+@media print{
+@page{size:A4;margin:17mm}
+body{background:white;color:var(--ink);font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{padding:0}nav,.no-print{display:none}header{padding-top:0}
+section{padding:22px 0 15px}
+#ub,#ergo{break-before:page}
+h1{font-size:27pt}h2{font-size:21pt}
+.bar,.slot,.cols{padding:13px 15px}
+h1,h2,.block,.note,footer{break-inside:avoid}
+footer{padding:13px 0 0;font-size:9pt}blockquote{font-size:14pt}
+details{font-size:10pt}.steps button{min-width:29px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><span class="eyebrow">PERCEPTION THEORY　/　03</span><span class="meta">公開研究　·　2026.12.17</span></div>
+<h1>同一筆紀錄，幾多種可能？</h1>
+<p class="lead">老中醫問，若眾人早已停槳呢？這一次，我們也試改一個條件，看看原先的結論還站不站得住。</p>
+<nav aria-label="研究索引"><a href="#os">01　石階</a><a href="#ub">02　漏讀</a><a href="#ergo">03　休息</a></nav>
+</header>
+<noscript><p class="note">此頁的互動功能需要 JavaScript。下文保留預設案例及結論，亦可在瀏覽器離線開啟。</p></noscript>
+<section id="os">
+<div class="eyebrow">01　/　PROJECT ONE SENTENCE</div>
+<h2>下一題，等你答完先問。</h2>
+<p>只許問第 1 至 12 級各有幾種走法，能否從答數認出准行的步幅？每次可跨一級或四級，走到第七級有五種走法。換成可跨二、三、四級，答案仍然是五。再問第八級便看出分別，前者有七種，後者有八種。</p>
+<div class="block">
+<div class="bar"><label for="cap">候選步幅的上限</label><select id="cap"><option value="6">一至六級</option><option value="7">一至七級</option><option value="8">一至八級</option></select></div>
+<div class="cols">
+<div>
+<div class="nums" aria-live="polite"><div><small>候選規則</small><span class="big" id="n">63</span></div><div><small>固定題目</small><span class="big" id="fixed">4</span></div><div><small>按答追問</small><span class="big em" id="adaptive">3</span></div></div>
+<p id="example" class="caption">可固定問第 2、6、9、10 級。最短的固定組合共有 7 套。</p>
+</div>
+<div>
+<h3>選定一條規則，查看追問過程</h3>
+<div id="steps" class="steps" role="group" aria-label="允許的步幅，至少保留一項"><button aria-pressed="true" type="button">1</button><button aria-pressed="false" type="button">2</button><button aria-pressed="false" type="button">3</button><button aria-pressed="true" type="button">4</button><button aria-pressed="false" type="button">5</button><button aria-pressed="false" type="button">6</button></div>
+<p class="caption" id="chosen">目前准行一或四級。</p>
+<ol id="trace" aria-live="polite"><li>第 4 級有 2 種<b>餘 12 條</b></li><li>第 12 級有 26 種<b>餘 1 條</b></li></ol>
+</div></div></div>
+<p class="note"><b>先講清楚可選的規則。</b> 步幅上限由六級改到七級，原本四題便只能將 127 條規則分成 117 組。題目沒變，能確定的事情少了。</p>
+<details><summary>最少題數怎樣算出來？</summary><p>每條規則都是一組固定、非空的正整數步幅，可重複，每種步序分開計。只可問第 1 至 12 級各有幾多種走法，答數假定完全準確。固定題查遍 4,095 種非空組合。追問法逐輪選擇使最壞情況下總題數最少的題目，同分取較低級。這是辨認規則的題數，不能據此評定人有多聰明。</p></details>
+</section>
+<section id="ub">
+<div class="eyebrow">02　/　PROJECT UNBOUND</div>
+<h2>八次漏讀，知道幾多次答啱就夠？</h2>
+<p>沿用十二對虛構紀錄。A 收到六個正確、四個錯誤，兩次技術漏讀。B 收到五個正確、一個錯誤，六次漏讀。假設每次漏讀都有一個可判對錯的選擇。</p>
+<div class="block">
+<div class="bar"><label for="k">八個漏讀答案中，假設有幾個正確？</label><input id="k" type="range" min="0" max="8" step="1" value="4"><output id="kv" for="k">4</output></div>
+<div class="slot">
+<div class="ubhead"><h3>補全後的正確數差距　B 減 A</h3><span id="combs" class="badge">70 種補法</span></div>
+<div id="plot" role="img" aria-label="四個正確時，相差負一、一或三"><div class="bucket neg"><b></b><div class="rail"><i style="height:0.0%"></i></div><span>-3</span></div><div class="bucket neg"><b></b><div class="rail"><i style="height:0.0%"></i></div><span>-2</span></div><div class="bucket neg"><b>15</b><div class="rail"><i style="height:37.5%"></i></div><span>-1</span></div><div class="bucket zero"><b></b><div class="rail"><i style="height:0.0%"></i></div><span>0</span></div><div class="bucket "><b>40</b><div class="rail"><i style="height:100.0%"></i></div><span>+1</span></div><div class="bucket "><b></b><div class="rail"><i style="height:0.0%"></i></div><span>+2</span></div><div class="bucket "><b>15</b><div class="rail"><i style="height:37.5%"></i></div><span>+3</span></div><div class="bucket "><b></b><div class="rail"><i style="height:0.0%"></i></div><span>+4</span></div><div class="bucket "><b></b><div class="rail"><i style="height:0.0%"></i></div><span>+5</span></div></div>
+<p id="ubout" aria-live="polite">B 可以少一個，也可以多一個或三個，卻不可能打和。</p>
+<p class="caption">橫軸是正確數之差，柱頂是相應的補法數。每次調整都以該組最高柱作比例。沒有為任何補法指定機率。</p>
+</div></div>
+<p class="note"><b>兩個相容的世界。</b> 假設漏讀中有四個答對。若 A 佔兩個、B 佔兩個，總數是 8 比 7。若四個都來自 B，總數變成 6 比 9。要到至少六個漏讀答案正確，B 的補全總數先一定較高。實際傳到的正確數始終是 6 比 5。</p>
+<details><summary>孩子說停，表格要怎樣記？</summary><p>拒答、中止、未呈題和技術漏讀各自保留。只有技術漏讀進入上述假設。另以 64 種虛構狀態檢查，須同時處於活動中、有當下明確意願、備用通道可用、沒有叫停及沒有故障，才容許繼續。自動填入「繼續」無決定權。這只查規則，沒有測試裝置或接觸兒童。</p></details>
+</section>
+<section id="ergo">
+<div class="eyebrow">03　/　PROJECT ERGO</div>
+<h2>「你今日憑乜嘢休息？」</h2>
+<p>假設同一個人今個月都有 24,000 元可用。昨日照護家人幾耐，同今個月啲錢點嚟，分開寫。由 A 去到 E，每次只改一欄。試選一條規則，睇吓邊一刻開始要人解釋。</p>
+<div class="block">
+<div class="bar"><label for="rule">假設旁人憑甚麼接受「唔使交代」？</label><select id="rule">
+<option value="salary_only">有薪水</option><option value="salary_or_rent">有薪水或租金</option><option value="care_only">昨日有照護</option><option value="no_deficit">今月無赤字</option><option value="unconditional">人人都毋須交代</option>
+</select></div>
+<div class="slot">
+<div class="masks"><label><input type="checkbox" id="showh" checked>顯示照護時間</label><label><input type="checkbox" id="shows" checked>顯示款項來源</label></div>
+<table id="cards" aria-label="五份合成情境"><thead><tr><th>案</th><th>照護</th><th>來源</th><th>月結餘</th><th>免解釋？</th></tr></thead>
+<tbody><tr><td>A</td><td>8 小時</td><td>薪水</td><td>+6,000</td><td>是</td></tr><tr><td>B</td><td>8 小時</td><td>租金</td><td>+6,000</td><td>否</td></tr><tr><td>C</td><td>8 小時</td><td>家人支援</td><td>+6,000</td><td>否</td></tr><tr><td>D</td><td>0 小時</td><td>家人支援</td><td>+6,000</td><td>否</td></tr><tr><td>E</td><td>0 小時</td><td>家人支援</td><td>−3,000</td><td>否</td></tr></tbody></table>
+<p id="egout" aria-live="polite">A 換成 B，照護時間和可用金額一樣。只認薪水的規則在這裏改判。</p>
+<p class="caption">判斷只可使用表內已顯示的欄位。遮住資料時，從全部十二種情境重查，不能用卡號推測。五條規則都是為了找反例而寫，沒有量度任何人的尊嚴。</p>
+</div></div>
+<blockquote>「我今日咩都冇做。」<br>「咁你想休息，仲使唔使解釋？」</blockquote>
+<details><summary>點解要保留最後一張？</summary><p>沒有 E，「收支平衡才免解釋」和「人人都毋須解釋」在前四張有同樣回答。E 只把必要開支由 18,000 加到 27,000。回答可以揭示假想規則的分界，不能單靠這一題判斷真人為何擔心開支。昨日零小時照護亦不等於整日沒有做事。</p></details>
+</section>
+<footer>
+<div class="footline"><span class="tag">PyIgnite 0.2.0　/　C++17 · FP32</span><small>合成推演　·　無受試者資料</small></div>
+<p>吳孟城提出研究方向。感知理論三項研究公開版 v0.1。題材取自《離散飛鳥集》與兩項延伸。離線頁面只讀取內嵌結果。三組結果分開報告。</p>
+<p>原生 fused、scalar 與每批五筆的 fused 共核對 48,985 個輸出，逐項一致。另核對整數參照，最大絕對誤差小於 0.000002。<a href="https://github.com/wu709621493/motionbricks/tree/6a958959e0e17b3a8019705a42e5a3aabf8771b0/tools/pyignite">核心版本 6a95895</a>。未進行人體試驗。</p>
+</footer>
+</main>
+<script id="data" type="application/json">{"stairs":{"6":{"rules":63,"minimum":4,"panels":[[2,6,9,10],[4,9,10,11],[4,9,10,12],[6,8,9,10],[6,9,10,11],[8,9,10,11],[8,9,10,12]],"qualifying":1470,"four_question_signatures":63,"adaptive":{"worst":3,"first":4,"lengths":{"2":39,"3":24}}},"7":{"rules":127,"minimum":5,"panels":[[3,6,7,8,10],[4,7,9,10,12],[6,7,8,9,10],[6,7,9,10,11],[7,8,9,10,12]],"qualifying":666,"four_question_signatures":117,"adaptive":{"worst":4,"first":4,"lengths":{"2":48,"3":27,"4":52}}},"8":{"rules":255,"minimum":6,"panels":[[4,7,8,9,10,12]],"qualifying":211,"four_question_signatures":209,"adaptive":{"worst":5,"first":4,"lengths":{"2":99,"3":66,"4":40,"5":50}}}},"documents":{"routes":4,"combinations":8,"edition_flips":0},"unbound":{"tally":{"A":{"C":6,"W":4,"U":2},"B":{"C":5,"W":1,"U":6}},"bounds":[{"k":0,"low":-1,"high":-1,"counts":{"-1":1},"completions":1},{"k":1,"low":-2,"high":0,"counts":{"-2":2,"0":6},"completions":8},{"k":2,"low":-3,"high":1,"counts":{"-3":1,"-1":12,"1":15},"completions":28},{"k":3,"low":-2,"high":2,"counts":{"-2":6,"0":30,"2":20},"completions":56},{"k":4,"low":-1,"high":3,"counts":{"-1":15,"1":40,"3":15},"completions":70},{"k":5,"low":0,"high":4,"counts":{"0":20,"2":30,"4":6},"completions":56},{"k":6,"low":1,"high":5,"counts":{"1":15,"3":12,"5":1},"completions":28},{"k":7,"low":2,"high":4,"counts":{"2":6,"4":2},"completions":8},{"k":8,"low":3,"high":3,"counts":{"3":1},"completions":1}],"grid":2187,"common_both":6},"stop":{"states":64,"continued":2,"restart":0,"transitions":2048},"ergo":{"policies":{"minimum":3,"triples":40,"chain":{"care_only":"11100","salary_only":"10000","salary_or_rent":"11000","no_deficit":"11110","unconditional":"11111"}},"scenarios":48,"distinct_inputs":24,"pairs":18,"mask_sizes":[6,2,3,1],"changed":{"care":6,"wage":8,"own":8,"budget":0}},"trace":{"6":{"1":[[4,1,20],[9,1,2],[1,1,1]],"2":[[4,1,20],[9,0,4],[10,1,1]],"1-2":[[4,5,4],[6,13,1]],"3":[[4,0,7],[5,0,3],[9,1,1]],"1-3":[[4,3,4],[6,6,1]],"2-3":[[4,1,20],[9,5,3],[11,9,1]],"1-2-3":[[4,7,4],[6,24,1]],"4":[[4,1,20],[9,0,4],[10,0,1]],"1-4":[[4,2,12],[12,26,1]],"2-4":[[4,2,12],[12,13,1]],"1-2-4":[[4,6,4],[6,18,1]],"3-4":[[4,1,20],[9,1,2],[1,0,1]],"1-3-4":[[4,4,4],[6,9,1]],"2-3-4":[[4,2,12],[12,36,1]],"1-2-3-4":[[4,8,4],[6,29,1]],"5":[[4,0,7],[5,1,4],[11,0,1]],"1-5":[[4,1,20],[9,6,1]],"2-5":[[4,1,20],[9,3,4],[12,4,1]],"1-2-5":[[4,5,4],[6,15,1]],"3-5":[[4,0,7],[5,1,4],[11,3,1]],"1-3-5":[[4,3,4],[6,8,1]],"2-3-5":[[4,1,20],[9,8,1]],"1-2-3-5":[[4,7,4],[6,26,1]],"4-5":[[4,1,20],[9,2,2],[6,0,1]],"1-4-5":[[4,2,12],[12,60,1]],"2-4-5":[[4,2,12],[12,16,1]],"1-2-4-5":[[4,6,4],[6,20,1]],"3-4-5":[[4,1,20],[9,3,4],[12,8,1]],"1-3-4-5":[[4,4,4],[6,11,1]],"2-3-4-5":[[4,2,12],[12,57,1]],"1-2-3-4-5":[[4,8,4],[6,31,1]],"6":[[4,0,7],[5,0,3],[9,0,1]],"1-6":[[4,1,20],[9,5,3],[11,7,1]],"2-6":[[4,1,20],[9,0,4],[10,4,1]],"1-2-6":[[4,5,4],[6,14,1]],"3-6":[[4,0,7],[5,0,3],[9,3,1]],"1-3-6":[[4,3,4],[6,7,1]],"2-3-6":[[4,1,20],[9,7,1]],"1-2-3-6":[[4,7,4],[6,25,1]],"4-6":[[4,1,20],[9,0,4],[10,2,1]],"1-4-6":[[4,2,12],[12,46,1]],"2-4-6":[[4,2,12],[12,24,1]],"1-2-4-6":[[4,6,4],[6,19,1]],"3-4-6":[[4,1,20],[9,3,4],[12,6,1]],"1-3-4-6":[[4,4,4],[6,10,1]],"2-3-4-6":[[4,2,12],[12,50,1]],"1-2-3-4-6":[[4,8,4],[6,30,1]],"5-6":[[4,0,7],[5,1,4],[11,2,1]],"1-5-6":[[4,1,20],[9,10,2],[1,1,1]],"2-5-6":[[4,1,20],[9,3,4],[12,9,1]],"1-2-5-6":[[4,5,4],[6,16,1]],"3-5-6":[[4,0,7],[5,1,4],[11,5,1]],"1-3-5-6":[[4,3,4],[6,9,1]],"2-3-5-6":[[4,1,20],[9,10,2],[1,0,1]],"1-2-3-5-6":[[4,7,4],[6,27,1]],"4-5-6":[[4,1,20],[9,2,2],[6,1,1]],"1-4-5-6":[[4,2,12],[12,86,1]],"2-4-5-6":[[4,2,12],[12,27,1]],"1-2-4-5-6":[[4,6,4],[6,21,1]],"3-4-5-6":[[4,1,20],[9,5,3],[11,8,1]],"1-3-4-5-6":[[4,4,4],[6,12,1]],"2-3-4-5-6":[[4,2,12],[12,71,1]],"1-2-3-4-5-6":[[4,8,4],[6,32,1]]},"7":{"1":[[4,1,40],[2,1,24],[8,1,5],[9,1,1]],"2":[[4,1,40],[2,1,24],[8,1,5],[9,0,1]],"1-2":[[4,5,8],[7,21,1]],"3":[[4,0,15],[7,0,7],[5,0,3],[9,1,1]],"1-3":[[4,3,8],[8,13,1]],"2-3":[[4,1,40],[2,1,24],[8,4,3],[10,7,1]],"1-2-3":[[4,7,8],[7,44,1]],"4":[[4,1,40],[2,0,16],[7,0,4],[10,0,1]],"1-4":[[4,2,24],[6,4,10],[11,19,1]],"2-4":[[4,2,24],[6,3,4],[7,0,1]],"1-2-4":[[4,6,8],[7,31,1]],"3-4":[[4,1,40],[2,0,16],[7,2,4],[10,3,1]],"1-3-4":[[4,4,8],[8,25,1]],"2-3-4":[[4,2,24],[6,4,10],[11,24,1]],"1-2-3-4":[[4,8,8],[7,56,1]],"5":[[4,0,15],[7,0,7],[5,1,4],[11,0,1]],"1-5":[[4,1,40],[2,1,24],[8,5,1]],"2-5":[[4,1,40],[2,1,24],[8,1,5],[9,3,1]],"1-2-5":[[4,5,8],[7,26,1]],"3-5":[[4,0,15],[7,0,7],[5,1,4],[11,3,1]],"1-3-5":[[4,3,8],[8,19,1]],"2-3-5":[[4,1,40],[2,1,24],[8,6,5],[11,16,1]],"1-2-3-5":[[4,7,8],[7,49,1]],"4-5":[[4,1,40],[2,0,16],[7,0,4],[10,1,1]],"1-4-5":[[4,2,24],[6,6,2],[7,8,1]],"2-4-5":[[4,2,24],[6,3,4],[7,2,1]],"1-2-4-5":[[4,6,8],[7,36,1]],"3-4-5":[[4,1,40],[2,0,16],[7,2,4],[10,4,1]],"1-3-4-5":[[4,4,8],[8,31,1]],"2-3-4-5":[[4,2,24],[6,4,10],[11,37,1]],"1-2-3-4-5":[[4,8,8],[7,61,1]],"6":[[4,0,15],[7,0,7],[5,0,3],[9,0,1]],"1-6":[[4,1,40],[2,1,24],[8,4,3],[10,6,1]],"2-6":[[4,1,40],[2,1,24],[8,3,5],[9,0,1]],"1-2-6":[[4,5,8],[7,23,1]],"3-6":[[4,0,15],[7,0,7],[5,0,3],[9,3,1]],"1-3-6":[[4,3,8],[8,16,1]],"2-3-6":[[4,1,40],[2,1,24],[8,6,5],[11,15,1]],"1-2-3-6":[[4,7,8],[7,46,1]],"4-6":[[4,1,40],[2,0,16],[7,0,4],[10,2,1]],"1-4-6":[[4,2,24],[6,5,6],[9,14,1]],"2-4-6":[[4,2,24],[6,4,10],[11,0,1]],"1-2-4-6":[[4,6,8],[7,33,1]],"3-4-6":[[4,1,40],[2,0,16],[7,2,4],[10,5,1]],"1-3-4-6":[[4,4,8],[8,28,1]],"2-3-4-6":[[4,2,24],[6,5,6],[9,13,1]],"1-2-3-4-6":[[4,8,8],[7,58,1]],"5-6":[[4,0,15],[7,0,7],[5,1,4],[11,2,1]],"1-5-6":[[4,1,40],[2,1,24],[8,8,3],[10,13,1]],"2-5-6":[[4,1,40],[2,1,24],[8,3,5],[9,3,1]],"1-2-5-6":[[4,5,8],[7,28,1]],"3-5-6":[[4,0,15],[7,0,7],[5,1,4],[11,5,1]],"1-3-5-6":[[4,3,8],[8,22,1]],"2-3-5-6":[[4,1,40],[2,1,24],[8,8,3],[10,17,1]],"1-2-3-5-6":[[4,7,8],[7,51,1]],"4-5-6":[[4,1,40],[2,0,16],[7,0,4],[10,3,1]],"1-4-5-6":[[4,2,24],[6,7,2],[7,10,1]],"2-4-5-6":[[4,2,24],[6,4,10],[11,12,1]],"1-2-4-5-6":[[4,6,8],[7,38,1]],"3-4-5-6":[[4,1,40],[2,0,16],[7,2,4],[10,6,1]],"1-3-4-5-6":[[4,4,8],[8,34,1]],"2-3-4-5-6":[[4,2,24],[6,5,6],[9,18,1]],"1-2-3-4-5-6":[[4,8,8],[7,63,1]],"7":[[4,0,15],[7,1,8],[3,0,4],[12,0,1]],"1-7":[[4,1,40],[2,1,24],[8,3,5],[9,4,1]],"2-7":[[4,1,40],[2,1,24],[8,1,5],[9,2,1]],"1-2-7":[[4,5,8],[7,22,1]],"3-7":[[4,0,15],[7,1,8],[3,1,4],[12,1,1]],"1-3-7":[[4,3,8],[8,15,1]],"2-3-7":[[4,1,40],[2,1,24],[8,4,3],[10,9,1]],"1-2-3-7":[[4,7,8],[7,45,1]],"4-7":[[4,1,40],[2,0,16],[7,1,4],[10,0,1]],"1-4-7":[[4,2,24],[6,4,10],[11,26,1]],"2-4-7":[[4,2,24],[6,3,4],[7,1,1]],"1-2-4-7":[[4,6,8],[7,32,1]],"3-4-7":[[4,1,40],[2,0,16],[7,3,4],[10,5,1]],"1-3-4-7":[[4,4,8],[8,27,1]],"2-3-4-7":[[4,2,24],[6,4,10],[11,29,1]],"1-2-3-4-7":[[4,8,8],[7,57,1]],"5-7":[[4,0,15],[7,1,8],[3,0,4],[12,2,1]],"1-5-7":[[4,1,40],[2,1,24],[8,7,1]],"2-5-7":[[4,1,40],[2,1,24],[8,1,5],[9,5,1]],"1-2-5-7":[[4,5,8],[7,27,1]],"3-5-7":[[4,0,15],[7,1,8],[3,1,4],[12,3,1]],"1-3-5-7":[[4,3,8],[8,21,1]],"2-3-5-7":[[4,1,40],[2,1,24],[8,6,5],[11,19,1]],"1-2-3-5-7":[[4,7,8],[7,50,1]],"4-5-7":[[4,1,40],[2,0,16],[7,1,4],[10,1,1]],"1-4-5-7":[[4,2,24],[6,6,2],[7,9,1]],"2-4-5-7":[[4,2,24],[6,3,4],[7,3,1]],"1-2-4-5-7":[[4,6,8],[7,37,1]],"3-4-5-7":[[4,1,40],[2,0,16],[7,3,4],[10,6,1]],"1-3-4-5-7":[[4,4,8],[8,33,1]],"2-3-4-5-7":[[4,2,24],[6,4,10],[11,42,1]],"1-2-3-4-5-7":[[4,8,8],[7,62,1]],"6-7":[[4,0,15],[7,1,8],[3,0,4],[12,1,1]],"1-6-7":[[4,1,40],[2,1,24],[8,6,5],[11,12,1]],"2-6-7":[[4,1,40],[2,1,24],[8,3,5],[9,2,1]],"1-2-6-7":[[4,5,8],[7,24,1]],"3-6-7":[[4,0,15],[7,1,8],[3,1,4],[12,5,1]],"1-3-6-7":[[4,3,8],[8,18,1]],"2-3-6-7":[[4,1,40],[2,1,24],[8,6,5],[11,18,1]],"1-2-3-6-7":[[4,7,8],[7,47,1]],"4-6-7":[[4,1,40],[2,0,16],[7,1,4],[10,2,1]],"1-4-6-7":[[4,2,24],[6,5,6],[9,17,1]],"2-4-6-7":[[4,2,24],[6,4,10],[11,5,1]],"1-2-4-6-7":[[4,6,8],[7,34,1]],"3-4-6-7":[[4,1,40],[2,0,16],[7,3,4],[10,7,1]],"1-3-4-6-7":[[4,4,8],[8,30,1]],"2-3-4-6-7":[[4,2,24],[6,5,6],[9,15,1]],"1-2-3-4-6-7":[[4,8,8],[7,59,1]],"5-6-7":[[4,0,15],[7,1,8],[3,0,4],[12,3,1]],"1-5-6-7":[[4,1,40],[2,1,24],[8,10,1]],"2-5-6-7":[[4,1,40],[2,1,24],[8,3,5],[9,5,1]],"1-2-5-6-7":[[4,5,8],[7,29,1]],"3-5-6-7":[[4,0,15],[7,1,8],[3,1,4],[12,7,1]],"1-3-5-6-7":[[4,3,8],[8,24,1]],"2-3-5-6-7":[[4,1,40],[2,1,24],[8,8,3],[10,19,1]],"1-2-3-5-6-7":[[4,7,8],[7,52,1]],"4-5-6-7":[[4,1,40],[2,0,16],[7,1,4],[10,3,1]],"1-4-5-6-7":[[4,2,24],[6,7,2],[7,11,1]],"2-4-5-6-7":[[4,2,24],[6,4,10],[11,17,1]],"1-2-4-5-6-7":[[4,6,8],[7,39,1]],"3-4-5-6-7":[[4,1,40],[2,0,16],[7,3,4],[10,8,1]],"1-3-4-5-6-7":[[4,4,8],[8,36,1]],"2-3-4-5-6-7":[[4,2,24],[6,5,6],[9,20,1]],"1-2-3-4-5-6-7":[[4,8,8],[7,64,1]]},"8":{"1":[[4,1,80],[2,1,48],[11,1,1]],"2":[[4,1,80],[2,1,48],[11,0,4],[8,1,1]],"1-2":[[4,5,16],[8,34,1]],"3":[[4,0,31],[8,0,11],[7,0,5],[5,0,3],[9,1,1]],"1-3":[[4,3,16],[10,28,1]],"2-3":[[4,1,80],[2,1,48],[11,9,3],[12,12,1]],"1-2-3":[[4,7,16],[8,81,1]],"4":[[4,1,80],[2,0,32],[5,0,16],[7,0,4],[12,1,1]],"1-4":[[4,2,48],[8,7,5],[7,5,1]],"2-4":[[4,2,48],[8,5,4],[7,0,1]],"1-2-4":[[4,6,16],[8,55,1]],"3-4":[[4,1,80],[2,0,32],[5,0,16],[7,2,4],[12,2,1]],"1-3-4":[[4,4,16],[9,40,1]],"2-3-4":[[4,2,48],[8,8,7],[9,11,1]],"1-2-3-4":[[4,8,16],[8,108,1]],"5":[[4,0,31],[8,0,11],[7,0,5],[5,1,2],[6,0,1]],"1-5":[[4,1,80],[2,1,48],[11,11,3],[9,6,1]],"2-5":[[4,1,80],[2,1,48],[11,4,2],[8,1,1]],"1-2-5":[[4,5,16],[8,44,1]],"3-5":[[4,0,31],[8,2,4],[12,1,1]],"1-3-5":[[4,3,16],[10,47,1]],"2-3-5":[[4,1,80],[2,1,48],[11,16,3],[5,3,1]],"1-2-3-5":[[4,7,16],[8,93,1]],"4-5":[[4,1,80],[2,0,32],[5,1,16],[7,0,4],[12,1,1]],"1-4-5":[[4,2,48],[8,11,6],[11,41,1]],"2-4-5":[[4,2,48],[8,5,4],[7,2,1]],"1-2-4-5":[[4,6,16],[8,65,1]],"3-4-5":[[4,1,80],[2,0,32],[5,1,16],[7,2,4],[12,8,1]],"1-3-4-5":[[4,4,16],[9,53,1]],"2-3-4-5":[[4,2,48],[8,10,6],[12,57,1]],"1-2-3-4-5":[[4,8,16],[8,120,1]],"6":[[4,0,31],[8,0,11],[7,0,5],[5,0,3],[9,0,1]],"1-6":[[4,1,80],[2,1,48],[11,7,3],[8,4,1]],"2-6":[[4,1,80],[2,1,48],[11,0,4],[8,3,1]],"1-2-6":[[4,5,16],[8,39,1]],"3-6":[[4,0,31],[8,0,11],[7,0,5],[5,0,3],[9,3,1]],"1-3-6":[[4,3,16],[10,39,1]],"2-3-6":[[4,1,80],[2,1,48],[11,15,2],[1,0,1]],"1-2-3-6":[[4,7,16],[8,86,1]],"4-6":[[4,1,80],[2,0,32],[5,0,16],[7,0,4],[12,2,1]],"1-4-6":[[4,2,48],[8,10,6],[12,46,1]],"2-4-6":[[4,2,48],[8,7,5],[7,0,1]],"1-2-4-6":[[4,6,16],[8,60,1]],"3-4-6":[[4,1,80],[2,0,32],[5,0,16],[7,2,4],[12,6,1]],"1-3-4-6":[[4,4,16],[9,46,1]],"2-3-4-6":[[4,2,48],[8,10,6],[12,50,1]],"1-2-3-4-6":[[4,8,16],[8,113,1]],"5-6":[[4,0,31],[8,0,11],[7,0,5],[5,1,2],[6,1,1]],"1-5-6":[[4,1,80],[2,1,48],[11,19,2],[1,1,1]],"2-5-6":[[4,1,80],[2,1,48],[11,6,3],[12,9,1]],"1-2-5-6":[[4,5,16],[8,49,1]],"3-5-6":[[4,0,31],[8,2,4],[12,5,1]],"1-3-5-6":[[4,3,16],[10,58,1]],"2-3-5-6":[[4,1,80],[2,1,48],[11,24,2],[1,0,1]],"1-2-3-5-6":[[4,7,16],[8,98,1]],"4-5-6":[[4,1,80],[2,0,32],[5,1,16],[7,0,4],[12,2,1]],"1-4-5-6":[[4,2,48],[8,14,2],[6,7,1]],"2-4-5-6":[[4,2,48],[8,7,5],[7,2,1]],"1-2-4-5-6":[[4,6,16],[8,70,1]],"3-4-5-6":[[4,1,80],[2,0,32],[5,1,16],[7,2,4],[12,12,1]],"1-3-4-5-6":[[4,4,16],[9,59,1]],"2-3-4-5-6":[[4,2,48],[8,12,4],[9,18,1]],"1-2-3-4-5-6":[[4,8,16],[8,125,1]],"7":[[4,0,31],[8,0,11],[7,1,6],[3,0,4],[12,0,1]],"1-7":[[4,1,80],[2,1,48],[11,6,3],[12,7,1]],"2-7":[[4,1,80],[2,1,48],[11,3,4],[8,1,1]],"1-2-7":[[4,5,16],[8,36,1]],"3-7":[[4,0,31],[8,0,11],[7,1,6],[3,1,2],[6,1,1]],"1-3-7":[[4,3,16],[10,34,1]],"2-3-7":[[4,1,80],[2,1,48],[11,12,2],[1,0,1]],"1-2-3-7":[[4,7,16],[8,83,1]],"4-7":[[4,1,80],[2,0,32],[5,0,16],[7,1,4],[12,1,1]],"1-4-7":[[4,2,48],[8,9,3],[10,18,1]],"2-4-7":[[4,2,48],[8,5,4],[7,1,1]],"1-2-4-7":[[4,6,16],[8,57,1]],"3-4-7":[[4,1,80],[2,0,32],[5,0,16],[7,3,4],[12,2,1]],"1-3-4-7":[[4,4,16],[9,43,1]],"2-3-4-7":[[4,2,48],[8,8,7],[9,13,1]],"1-2-3-4-7":[[4,8,16],[8,110,1]],"5-7":[[4,0,31],[8,0,11],[7,1,6],[3,0,4],[12,2,1]],"1-5-7":[[4,1,80],[2,1,48],[11,16,3],[5,2,1]],"2-5-7":[[4,1,80],[2,1,48],[11,7,3],[8,1,1]],"1-2-5-7":[[4,5,16],[8,46,1]],"3-5-7":[[4,0,31],[8,2,4],[12,3,1]],"1-3-5-7":[[4,3,16],[10,53,1]],"2-3-5-7":[[4,1,80],[2,1,48],[11,19,2],[1,0,1]],"1-2-3-5-7":[[4,7,16],[8,95,1]],"4-5-7":[[4,1,80],[2,0,32],[5,1,16],[7,1,4],[12,3,1]],"1-4-5-7":[[4,2,48],[8,13,4],[11,48,1]],"2-4-5-7":[[4,2,48],[8,5,4],[7,3,1]],"1-2-4-5-7":[[4,6,16],[8,67,1]],"3-4-5-7":[[4,1,80],[2,0,32],[5,1,16],[7,3,4],[12,10,1]],"1-3-4-5-7":[[4,4,16],[9,56,1]],"2-3-4-5-7":[[4,2,48],[8,10,6],[12,65,1]],"1-2-3-4-5-7":[[4,8,16],[8,122,1]],"6-7":[[4,0,31],[8,0,11],[7,1,6],[3,0,4],[12,1,1]],"1-6-7":[[4,1,80],[2,1,48],[11,12,2],[1,1,1]],"2-6-7":[[4,1,80],[2,1,48],[11,3,4],[8,3,1]],"1-2-6-7":[[4,5,16],[8,41,1]],"3-6-7":[[4,0,31],[8,0,11],[7,1,6],[3,1,2],[6,2,1]],"1-3-6-7":[[4,3,16],[10,45,1]],"2-3-6-7":[[4,1,80],[2,1,48],[11,18,2],[5,2,1]],"1-2-3-6-7":[[4,7,16],[8,88,1]],"4-6-7":[[4,1,80],[2,0,32],[5,0,16],[7,1,4],[12,2,1]],"1-4-6-7":[[4,2,48],[8,12,4],[9,17,1]],"2-4-6-7":[[4,2,48],[8,7,5],[7,1,1]],"1-2-4-6-7":[[4,6,16],[8,62,1]],"3-4-6-7":[[4,1,80],[2,0,32],[5,0,16],[7,3,4],[12,6,1]],"1-3-4-6-7":[[4,4,16],[9,49,1]],"2-3-4-6-7":[[4,2,48],[8,10,6],[12,56,1]],"1-2-3-4-6-7":[[4,8,16],[8,115,1]],"5-6-7":[[4,0,31],[8,0,11],[7,1,6],[3,0,4],[12,3,1]],"1-5-6-7":[[4,1,80],[2,1,48],[11,24,2],[1,1,1]],"2-5-6-7":[[4,1,80],[2,1,48],[11,9,3],[12,11,1]],"1-2-5-6-7":[[4,5,16],[8,51,1]],"3-5-6-7":[[4,0,31],[8,2,4],[12,7,1]],"1-3-5-6-7":[[4,3,16],[10,64,1]],"2-3-5-6-7":[[4,1,80],[2,1,48],[11,27,1]],"1-2-3-5-6-7":[[4,7,16],[8,100,1]],"4-5-6-7":[[4,1,80],[2,0,32],[5,1,16],[7,1,4],[12,4,1]],"1-4-5-6-7":[[4,2,48],[8,16,1]],"2-4-5-6-7":[[4,2,48],[8,7,5],[7,3,1]],"1-2-4-5-6-7":[[4,6,16],[8,72,1]],"3-4-5-6-7":[[4,1,80],[2,0,32],[5,1,16],[7,3,4],[12,14,1]],"1-3-4-5-6-7":[[4,4,16],[9,62,1]],"2-3-4-5-6-7":[[4,2,48],[8,12,4],[9,20,1]],"1-2-3-4-5-6-7":[[4,8,16],[8,127,1]],"8":[[4,0,31],[8,1,12],[12,0,3],[5,0,2],[7,0,1]],"1-8":[[4,1,80],[2,1,48],[11,5,1]],"2-8":[[4,1,80],[2,1,48],[11,0,4],[8,2,1]],"1-2-8":[[4,5,16],[8,35,1]],"3-8":[[4,0,31],[8,1,12],[12,1,5],[11,2,3],[10,0,1]],"1-3-8":[[4,3,16],[10,31,1]],"2-3-8":[[4,1,80],[2,1,48],[11,11,3],[9,5,1]],"1-2-3-8":[[4,7,16],[8,82,1]],"4-8":[[4,1,80],[2,0,32],[5,0,16],[7,0,4],[12,3,1]],"1-4-8":[[4,2,48],[8,8,7],[9,12,1]],"2-4-8":[[4,2,48],[8,6,4],[7,0,1]],"1-2-4-8":[[4,6,16],[8,56,1]],"3-4-8":[[4,1,80],[2,0,32],[5,0,16],[7,2,4],[12,4,1]],"1-3-4-8":[[4,4,16],[9,42,1]],"2-3-4-8":[[4,2,48],[8,9,3],[10,19,1]],"1-2-3-4-8":[[4,8,16],[8,109,1]],"5-8":[[4,0,31],[8,1,12],[12,0,3],[5,1,1]],"1-5-8":[[4,1,80],[2,1,48],[11,15,2],[1,1,1]],"2-5-8":[[4,1,80],[2,1,48],[11,4,2],[8,2,1]],"1-2-5-8":[[4,5,16],[8,45,1]],"3-5-8":[[4,0,31],[8,3,4],[12,1,1]],"1-3-5-8":[[4,3,16],[10,50,1]],"2-3-5-8":[[4,1,80],[2,1,48],[11,18,2],[5,3,1]],"1-2-3-5-8":[[4,7,16],[8,94,1]],"4-5-8":[[4,1,80],[2,0,32],[5,1,16],[7,0,4],[12,3,1]],"1-4-5-8":[[4,2,48],[8,12,4],[9,19,1]],"2-4-5-8":[[4,2,48],[8,6,4],[7,2,1]],"1-2-4-5-8":[[4,6,16],[8,66,1]],"3-4-5-8":[[4,1,80],[2,0,32],[5,1,16],[7,2,4],[12,10,1]],"1-3-4-5-8":[[4,4,16],[9,55,1]],"2-3-4-5-8":[[4,2,48],[8,11,6],[11,39,1]],"1-2-3-4-5-8":[[4,8,16],[8,121,1]],"6-8":[[4,0,31],[8,1,12],[12,1,5],[11,0,2],[7,0,1]],"1-6-8":[[4,1,80],[2,1,48],[11,11,3],[9,7,1]],"2-6-8":[[4,1,80],[2,1,48],[11,0,4],[8,4,1]],"1-2-6-8":[[4,5,16],[8,40,1]],"3-6-8":[[4,0,31],[8,1,12],[12,5,2],[7,0,1]],"1-3-6-8":[[4,3,16],[10,42,1]],"2-3-6-8":[[4,1,80],[2,1,48],[11,17,1]],"1-2-3-6-8":[[4,7,16],[8,87,1]],"4-6-8":[[4,1,80],[2,0,32],[5,0,16],[7,0,4],[12,4,1]],"1-4-6-8":[[4,2,48],[8,11,6],[11,35,1]],"2-4-6-8":[[4,2,48],[8,8,7],[9,0,1]],"1-2-4-6-8":[[4,6,16],[8,61,1]],"3-4-6-8":[[4,1,80],[2,0,32],[5,0,16],[7,2,4],[12,8,1]],"1-3-4-6-8":[[4,4,16],[9,48,1]],"2-3-4-6-8":[[4,2,48],[8,11,6],[11,32,1]],"1-2-3-4-6-8":[[4,8,16],[8,114,1]],"5-6-8":[[4,0,31],[8,1,12],[12,1,5],[11,2,3],[10,1,1]],"1-5-6-8":[[4,1,80],[2,1,48],[11,23,1]],"2-5-6-8":[[4,1,80],[2,1,48],[11,6,3],[12,12,1]],"1-2-5-6-8":[[4,5,16],[8,50,1]],"3-5-6-8":[[4,0,31],[8,3,4],[12,5,1]],"1-3-5-6-8":[[4,3,16],[10,61,1]],"2-3-5-6-8":[[4,1,80],[2,1,48],[11,26,1]],"1-2-3-5-6-8":[[4,7,16],[8,99,1]],"4-5-6-8":[[4,1,80],[2,0,32],[5,1,16],[7,0,4],[12,4,1]],"1-4-5-6-8":[[4,2,48],[8,15,1]],"2-4-5-6-8":[[4,2,48],[8,8,7],[9,5,1]],"1-2-4-5-6-8":[[4,6,16],[8,71,1]],"3-4-5-6-8":[[4,1,80],[2,0,32],[5,1,16],[7,2,4],[12,14,1]],"1-3-4-5-6-8":[[4,4,16],[9,61,1]],"2-3-4-5-6-8":[[4,2,48],[8,13,4],[11,47,1]],"1-2-3-4-5-6-8":[[4,8,16],[8,126,1]],"7-8":[[4,0,31],[8,1,12],[12,0,3],[5,0,2],[7,1,1]],"1-7-8":[[4,1,80],[2,1,48],[11,10,1]],"2-7-8":[[4,1,80],[2,1,48],[11,3,4],[8,2,1]],"1-2-7-8":[[4,5,16],[8,37,1]],"3-7-8":[[4,0,31],[8,1,12],[12,1,5],[11,2,3],[10,2,1]],"1-3-7-8":[[4,3,16],[10,37,1]],"2-3-7-8":[[4,1,80],[2,1,48],[11,14,1]],"1-2-3-7-8":[[4,7,16],[8,84,1]],"4-7-8":[[4,1,80],[2,0,32],[5,0,16],[7,1,4],[12,3,1]],"1-4-7-8":[[4,2,48],[8,10,6],[12,45,1]],"2-4-7-8":[[4,2,48],[8,6,4],[7,1,1]],"1-2-4-7-8":[[4,6,16],[8,58,1]],"3-4-7-8":[[4,1,80],[2,0,32],[5,0,16],[7,3,4],[12,4,1]],"1-3-4-7-8":[[4,4,16],[9,45,1]],"2-3-4-7-8":[[4,2,48],[8,9,3],[10,21,1]],"1-2-3-4-7-8":[[4,8,16],[8,111,1]],"5-7-8":[[4,0,31],[8,1,12],[12,2,1]],"1-5-7-8":[[4,1,80],[2,1,48],[11,20,2],[1,1,1]],"2-5-7-8":[[4,1,80],[2,1,48],[11,7,3],[8,2,1]],"1-2-5-7-8":[[4,5,16],[8,47,1]],"3-5-7-8":[[4,0,31],[8,3,4],[12,3,1]],"1-3-5-7-8":[[4,3,16],[10,56,1]],"2-3-5-7-8":[[4,1,80],[2,1,48],[11,21,1]],"1-2-3-5-7-8":[[4,7,16],[8,96,1]],"4-5-7-8":[[4,1,80],[2,0,32],[5,1,16],[7,1,4],[12,5,1]],"1-4-5-7-8":[[4,2,48],[8,14,2],[6,6,1]],"2-4-5-7-8":[[4,2,48],[8,6,4],[7,3,1]],"1-2-4-5-7-8":[[4,6,16],[8,68,1]],"3-4-5-7-8":[[4,1,80],[2,0,32],[5,1,16],[7,3,4],[12,12,1]],"1-3-4-5-7-8":[[4,4,16],[9,58,1]],"2-3-4-5-7-8":[[4,2,48],[8,11,6],[11,44,1]],"1-2-3-4-5-7-8":[[4,8,16],[8,123,1]],"6-7-8":[[4,0,31],[8,1,12],[12,1,5],[11,0,2],[7,1,1]],"1-6-7-8":[[4,1,80],[2,1,48],[11,16,3],[5,1,1]],"2-6-7-8":[[4,1,80],[2,1,48],[11,3,4],[8,4,1]],"1-2-6-7-8":[[4,5,16],[8,42,1]],"3-6-7-8":[[4,0,31],[8,1,12],[12,5,2],[7,1,1]],"1-3-6-7-8":[[4,3,16],[10,48,1]],"2-3-6-7-8":[[4,1,80],[2,1,48],[11,20,2],[1,0,1]],"1-2-3-6-7-8":[[4,7,16],[8,89,1]],"4-6-7-8":[[4,1,80],[2,0,32],[5,0,16],[7,1,4],[12,4,1]],"1-4-6-7-8":[[4,2,48],[8,13,4],[11,42,1]],"2-4-6-7-8":[[4,2,48],[8,8,7],[9,2,1]],"1-2-4-6-7-8":[[4,6,16],[8,63,1]],"3-4-6-7-8":[[4,1,80],[2,0,32],[5,0,16],[7,3,4],[12,8,1]],"1-3-4-6-7-8":[[4,4,16],[9,51,1]],"2-3-4-6-7-8":[[4,2,48],[8,11,6],[11,37,1]],"1-2-3-4-6-7-8":[[4,8,16],[8,116,1]],"5-6-7-8":[[4,0,31],[8,1,12],[12,3,1]],"1-5-6-7-8":[[4,1,80],[2,1,48],[11,28,1]],"2-5-6-7-8":[[4,1,80],[2,1,48],[11,9,3],[12,14,1]],"1-2-5-6-7-8":[[4,5,16],[8,52,1]],"3-5-6-7-8":[[4,0,31],[8,3,4],[12,7,1]],"1-3-5-6-7-8":[[4,3,16],[10,67,1]],"2-3-5-6-7-8":[[4,1,80],[2,1,48],[11,29,1]],"1-2-3-5-6-7-8":[[4,7,16],[8,101,1]],"4-5-6-7-8":[[4,1,80],[2,0,32],[5,1,16],[7,1,4],[12,6,1]],"1-4-5-6-7-8":[[4,2,48],[8,17,1]],"2-4-5-6-7-8":[[4,2,48],[8,8,7],[9,7,1]],"1-2-4-5-6-7-8":[[4,6,16],[8,73,1]],"3-4-5-6-7-8":[[4,1,80],[2,0,32],[5,1,16],[7,3,4],[12,16,1]],"1-3-4-5-6-7-8":[[4,4,16],[9,64,1]],"2-3-4-5-6-7-8":[[4,2,48],[8,13,4],[11,52,1]],"1-2-3-4-5-6-7-8":[[4,8,16],[8,128,1]]}},"erows":[{"card":"A","hours":"8","source":"salary","expense_k":"18","care_only":"1","salary_only":"1","salary_or_rent":"1","no_deficit":"1","unconditional":"1"},{"card":"B","hours":"8","source":"rent","expense_k":"18","care_only":"1","salary_only":"0","salary_or_rent":"1","no_deficit":"1","unconditional":"1"},{"card":"C","hours":"8","source":"support","expense_k":"18","care_only":"1","salary_only":"0","salary_or_rent":"0","no_deficit":"1","unconditional":"1"},{"card":"D","hours":"0","source":"support","expense_k":"18","care_only":"0","salary_only":"0","salary_or_rent":"0","no_deficit":"1","unconditional":"1"},{"card":"E","hours":"0","source":"support","expense_k":"27","care_only":"0","salary_only":"0","salary_or_rent":"0","no_deficit":"0","unconditional":"1"}],"masks":[{"hours":"0","source":"salary","hours_shown":"0","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"0","source":"salary","hours_shown":"0","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"0","source":"salary","hours_shown":"0","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"2","care":"unknown","wage":"yes","own_income":"yes","compatible_ids":"1|4"},{"hours":"0","source":"salary","hours_shown":"0","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"2","care":"unknown","wage":"yes","own_income":"yes","compatible_ids":"1|4"},{"hours":"0","source":"salary","hours_shown":"1","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"3","care":"no","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3"},{"hours":"0","source":"salary","hours_shown":"1","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"3","care":"no","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3"},{"hours":"0","source":"salary","hours_shown":"1","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"1","care":"no","wage":"yes","own_income":"yes","compatible_ids":"1"},{"hours":"0","source":"salary","hours_shown":"1","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"1","care":"no","wage":"yes","own_income":"yes","compatible_ids":"1"},{"hours":"0","source":"rent","hours_shown":"0","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"0","source":"rent","hours_shown":"0","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"0","source":"rent","hours_shown":"0","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"2","care":"unknown","wage":"no","own_income":"yes","compatible_ids":"2|5"},{"hours":"0","source":"rent","hours_shown":"0","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"2","care":"unknown","wage":"no","own_income":"yes","compatible_ids":"2|5"},{"hours":"0","source":"rent","hours_shown":"1","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"3","care":"no","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3"},{"hours":"0","source":"rent","hours_shown":"1","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"3","care":"no","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3"},{"hours":"0","source":"rent","hours_shown":"1","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"1","care":"no","wage":"no","own_income":"yes","compatible_ids":"2"},{"hours":"0","source":"rent","hours_shown":"1","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"1","care":"no","wage":"no","own_income":"yes","compatible_ids":"2"},{"hours":"0","source":"support","hours_shown":"0","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"0","source":"support","hours_shown":"0","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"0","source":"support","hours_shown":"0","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"2","care":"unknown","wage":"no","own_income":"no","compatible_ids":"3|6"},{"hours":"0","source":"support","hours_shown":"0","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"2","care":"unknown","wage":"no","own_income":"no","compatible_ids":"3|6"},{"hours":"0","source":"support","hours_shown":"1","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"3","care":"no","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3"},{"hours":"0","source":"support","hours_shown":"1","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"3","care":"no","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3"},{"hours":"0","source":"support","hours_shown":"1","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"1","care":"no","wage":"no","own_income":"no","compatible_ids":"3"},{"hours":"0","source":"support","hours_shown":"1","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"1","care":"no","wage":"no","own_income":"no","compatible_ids":"3"},{"hours":"8","source":"salary","hours_shown":"0","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"8","source":"salary","hours_shown":"0","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"8","source":"salary","hours_shown":"0","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"2","care":"unknown","wage":"yes","own_income":"yes","compatible_ids":"1|4"},{"hours":"8","source":"salary","hours_shown":"0","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"2","care":"unknown","wage":"yes","own_income":"yes","compatible_ids":"1|4"},{"hours":"8","source":"salary","hours_shown":"1","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"3","care":"yes","wage":"unknown","own_income":"unknown","compatible_ids":"4|5|6"},{"hours":"8","source":"salary","hours_shown":"1","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"3","care":"yes","wage":"unknown","own_income":"unknown","compatible_ids":"4|5|6"},{"hours":"8","source":"salary","hours_shown":"1","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"1","care":"yes","wage":"yes","own_income":"yes","compatible_ids":"4"},{"hours":"8","source":"salary","hours_shown":"1","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"1","care":"yes","wage":"yes","own_income":"yes","compatible_ids":"4"},{"hours":"8","source":"rent","hours_shown":"0","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"8","source":"rent","hours_shown":"0","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"8","source":"rent","hours_shown":"0","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"2","care":"unknown","wage":"no","own_income":"yes","compatible_ids":"2|5"},{"hours":"8","source":"rent","hours_shown":"0","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"2","care":"unknown","wage":"no","own_income":"yes","compatible_ids":"2|5"},{"hours":"8","source":"rent","hours_shown":"1","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"3","care":"yes","wage":"unknown","own_income":"unknown","compatible_ids":"4|5|6"},{"hours":"8","source":"rent","hours_shown":"1","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"3","care":"yes","wage":"unknown","own_income":"unknown","compatible_ids":"4|5|6"},{"hours":"8","source":"rent","hours_shown":"1","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"1","care":"yes","wage":"no","own_income":"yes","compatible_ids":"5"},{"hours":"8","source":"rent","hours_shown":"1","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"1","care":"yes","wage":"no","own_income":"yes","compatible_ids":"5"},{"hours":"8","source":"support","hours_shown":"0","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"8","source":"support","hours_shown":"0","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"6","care":"unknown","wage":"unknown","own_income":"unknown","compatible_ids":"1|2|3|4|5|6"},{"hours":"8","source":"support","hours_shown":"0","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"2","care":"unknown","wage":"no","own_income":"no","compatible_ids":"3|6"},{"hours":"8","source":"support","hours_shown":"0","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"2","care":"unknown","wage":"no","own_income":"no","compatible_ids":"3|6"},{"hours":"8","source":"support","hours_shown":"1","source_shown":"0","expense_k":"18","balance_k":"6","compatible":"3","care":"yes","wage":"unknown","own_income":"unknown","compatible_ids":"4|5|6"},{"hours":"8","source":"support","hours_shown":"1","source_shown":"0","expense_k":"27","balance_k":"-3","compatible":"3","care":"yes","wage":"unknown","own_income":"unknown","compatible_ids":"4|5|6"},{"hours":"8","source":"support","hours_shown":"1","source_shown":"1","expense_k":"18","balance_k":"6","compatible":"1","care":"yes","wage":"no","own_income":"no","compatible_ids":"6"},{"hours":"8","source":"support","hours_shown":"1","source_shown":"1","expense_k":"27","balance_k":"-3","compatible":"1","care":"yes","wage":"no","own_income":"no","compatible_ids":"6"}],"valid":{"status":"PASS","native_variants":["fused","scalar","fused batch=5"],"same_fp32":true,"integer_oracle_tolerance":0.0001,"outputs":48985,"groups":{"OS.stairs":{"batches":255,"rows":3315,"outputs":43095,"max_abs_error":0.0},"OS.evidence":{"batches":1,"rows":8,"outputs":32,"max_abs_error":0.0},"UB.completions":{"batches":1,"rows":256,"outputs":1024,"max_abs_error":0.0},"UB.bounds":{"batches":1,"rows":2187,"outputs":4374,"max_abs_error":1.9073486328125e-06},"UB.stop":{"batches":1,"rows":64,"outputs":64,"max_abs_error":0.0},"ERGO.worlds":{"batches":1,"rows":48,"outputs":336,"max_abs_error":0.0},"ERGO.rules":{"batches":1,"rows":12,"outputs":60,"max_abs_error":1.1920928955078125e-07}}},"build":{"smoke":{"schema_version":1,"status":"PASS","checks":7,"pointer_bits":64,"scope":"native_core_smoke_only"},"pyignite":"0.2.0","python":"3.12.16","numpy":"2.3.5","machine":{"system":"Linux","machine":"x86_64"},"compiler":"c++ (Debian 14.2.0-19) 14.2.0","binary_sha256":"493f5f7478f0b68577af97cc4613e563a6e3ab22f15f317c298313f8c5c32ef3","source":"6a958959e0e17b3a8019705a42e5a3aabf8771b0","flags":["-std=c++17","-O2","-fPIC","-fno-fast-math","-ffp-contract=off","-Wall","-Wextra","-shared"]}}</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),D=JSON.parse($('data').textContent);
+const put=(id,t)=>{$(id).textContent=t},node=(name,text)=>{let el=document.createElement(name);el.textContent=text;return el};
+let chosen=new Set([1,4]);
+function updateOS(){
+ const c=+$('cap').value,r=D.stairs[c];
+ chosen=new Set([...chosen].filter(j=>j<=c));if(!chosen.size)chosen.add(1);
+ put('fixed',r.minimum);put('n',r.rules);put('adaptive',r.adaptive.worst);
+ put('example','可固定問第 '+r.panels[0].join('、')+' 級。最短的固定組合共有 '+r.panels.length+' 套。另可查看按答追問的其中一條路徑。');
+ const box=$('steps');
+ if(box.children.length!==c||!box.children[0].onclick){
+  box.replaceChildren();
+  for(let i=1;i<=c;i++){
+   let b=node('button',i);b.type='button';b.setAttribute('aria-label','步幅 '+i);
+   b.onclick=()=>{if(chosen.has(i)){if(chosen.size>1)chosen.delete(i)}else chosen.add(i);updateOS()};
+   box.append(b)
+  }
+ }
+ [...box.children].forEach((b,i)=>{b.setAttribute('aria-pressed',chosen.has(i+1));b.setAttribute('aria-disabled',chosen.size===1&&chosen.has(i+1))});
+ const steps=[...chosen].sort((a,b)=>a-b);
+ put('chosen','每步可跨 '+steps.join('、')+' 級。以下列出走法數及剩餘規則。');
+ $('trace').replaceChildren();
+ for(const [j,a,n] of D.trace[c][steps.join('-')]){
+  let item=node('li','第 '+j+' 級有 '+a+' 種');item.append(node('b','餘 '+n+' 條'));$('trace').append(item)
+ }
+}
+function sign(n){return n>0?'+'+n:n<0?'−'+Math.abs(n):'0'}
+function updateUB(){
+ const k=+$('k').value,row=D.unbound.bounds[k],freq=row.counts,max=Math.max(...Object.values(freq));
+ put('kv',k);put('combs',row.completions+' 種補法');$('plot').replaceChildren();
+ let support=[],alts=[];
+ for(let i=-3;i<=5;i++){
+  const count=freq[i]||0,cell=node('div',''),rail=node('div',''),v=node('i','');
+  cell.className='bucket '+(i<0?'neg':i===0?'zero':'');rail.className='rail';v.style.height=(count/max*100)+'%';rail.append(v);
+  cell.append(node('b',count||''),rail,node('span',sign(i)));$('plot').append(cell);
+  if(count){support.push(sign(i));alts.push(sign(i)+' 有 '+count+' 種')}
+ }
+ $('plot').setAttribute('aria-label',alts.join('，'));
+ const s=row.low>0?'B 一定較多。':row.high<0?'A 一定較多。':row.low===0?'B 不會較少，但有可能打和。':row.high===0?'A 不會較少，但有可能打和。':freq[0]?'兩邊都可能領先，亦可能打和。':'兩邊都可能領先，卻不可能打和。';
+ put('ubout','差距可以是 '+support.join('、')+'。'+s)
+}
+const desc={salary_only:'A 換成 B，照護時間和可用金額一樣。只認薪水的規則在這裏改判。',salary_or_rent:'B 換成 C，同樣有錢可用。將租金換成家人支援後，這條規則才改判。',care_only:'C 換成 D，只有照護時間改變。零小時照護不排除做過其他事。',no_deficit:'D 換成 E，開支多九千，其他條件一樣。收支出現赤字，判斷便改變。',unconditional:'A 至 E 一律毋須先證明自己有產出，照護、款項來源及收支都不改變這條規則。'};
+function updateE(){
+ const r=$('rule').value,h=+$('showh').checked,s=+$('shows').checked;
+ const tb=$('cards').tBodies[0];tb.replaceChildren();
+ let unknown=false;
+ for(const item of D.erows){
+  const m=D.masks.find(q=>q.hours===item.hours&&q.source===item.source&&+q.hours_shown===h&&+q.source_shown===s&&q.expense_k===item.expense_k);
+  const a=({care_only:m.care,salary_only:m.wage,salary_or_rent:m.own_income,no_deficit:+m.balance_k>=0?'yes':'no',unconditional:'yes'})[r];
+  unknown=unknown||a==='unknown';
+  let tr=node('tr','');if(a==='yes')tr.classList.add('marked');
+  const fields=[item.card,h?item.hours+' 小時':'遮住',s?({salary:'薪水',rent:'租金',support:'家人支援'})[item.source]:'遮住',sign(+m.balance_k)+',000',({yes:'是',no:'否',unknown:'未能判斷'})[a]];
+  fields.forEach(v=>tr.append(node('td',v)));tb.append(tr)
+ }
+ put('egout',unknown?'這條規則需要被遮住的欄位。資料不夠，五張都要保留「未能判斷」。':desc[r])
+}
+$('cap').onchange=updateOS;$('k').oninput=updateUB;['rule','showh','shows'].forEach(i=>$(i).onchange=updateE);
+updateOS();updateUB();updateE()
+</script>
+</body></html>

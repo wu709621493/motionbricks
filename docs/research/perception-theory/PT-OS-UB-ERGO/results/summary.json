@@ -1,0 +1,290 @@
+{
+  "stairs": {
+    "6": {
+      "rules": 63,
+      "minimum": 4,
+      "panels": [
+        [
+          2,
+          6,
+          9,
+          10
+        ],
+        [
+          4,
+          9,
+          10,
+          11
+        ],
+        [
+          4,
+          9,
+          10,
+          12
+        ],
+        [
+          6,
+          8,
+          9,
+          10
+        ],
+        [
+          6,
+          9,
+          10,
+          11
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ],
+        [
+          8,
+          9,
+          10,
+          12
+        ]
+      ],
+      "qualifying": 1470,
+      "four_question_signatures": 63,
+      "adaptive": {
+        "worst": 3,
+        "first": 4,
+        "lengths": {
+          "2": 39,
+          "3": 24
+        }
+      }
+    },
+    "7": {
+      "rules": 127,
+      "minimum": 5,
+      "panels": [
+        [
+          3,
+          6,
+          7,
+          8,
+          10
+        ],
+        [
+          4,
+          7,
+          9,
+          10,
+          12
+        ],
+        [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        [
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        [
+          7,
+          8,
+          9,
+          10,
+          12
+        ]
+      ],
+      "qualifying": 666,
+      "four_question_signatures": 117,
+      "adaptive": {
+        "worst": 4,
+        "first": 4,
+        "lengths": {
+          "2": 48,
+          "3": 27,
+          "4": 52
+        }
+      }
+    },
+    "8": {
+      "rules": 255,
+      "minimum": 6,
+      "panels": [
+        [
+          4,
+          7,
+          8,
+          9,
+          10,
+          12
+        ]
+      ],
+      "qualifying": 211,
+      "four_question_signatures": 209,
+      "adaptive": {
+        "worst": 5,
+        "first": 4,
+        "lengths": {
+          "2": 99,
+          "3": 66,
+          "4": 40,
+          "5": 50
+        }
+      }
+    }
+  },
+  "documents": {
+    "routes": 4,
+    "combinations": 8,
+    "edition_flips": 0
+  },
+  "unbound": {
+    "tally": {
+      "A": {
+        "C": 6,
+        "W": 4,
+        "U": 2
+      },
+      "B": {
+        "C": 5,
+        "W": 1,
+        "U": 6
+      }
+    },
+    "bounds": [
+      {
+        "k": 0,
+        "low": -1,
+        "high": -1,
+        "counts": {
+          "-1": 1
+        },
+        "completions": 1
+      },
+      {
+        "k": 1,
+        "low": -2,
+        "high": 0,
+        "counts": {
+          "-2": 2,
+          "0": 6
+        },
+        "completions": 8
+      },
+      {
+        "k": 2,
+        "low": -3,
+        "high": 1,
+        "counts": {
+          "-3": 1,
+          "-1": 12,
+          "1": 15
+        },
+        "completions": 28
+      },
+      {
+        "k": 3,
+        "low": -2,
+        "high": 2,
+        "counts": {
+          "-2": 6,
+          "0": 30,
+          "2": 20
+        },
+        "completions": 56
+      },
+      {
+        "k": 4,
+        "low": -1,
+        "high": 3,
+        "counts": {
+          "-1": 15,
+          "1": 40,
+          "3": 15
+        },
+        "completions": 70
+      },
+      {
+        "k": 5,
+        "low": 0,
+        "high": 4,
+        "counts": {
+          "0": 20,
+          "2": 30,
+          "4": 6
+        },
+        "completions": 56
+      },
+      {
+        "k": 6,
+        "low": 1,
+        "high": 5,
+        "counts": {
+          "1": 15,
+          "3": 12,
+          "5": 1
+        },
+        "completions": 28
+      },
+      {
+        "k": 7,
+        "low": 2,
+        "high": 4,
+        "counts": {
+          "2": 6,
+          "4": 2
+        },
+        "completions": 8
+      },
+      {
+        "k": 8,
+        "low": 3,
+        "high": 3,
+        "counts": {
+          "3": 1
+        },
+        "completions": 1
+      }
+    ],
+    "grid": 2187,
+    "common_both": 6
+  },
+  "stop": {
+    "states": 64,
+    "continued": 2,
+    "restart": 0,
+    "transitions": 2048
+  },
+  "ergo": {
+    "policies": {
+      "minimum": 3,
+      "triples": 40,
+      "chain": {
+        "care_only": "11100",
+        "salary_only": "10000",
+        "salary_or_rent": "11000",
+        "no_deficit": "11110",
+        "unconditional": "11111"
+      }
+    },
+    "scenarios": 48,
+    "distinct_inputs": 24,
+    "pairs": 18,
+    "mask_sizes": [
+      6,
+      2,
+      3,
+      1
+    ],
+    "changed": {
+      "care": 6,
+      "wage": 8,
+      "own": 8,
+      "budget": 0
+    }
+  }
+}

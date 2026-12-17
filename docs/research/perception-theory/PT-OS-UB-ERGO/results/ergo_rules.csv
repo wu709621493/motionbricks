@@ -1,0 +1,13 @@
+card,hours,source,expense_k,care_only,salary_only,salary_or_rent,no_deficit,unconditional
+,0,salary,18,0,1,1,1,1
+,0,salary,27,0,1,1,0,1
+,0,rent,18,0,0,1,1,1
+,0,rent,27,0,0,1,0,1
+D,0,support,18,0,0,0,1,1
+E,0,support,27,0,0,0,0,1
+A,8,salary,18,1,1,1,1,1
+,8,salary,27,1,1,1,0,1
+B,8,rent,18,1,0,1,1,1
+,8,rent,27,1,0,1,0,1
+C,8,support,18,1,0,0,1,1
+,8,support,27,1,0,0,0,1

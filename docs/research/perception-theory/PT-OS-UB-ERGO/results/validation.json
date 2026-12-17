@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "native_variants": [
+    "fused",
+    "scalar",
+    "fused batch=5"
+  ],
+  "same_fp32": true,
+  "integer_oracle_tolerance": 0.0001,
+  "outputs": 48985,
+  "groups": {
+    "OS.stairs": {
+      "batches": 255,
+      "rows": 3315,
+      "outputs": 43095,
+      "max_abs_error": 0.0
+    },
+    "OS.evidence": {
+      "batches": 1,
+      "rows": 8,
+      "outputs": 32,
+      "max_abs_error": 0.0
+    },
+    "UB.completions": {
+      "batches": 1,
+      "rows": 256,
+      "outputs": 1024,
+      "max_abs_error": 0.0
+    },
+    "UB.bounds": {
+      "batches": 1,
+      "rows": 2187,
+      "outputs": 4374,
+      "max_abs_error": 1.9073486328125e-06
+    },
+    "UB.stop": {
+      "batches": 1,
+      "rows": 64,
+      "outputs": 64,
+      "max_abs_error": 0.0
+    },
+    "ERGO.worlds": {
+      "batches": 1,
+      "rows": 48,
+      "outputs": 336,
+      "max_abs_error": 0.0
+    },
+    "ERGO.rules": {
+      "batches": 1,
+      "rows": 12,
+      "outputs": 60,
+      "max_abs_error": 1.1920928955078125e-07
+    }
+  }
+}

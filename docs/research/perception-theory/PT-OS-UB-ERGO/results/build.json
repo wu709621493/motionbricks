@@ -1,0 +1,29 @@
+{
+  "smoke": {
+    "schema_version": 1,
+    "status": "PASS",
+    "checks": 7,
+    "pointer_bits": 64,
+    "scope": "native_core_smoke_only"
+  },
+  "pyignite": "0.2.0",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "machine": {
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "binary_sha256": "493f5f7478f0b68577af97cc4613e563a6e3ab22f15f317c298313f8c5c32ef3",
+  "source": "6a958959e0e17b3a8019705a42e5a3aabf8771b0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-fPIC",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-shared"
+  ]
+}
