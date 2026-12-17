@@ -38,6 +38,7 @@
 | 感知理论与文明传承 | [Project ONE SENTENCE｜天雷定心匣与七级石阶](research/perception-theory/PT-OS-01/README.md) |
 | 感知理论与时间判断 | [削足适履、妊娠时间直觉、性教育史与死咒](research/perception-theory/PT-FOUR-01/README.md)　[妊娠时间尺度追踪方案](research/perception-theory/PT-FOUR-01/gestation.md) |
 | 感知理论与判断 | [ONE SENTENCE、UNBOUND 与 ERGO｜同一笔记录，有几种可能？](research/perception-theory/PT-OS-UB-ERGO/README.md) |
+| 感知理论与动物行为 | [主人戒烟，猫咪都戒烟？](research/perception-theory/PT-CAT-01/README.md) |
 | 感知理论与动物行为 | [鹅公搵老婆｜母鹅录音能让公鹅安静下来吗？](research/perception-theory/PT-GOOSE-01/README.md) |
 | 感知理论与演化推断 | [海洋病毒经伤口感染人类祖先的演化假说](research/perception-theory/PT-MW-01/README.md) |
 | 工程实验 | [CPU 推理参考](cpu_reference.md) · [跨进程整数后端](radix_ipc.md) · [PyIgnite](pyignite.md) |
