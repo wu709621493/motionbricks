@@ -45,12 +45,14 @@ wish.oninput=comfort.oninput=draw;draw()
 <p>剩餘體力及離水能力無法從讀數判定。</p>
 <p id="note"></p>
 <button id="end">結束並保留紀錄</button>
+<button id="ashore" hidden>我已平安上岸（選填）</button>
 </div>
 <button id="again">重試手錶情境</button>
 </section>
 <script>
 const signal=$('signal'),end=$('end');
-let finished=false;
+const ashore=$('ashore');
+let finished=false,confirmed=false;
 function showWatch(){
   $('distance').textContent=finished?'已記錄 950 米':'已游 950 米 · 目標 1,000 米';
   $('data').textContent=[
@@ -59,11 +61,14 @@ function showWatch(){
     'CGM 歷史紀錄已補回。仍在等待最新讀數。'
   ][signal.selectedIndex];
   $('note').textContent=finished?'紀錄已保留。請確認能安全離水，需要時請人協助。':'可隨時結束，休息不會中斷打卡。';
+  if(confirmed) $('note').textContent='今日平安無事，一樣值得慶祝。';
+  ashore.hidden=!finished||confirmed;
   end.hidden=finished;
 }
 signal.onchange=showWatch;
-end.onclick=()=>{finished=true;showWatch();$('again').focus()};
-$('again').onclick=()=>{signal.selectedIndex=0;finished=false;showWatch()};
+end.onclick=()=>{finished=true;showWatch();ashore.focus()};
+ashore.onclick=()=>{confirmed=true;showWatch();$('again').focus()};
+$('again').onclick=()=>{signal.selectedIndex=0;finished=false;confirmed=false;showWatch()};
 showWatch();
 </script>
 </html>
