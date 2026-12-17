@@ -1,0 +1,156 @@
+{
+  "retrieval": [
+    {
+      "min_df": 0,
+      "symbols": 151,
+      "unique_correct": 14,
+      "n": 14,
+      "tie_credit": "14",
+      "tie_rate": 1.0
+    },
+    {
+      "min_df": 2,
+      "symbols": 25,
+      "unique_correct": 13,
+      "n": 14,
+      "tie_credit": "13",
+      "tie_rate": 0.928571
+    },
+    {
+      "min_df": 3,
+      "symbols": 6,
+      "unique_correct": 2,
+      "n": 14,
+      "tie_credit": "36/7",
+      "tie_rate": 0.367347
+    },
+    {
+      "min_df": 15,
+      "symbols": 0,
+      "unique_correct": 0,
+      "n": 14,
+      "tie_credit": "1",
+      "tie_rate": 0.071429
+    }
+  ],
+  "comparisons": {
+    "all": {
+      "original": 13,
+      "tie": 1
+    },
+    "excluding_3459": {
+      "original": 13
+    },
+    "row_hits_when_all_candidates_edited": 14
+  },
+  "case_3459": {
+    "yue_order": [
+      "半个字",
+      "个半字"
+    ],
+    "cmn_order": [
+      "两分半钟",
+      "七分半钟"
+    ],
+    "sentence_scores": [
+      [
+        "10/21",
+        "10/21"
+      ],
+      [
+        "10/21",
+        "10/21"
+      ]
+    ],
+    "phrase_position_jaccard": "1/5",
+    "supplied_seconds": [
+      150,
+      450
+    ],
+    "gap_seconds": 300,
+    "equal_prior_H_seconds_given_unordered_phrase_bits": 1
+  },
+  "romanization": {
+    "characters": 129,
+    "tokens": 180,
+    "common_coverage": 78,
+    "plain_unique_on_common": 49,
+    "additional_coverage": 17,
+    "plain_unique_on_extra": 0,
+    "missing_tone": [
+      {
+        "id": 1562,
+        "char": "啊",
+        "spelling": "aa"
+      },
+      {
+        "id": 2286,
+        "char": "啊",
+        "spelling": "aa"
+      },
+      {
+        "id": 2625,
+        "char": "啊",
+        "spelling": "aa"
+      },
+      {
+        "id": 2812,
+        "char": "啊",
+        "spelling": "aa"
+      },
+      {
+        "id": 3141,
+        "char": "啦",
+        "spelling": "laa"
+      }
+    ],
+    "delta_H_bits": 0.195108,
+    "label_shuffle": {
+      "assignments": 1244160,
+      "at_max": 2304,
+      "upper_tail": 0.00185185,
+      "mean_null_delta_bits": 0.146668,
+      "excess_over_null_bits": 0.048439
+    }
+  },
+  "audio": {
+    "total_seconds": 51.162834,
+    "raw_frames_rho": 0.767369,
+    "seconds_rho": 0.672551,
+    "by_rate": {
+      "22050": {
+        "n": 3,
+        "rho": -0.866025
+      },
+      "44100": {
+        "n": 11,
+        "rho": 0.840191
+      }
+    },
+    "trim_rho_by_dB_below_peak": {
+      "25": 0.859669,
+      "35": 0.818086,
+      "45": 0.823402
+    },
+    "drop_one_range": [
+      0.59035,
+      0.744834
+    ],
+    "stratified_permutation": {
+      "at_least_observed": 1844480,
+      "total": 239500800,
+      "upper_tail": 0.00770135
+    }
+  },
+  "sensitivity": {
+    "excluded_ids": [
+      717,
+      1012,
+      1562,
+      3459
+    ],
+    "retained_ids": 10,
+    "seconds_rho": 0.354755,
+    "row_hits": 10
+  }
+}

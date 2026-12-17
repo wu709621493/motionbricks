@@ -1,0 +1,5 @@
+condition	n	keys	H_char_given_key_bits	covered	unique_correct	tie_credit	tie_rate_all
+as_written	180	122	0.139552	78	55	115/2	0.319444
+strip_tone	180	109	0.33466	95	49	325/6	0.300926
+tone_or_missing	180	7	4.313661	180	8	67/6	0.062037
+none	180	1	6.854109	180	0	0	0.0

@@ -1,0 +1,25 @@
+condition	spelling	count	characters
+as_written	dei6	3	地=2 的=1
+as_written	ding6	2	定=1 订=1
+as_written	gei1	5	几=1 嘅=1 机=3
+as_written	jat1	4	一=3 衣=1
+as_written	jau5	3	友=1 有=2
+as_written	lin4	3	帘=2 连=1
+as_written	on3	3	按=2 案=1
+as_written	zi6	2	字=1 自=1
+strip_tone	bun	3	半=2 般=1
+strip_tone	ci	3	似=1 次=1 迟=1
+strip_tone	cyun	3	全=1 寸=1 床=1
+strip_tone	daai	3	大=2 贷=1
+strip_tone	daan	2	单=1 蛋=1
+strip_tone	dei	3	地=2 的=1
+strip_tone	ding	2	定=1 订=1
+strip_tone	dou	4	到=3 都=1
+strip_tone	gei	5	几=1 嘅=1 机=3
+strip_tone	jat	5	一=3 日=1 衣=1
+strip_tone	jau	3	友=1 有=2
+strip_tone	lin	3	帘=2 连=1
+strip_tone	loeng	2	两=1 亮=1
+strip_tone	on	4	安=1 按=2 案=1
+strip_tone	sau	2	手=1 瘦=1
+strip_tone	zi	4	字=1 知=2 自=1

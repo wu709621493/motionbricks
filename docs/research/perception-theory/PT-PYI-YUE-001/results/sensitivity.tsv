@@ -1,0 +1,5 @@
+subset	delta_H_bits	condition	n	keys	H_char_given_key_bits	covered	unique_correct	tie_credit	tie_rate_all
+exclude_flagged	0.13871	as_written	109	79	0.098669	41	30	32	0.293578
+exclude_flagged	0.13871	strip_tone	109	73	0.237379	50	28	31	0.284404
+numbered_only	0.200682	as_written	175	120	0.14354	74	51	107/2	0.305714
+numbered_only	0.200682	strip_tone	175	107	0.344222	91	45	301/6	0.286667
