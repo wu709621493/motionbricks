@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "document_version": "0.1",
+  "conversion": "paragraph-docx-to-markdown-v1",
+  "files": [
+    {
+      "path": "Science-Left-Yellow-Right.docx",
+      "size_bytes": 37932,
+      "sha256": "b716f64a6e2060fd168272f200ce22b49eb0c233c9ce4a690b2454e0048221ee"
+    },
+    {
+      "path": "Science-Left-Yellow-Right.md",
+      "size_bytes": 1731,
+      "sha256": "8523b1473d934138435cb7f72cff03019469d8b11dca4354661ff52d341df3fb"
+    }
+  ]
+}
