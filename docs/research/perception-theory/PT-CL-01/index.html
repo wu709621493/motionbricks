@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SVPL · 科研思维画布</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#22312e;font:15px/1.5 system-ui,sans-serif;background:#f7f8f4;height:100dvh;display:flex;flex-direction:column}header,nav,footer,.line{display:flex;align-items:center;gap:10px}header,nav{padding:12px 3%;flex-wrap:wrap}header{background:white;border-bottom:1px solid #dce4de}b.logo{font:bold 23px monospace;letter-spacing:-1px;display:flex;align-items:center;gap:9px;margin-right:14px}button,a,select,input,textarea{font:inherit;color:inherit}button,a,select{padding:8px 13px;border:1px solid #d6dfd9;background:white;border-radius:10px;cursor:pointer;text-decoration:none;font-size:14px}button:hover,a:hover{border-color:#168770;background:#eff9f4}button:disabled{opacity:.4}button.primary{background:#116e58;color:white;border-color:#116e58}.sp{flex:1}small,summary{font-size:13px;color:#64746e}input,textarea{min-width:0;padding:10px;border:1px solid #d5ded9;border-radius:9px;resize:vertical}input:focus,textarea:focus{outline:2px solid #55bda6}#title{font-size:20px;font-weight:650;background:none;border:0;width:min(380px,80vw);padding:4px}main{flex:1;min-height:0;overflow:auto;background:radial-gradient(#cdd8d1 .9px,transparent 1px) 0 0/19px 19px;border-block:1px solid #dce4dd;touch-action:pan-x pan-y}#map{position:relative;min-width:100%;min-height:100%}#map svg{position:absolute;inset:0}article{position:absolute;width:246px;height:146px;border-radius:16px;background:white;padding:14px 16px;box-shadow:0 4px 13px #1a42330a;border:1px solid #ccd8d0;cursor:pointer}article.on{outline:2px solid #148168;box-shadow:0 0 0 6px #15826815}article:before,article:after{position:absolute;top:68px;content:'';width:9px;height:9px;background:white;border:2px solid var(--c);border-radius:50%}article:before{left:-7px}article:after{right:-7px}article strong{font-size:13px;color:var(--c)}article p{font-weight:550;margin:8px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}article small{position:absolute;bottom:9px;font:12px monospace}i{font-style:normal;color:#ab6011}footer{background:white;padding:14px 3% max(16px,env(safe-area-inset-bottom));flex-direction:column}footer>.line{width:min(100%,1000px);flex-wrap:wrap}#draft{flex:1;border:none;padding:7px;font-size:16px;resize:none;outline:none}.composer{border:1px solid #bdcfc7;border-radius:15px;padding:8px}.composer:focus-within{border-color:#168770;box-shadow:0 0 0 3px #15826812}dialog{width:min(560px,94vw);border:1px solid #ceded5;border-radius:20px;padding:22px;color:inherit;max-height:85dvh}dialog::backdrop{background:#193b3355}h2{margin:0;font-size:20px}dialog p{white-space:pre-wrap;overflow-wrap:anywhere}dialog input,dialog textarea{width:100%;margin:5px 0}dialog section{border-top:1px solid #d5ded8;margin-top:15px;padding-top:12px}dialog .line{flex-wrap:wrap}.count{background:#fff2da;color:#955209;border-radius:7px;padding:1px 6px}#msg{color:#116e58}#hint{max-width:55%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#empty{text-align:center;padding:70px 10px;color:#577168}
+@media(max-width:700px){header,nav{gap:6px;padding:8px}button,a,select{font-size:13px;padding:7px 8px}b.logo{font-size:20px;margin:0}#title{width:55%;font-size:16px}.wide{display:none}footer{padding:10px 9px max(10px,env(safe-area-inset-bottom))}.line{gap:6px}#draft{min-width:110px}.composer{padding:5px}#msg{font-size:11px}footer small{font-size:12px}article{font-size:15px}}
+</style>
+<header><b class=logo><svg width=33 height=33 viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#126d56"/><path d="M8 17H15Q19 17 19 12V9H26M15 17Q19 17 19 22V25H26" stroke="#fff" stroke-width="2" fill="none"/><g fill="#ccf791"><circle cx="8" cy="17" r="3"/><circle cx="26" cy="9" r="3"/><circle cx="26" cy="25" r="3"/></g></svg>SVPL</b><small class=wide>Scientific Visual Programming Language</small><span class=sp></span><a href="methods.html">方法图</a><button id="queue">待查 <span class=count id="num"></span></button><button id="files">画布管理</button></header>
+<nav><input id=title aria-label="画布名称"><span class=sp></span><small id=saved></small><button id=loc>定位</button><button id=run class=primary>▷ 运行</button></nav>
+<main id=view><div id=map></div></main>
+<footer><div class=line><small id=hint></small><small id=msg class=sp></small><button id=flag>＋ 稍后查</button><button id=edit>编辑</button></div>
+<div class="line composer"><select id=kind aria-label="节点类型"></select><textarea rows=2 id=draft placeholder="写下下一问，按回车接到选中节点…"></textarea><button class=primary id=add>接上 ↵</button></div>
+<div class=line><small>选中旧节点即可分支 · 句末加 # 待查</small><span class=sp></span><small class=wide>Shift + Enter 换行　·　不自动发送检索</small></div></footer>
+<dialog id=panel><div class=line><h2 id=head class=sp></h2><button id=closeBtn>关闭</button></div><div id=body></div></dialog>
+<script>
+const $=id=>document.getElementById(id),types=['问题','假说','预测','证据','排错','追问','复核'],colors=['#116953','#7352ac','#3766b0','#08778b','#b16527','#116953','#81568d'],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function node(id,p,k,t,q=false){return {id,p,k,t,q,src:'',status:'待查',time:new Date().toISOString(),first:t}}
+const demo={name:'引用会打断思考吗？',sel:4,n:[node(1,0,0,'查文献的时机，会影响下一问的产生吗？'),node(2,1,1,'每次检索都切换任务，可能缩短连续追问的长度。',true),node(3,1,1,'已有工作也可能启发一个原本想不到的方向。'),node(4,2,2,'检索总时长相同，集中检索组能提出更多层追问吗？',true),node(5,3,4,'如果只数问题个数，会漏掉少而有价值的想法。')]}
+let db={i:0,books:[demo]},b,sel,coords={},timer
+try{db=JSON.parse(localStorage.getItem('svpl1'))||db}catch{}
+function save(){try{localStorage.setItem('svpl1',JSON.stringify(db));$('saved').textContent='本机已存'}catch{$('saved').textContent='未保存，请导出'}}
+function flash(t){$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',2400)}
+function locate(){let a=coords[b.sel];if(a)$('view').scrollTo({left:a.x+123-$('view').clientWidth/2,top:a.y+73-$('view').clientHeight/2})}
+function draw(center=false){
+ sel=b.n.find(x=>x.id===b.sel);let i=0,depth=0,edges='',html='';coords={}
+ function layout(x,d){depth=Math.max(depth,d);let kids=b.n.filter(y=>y.p===x.id),ys=kids.map(y=>layout(y,d+1)),row=ys.length?(ys[0]+ys.at(-1))/2:i++;coords[x.id]={x:48+320*d,y:row*192};return row}
+ if(b.n.length)layout(b.n[0],0)
+ let w=342+320*depth,h=Math.max(210,i*192+24),dx=Math.max(0,($('view').clientWidth-w)/2),dy=Math.max(0,($('view').clientHeight-h)/2)+35
+ Object.values(coords).forEach(a=>{a.x+=dx;a.y+=dy})
+ for(let x of b.n){let a=coords[x.id],p=coords[x.p];if(p)edges+='<path d="M'+(p.x+246)+' '+(p.y+74)+' c42 0 32 '+(a.y-p.y)+' 74 '+(a.y-p.y)+'" stroke="'+(x===sel?'#16836c':'#93aaa2')+'" stroke-width="2" fill="none"/>'
+ html+='<article tabindex="0" role="button" data-id="'+x.id+'" class="'+(x===sel?'on':'')+'" style="--c:'+colors[x.k]+';left:'+a.x+'px;top:'+a.y+'px"><div class=line><strong>'+types[x.k]+'</strong><span class=sp></span><small style="position:static">N'+x.id+'</small></div><p>'+esc(x.t)+'</p><small>'+(x.q?'<i>◉ '+x.status+'</i>':x.k===3?'未标来源':'○ 思考记录')+'</small></article>'}
+ $('map').style.width=w+'px';$('map').style.height=h+'px';$('map').innerHTML=b.n.length?'<svg width="100%" height="100%">'+edges+'</svg>'+html:'<div id=empty><h2>第一个问题是什么？</h2>在下方输入，后续节点会自动连线。</div>'
+ $('num').textContent=b.n.filter(x=>x.q&&x.status==='待查').length;$('hint').textContent=sel?'接在 N'+sel.id+' · '+sel.t:'从这里开始'
+ for(let id of ['edit','flag','run','loc'])$(id).disabled=!sel
+ $('flag').textContent=sel?.q?'查看查证':'＋ 稍后查';save();if(center)locate()
+}
+function load(){b=db.books[db.i];$('title').value=b.name;$('draft').value=b.draft||'';$('kind').value=b.kind??(b.n.length?5:0);draw(true)}
+$('kind').innerHTML=types.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')
+$('title').oninput=e=>{b.name=e.target.value;save()};$('draft').oninput=e=>{b.draft=e.target.value;save()};$('kind').onchange=e=>{b.kind=+e.target.value;save()}
+function add(){let t=$('draft').value.trim(),q=/[#＃]$/.test(t);if(q)t=t.slice(0,-1).trim();if(!t)return $('draft').focus()
+let id=(b.n.at(-1)?.id||0)+1,k=+$('kind').value;b.n.push(node(id,b.sel,k,t,q||k===3));b.sel=id;b.draft=$('draft').value='';$('kind').value=b.kind=5;draw(true);$('draft').focus();if(q||k===3)flash('已排队')}
+$('draft').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();add()}}
+$('add').onclick=add;$('loc').onclick=locate
+function choose(e){let a=e.target.closest('article');if(a){let id=+a.dataset.id;if(id===b.sel)return $('edit').click();b.sel=id;draw(true)}}
+$('map').onclick=choose;$('map').onkeydown=e=>{if(e.key==='Enter')choose(e)}
+function openPanel(title,html){$('head').textContent=title;$('body').innerHTML=html;if(!$('panel').open)$('panel').showModal();$('panel').scrollTop=0}
+const closePanel=()=>$('panel').close();$('closeBtn').onclick=closePanel
+$('flag').onclick=()=>{if(sel.q)return queue();sel.q=true;draw();flash('已排队');$('draft').focus()}
+$('edit').onclick=()=>{openPanel('编辑 N'+sel.id,'<p>首次记录 · '+new Date(sel.time).toLocaleString()+'</p><details><summary>查看初稿</summary><p>'+esc(sel.first)+'</p></details><textarea rows=5 id=text></textarea><div class=line><select id=type>'+$('kind').innerHTML+'</select><button id=apply class=primary>保存</button><button id=del '+(b.n.some(n=>n.p===sel.id)?'disabled':'')+'>删除末端</button></div>');$('text').value=sel.t;$('type').value=sel.k
+$('apply').onclick=()=>{if(!$('text').value.trim())return;sel.t=$('text').value.trim();sel.k=+$('type').value;if(sel.k===3)sel.q=true;if(sel.t!==sel.first&&sel.q)sel.status='待查';closePanel();draw()}
+$('del').onclick=()=>{if(confirm('删除此节点及它的查证记录？')){b.sel=sel.p;b.n=b.n.filter(n=>n!==sel);closePanel();draw(true)}}}
+function queue(){let list=b.n.filter(x=>x.q).sort((x,y)=>(x.status!=='待查')-(y.status!=='待查'))
+openPanel('集中查证','<p>来源与判断随写随存。点击搜索会将检索词发送至外部网站。</p>'+list.map(x=>'<section><b>N'+x.id+' · '+types[x.k]+'</b><p>'+esc(x.t)+'</p><input aria-label="检索词" id="query'+x.id+'"><div class=line><button id="s'+x.id+'">Google Scholar ↗</button><button id="p'+x.id+'">PubMed ↗</button><button id="go'+x.id+'">定位</button></div><textarea rows=2 placeholder="来源、DOI、页码或未查到的范围…" id="r'+x.id+'"></textarea><select id="v'+x.id+'"><option>待查</option><option>支持</option><option>反驳</option><option>未定</option></select></section>').join('')+(list.length?'':'<p>没有待查记录。句末加 # 即可边写边排队。</p>'))
+for(let x of list){let id=x.id,q=$('query'+id),r=$('r'+id),v=$('v'+id);q.value=x.query??x.t;q.oninput=()=>{x.query=q.value;save()};r.value=x.src;v.value=x.status
+for(let [k,u] of [['s','https://scholar.google.com/scholar?q='],['p','https://pubmed.ncbi.nlm.nih.gov/?term=']])$(k+id).onclick=()=>window.open(u+encodeURIComponent(q.value),'_blank','noopener,noreferrer')
+$('go'+id).onclick=()=>{b.sel=id;closePanel();draw(true)}
+r.oninput=v.onchange=()=>{x.src=r.value;if(!r.value.trim()&&v.value!=='待查'){v.value='待查';r.focus();r.placeholder='请先记录来源或检索范围'}x.status=v.value;draw()}}}
+$('queue').onclick=queue
+function paths(){return b.n.filter(x=>!b.n.some(y=>y.p===x.id)).map(x=>{let l=[];while(x){l.unshift(x);x=b.n.find(y=>y.id===x.p)}return l})}
+function inspect(l){let m=[];if(!l.some(x=>x.k===1))m.push('缺假说');if(!l.some(x=>x.k===2))m.push('缺预测');if(!l.some(x=>x.k===3&&x.status==='支持'))m.push('缺已标支持的证据');for(let x of l)if(x.q&&x.status!=='支持')m.push('N'+x.id+' '+x.status);return m.join(' · ')||'可进入人工复核'}
+$('run').onclick=()=>{openPanel('运行 · 分支检查','<p>逐条检查结构与手动标记，不判定科学真伪。</p>'+paths().map(l=>'<section><small>'+l.map(x=>'N'+x.id+' '+types[x.k]).join(' → ')+'</small><p>'+esc(l.at(-1).t)+'</p><i>'+inspect(l)+'</i><p><button id="next'+l.at(-1).id+'">继续此分支</button></p></section>').join('')+'<section><b>纵云梯 · 第三题</b><p>哪一问比原计划更值得研究？拿掉新增证据，你还能提出它吗？</p></section>');for(let l of paths())$('next'+l.at(-1).id).onclick=()=>{b.sel=l.at(-1).id;closePanel();draw(true);$('draft').focus()}}
+function download(ext,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='SVPL-'+(b.name||'notes')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('files').onclick=()=>{openPanel('画布管理','<p>保存在当前浏览器。换设备或清理缓存前请导出 JSON。</p><div class=line><button class=primary id=newBook>＋ 新画布</button><button id=json>导出 JSON</button><button id=md>导出 Markdown</button></div><section>导入为新画布<input id=upload type=file accept=".json"><small id=err></small></section>'+db.books.map((x,i)=>'<section><button id="b'+i+'">'+(i===db.i?'✓ ':'')+esc(x.name||'未命名')+' · '+x.n.length+'</button></section>').join(''))
+function switchTo(i){db.i=i;closePanel();load()}
+for(let i=0;i<db.books.length;i++)$('b'+i).onclick=()=>switchTo(i)
+$('newBook').onclick=()=>{switchTo(db.books.push({name:'未命名研究',sel:0,n:[]})-1);$('title').select()}
+$('json').onclick=()=>download('json',JSON.stringify(b,null,2))
+$('md').onclick=()=>download('md',['# '+b.name,...b.n.map(x=>'## N'+x.id+' '+types[x.k]+' ← '+(x.p?'N'+x.p:'起点')+'\n\n'+x.t+(x.q?'\n\n'+x.status+' · '+x.src:'')),...paths().map(l=>l.map(x=>'N'+x.id).join(' → ')+' · '+inspect(l)),b.draft||''].join('\n\n'))
+$('upload').onchange=async e=>{try{let z=JSON.parse(await e.target.files[0].text()),last=0,ids=new Set();if(typeof z.name!=='string'||!Array.isArray(z.n)||z.n.length>2000)throw Error()
+for(let x of z.n){if(!Number.isSafeInteger(x.id)||x.id<=last||x.id>1e8||!(last?ids.has(x.p):x.p===0)||!Number.isInteger(x.k)||!types[x.k]||![x.t,x.first,x.src,x.time].every(t=>typeof t==='string')||!['待查','支持','反驳','未定'].includes(x.status))throw Error();ids.add(x.id);last=x.id}
+if(!ids.has(z.sel))z.sel=last;switchTo(db.books.push(z)-1)}catch{$('err').textContent='请选用 SVPL 导出的 JSON，最多 2000 个节点。'}}}
+window.onresize=()=>draw(true);load()
+</script></html>
