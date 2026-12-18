@@ -1,0 +1,50 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>纵云梯 × 引用时间税</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c141c;color:#ecf4fa;font:15px/1.6 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,.mono{font:12px monospace;letter-spacing:1px;color:#8edbcc}h1{font-size:clamp(22px,3vw,34px);margin:5px 0}button,a{color:#a1ebde}button{background:#182632;border:1px solid #425664;border-radius:8px;padding:10px 14px;cursor:pointer}button:hover{background:#25424a}p{margin:6px 0;color:#b7c8d6}#board{overflow:auto;background:radial-gradient(#263441 1px,transparent 1px) 0 0/17px 17px;border:1px solid #32404c;border-radius:14px;margin:15px 0}svg{width:100%;min-width:860px;display:block}g[role]{cursor:pointer;outline:none}g[role]:hover rect,g[role]:focus rect,g.sel rect{stroke:white;stroke-width:2.2}section{background:#14212d;border-radius:12px;padding:18px;margin:12px 0}h2{font-size:19px;margin:0 0 5px}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}label{display:block;color:#c6d4de;font-size:14px}input{accent-color:#fcbb70;width:100%}output{color:#ffce92;float:right}summary{cursor:pointer;color:#a9e6db}b{color:#fff}#stat{font-size:16px;color:#ffcf97;margin:14px 0} @media(max-width:600px){main{padding:12px}#fields{grid-template-columns:1fr 1fr}section{padding:13px}}
+</style><main><header><a href="index.html">← 返回画布</a><div><small>PERCEPTION THEORY　/　PT-CL-01　·　02</small><h1>纵云梯 <span style="color:#739098">×</span> 引用时间税</h1></div><nav><button id=step>逐步追问 →</button><button id=reset>恢复示例</button></nav></header>
+<p>青线传递问题与证据，紫线把新问题送回起点。橙线追踪一条线索在文献工作中的去向。点选节点查看细节，窄屏可横滑。</p>
+<div id=board><svg id=graph viewBox="0 0 1100 610" aria-label="科研方法节点图与五项引用成本"></svg></div>
+<section id=info aria-live=polite></section>
+<section><div class=row><h2>香农信道实验 · 假设参数</h2><button id=clean>清零擦除率</button></div>
+<p>追踪一个等概率二元标记 X，例如原问题是否要求“同一个体”。报告 Y 可保留标记或明确缺失。每站输入的是尚存标记在本站丢失的概率。分钟只计新增、不重叠的用时。</p>
+<div id=stat aria-live=polite></div><div id=fields></div>
+<details><summary>计算方法、适用范围与反例</summary><p>H(X) = 1 bit。假设两类标记被擦除的概率相同，且丢失后无法从旁路恢复。第 i 站保留的互信息 Iᵢ = Iᵢ₋₁ × (1 − eᵢ)。末端条件熵 H(X|Y) = 1 − I末。橙色节点显示该站新增损失。顺序仅作演示，中断可在任一环节发生。</p><p>净时间 = 五项分钟之和 − 避免重复工作节省的分钟。放弃项只计可归属的额外处置时间，不给尚未出现的想法虚构工时。检索能引入新知识，核验可以恢复遗漏，淘汰错误方向也可能有益。本模型只追踪原标记，不估计这些收益的比特数。格式调整可以很费时又完全不损失信息。不能从这些参数推断真实原创性受损。</p><a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Shannon · 1948 ↗</a></details></section>
+<p>公开概念图 · 连线表示本图中的操作顺序，不表示历史上的师承。独立构思、文献优先权和后续延伸分别记录。未查到先例不能证明首创。</p></main>
+<script>
+const [graph,stat,info,fields,board,step,reset,clean]=["graph","stat","info","fields","board","step","reset","clean"].map(id=>document.getElementById(id))
+const nodes=[
+['问题发现','Getzels & Csikszentmihalyi','观察 → 可追问的现象','跨领域借鉴','先封存独立构思和已知接触史。艺术创作的研究提供提问思路，能否迁移到科研仍需检验。','组织结构相似，是否足以推断功能相同？',4],
+['强推断','Platt · 1964','问题 → 竞争解释','继承分支推理','并列写下解释，找能区分它们的证据。','两项功能可能在同一人共存，也可能只在不同个体中分别被报道。',2],
+['假说演绎','Hempel 等','假说 → 可核对预测','继承检验方法','将解释转成可核查的观察要求，标明什么会削弱推断。','若声称已有共存记录，应能在同一人的重叠时段核实两项功能。',1],
+['知识增长','Popper · 1972','排错 → 新问题','结构先例','P₁ → 尝试性理论 → 排错 → P₂。新问题本身可以是研究成果。','如果两份病例不能合并，下一问应怎样限定研究对象？',5],
+['迭代探究','National Research Council','新证据 → 修订问题','直接重叠','把观察、取证和提问连成循环，允许资料缺口触发下一次调查。','回查记录是否写明手术史、观察时期及功能定义。缺失记为未知。',3],
+['纵云梯','CLOUD LADDER','删证据 → 比较后问','候选组合贡献','将原计划与新增证据分别交给独立读者，隐藏后问。比较能否提出同样具体的问题，再独立评价它是否更值得研究。','拿掉个体对应信息，读者仍会主动要求“同一个体、同一时期”吗？若会，则削弱该证据是提问前提的解释。',0],
+['方向复核','GRANT REVIEW','第三题 → 复核建议','制度应用','本项研究是否使研究者得以提出一个比原始申请课题更具科学价值的问题？把证据依赖性、价值比较和转向权限分别交代。','同样预算下，比较继续研究结构与核查共存记录的收益。提问本身没有证实病例，也不自动改变资助范围。',6]]
+const tax=[['检索','Search','检索词是否遗漏了原先考虑的分支？同时记下检索带来的新方向。'],['核验','Verification','核对原文时是否省略限定条件？另计核验纠正的错误。'],['格式','Formatting','调整格式后，引用与主张的对应关系是否仍完整？默认只耗时。'],['中断','Interruption','回到研究笔记后，还能恢复被打断前的下一问吗？只计恢复时间。'],['放弃','Abandonment','发现相似文献后，有无把尚未被前人回答的延伸问题一并删去？区分主动排错与意外遗漏。']]
+const urls=["https://plato.stanford.edu/entries/scientific-method/", "https://doi.org/10.1126/science.146.3642.347", "https://www.nationalacademies.org/read/11625/chapter/7", "https://pubmed.ncbi.nlm.nih.gov/5558339/", "https://swer.wtamu.edu/sites/default/files/Data/268-996-1-PB.pdf#page=39", "https://www.grants.nih.gov/sites/default/files/rppr_instruction_guide.pdf", "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"]
+const teal='#73ddc8',purple='#c0a5ff',orange='#ffc17c',pos=[[42,52],[422,52],[802,52],[802,211],[422,211],[42,211],[42,352]]
+let selected=5
+const txt=(x,y,t,c='#f3f6fa',s=15)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>'
+function wire(d,c=teal){return '<path d="'+d+'" stroke="'+c+'" stroke-width="2" fill="none" marker-end="url(#m'+c.slice(1)+')"/>'}
+function box(i,x,y,w,h,n,k,v,c){return '<g id="n'+i+'" role="button" tabindex="0" aria-label="'+n+'" transform="translate('+x+' '+y+')" onclick="pick('+i+')" onkeydown="if(event.key===\'Enter\')pick('+i+')" class="'+(selected===i?'sel':'')+'"><rect width="'+w+'" height="'+h+'" rx="10" fill="#152532" stroke="'+c+'"/><circle cy="'+h/2+'" r="5" fill="'+c+'"/><circle cx="'+w+'" cy="'+h/2+'" r="5" fill="'+c+'"/>'+txt(15,22,k,c,12)+txt(15,49,n,'white',19)+txt(15,h-14,v,'#c5d4df',14)+'</g>'}
+function draw(){
+let g='<defs>'+[teal,purple,orange].map(c=>'<marker id="m'+c.slice(1)+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="'+c+'"/></marker>').join('')+'</defs>'
+g+=txt(42,29,'01   /   CLOUD LADDER      ·      从零到二',teal,14)+wire('M298 99H415')+wire('M678 99H795')+wire('M1058 99H1080V258H1064')+wire('M802 258H685')+wire('M422 258H305')+wire('M42 258H16V99H35',purple)+wire('M170 305V346',purple)
+g+=txt(334,87,'分支',teal,13)+txt(707,87,'预测',teal,13)+txt(706,247,'修订',teal,13)+txt(327,247,'依赖性',teal,13)+txt(186,331,'比较价值',purple,13)
+nodes.forEach((n,i)=>g+=box(i,...pos[i],256,94,n[0],n[1],n[2],i>4?purple:teal))
+g+=wire('M298 278H361V401H392',orange)+txt(404,390,'旁路观测   /   SHANNON',orange,14)+txt(404,417,'一条原始线索经过五项文献工作后，读者还能恢复多少？','#e6eaf0',17)+wire('M400 430V467H22V545H36',orange)
+let I=1,T=0
+tax.forEach((n,i)=>{let e=+document.getElementById('e'+i).value/100,t=+document.getElementById('t'+i).value
+let x=42+211*i,l=I*e;I-=l;T+=t
+if(i)g+=wire('M'+(x-39)+' 545h32',orange)
+g+=box(i+7,x,498,172,94,n[0]+' · '+t+' 分',n[1],'损失 '+l.toFixed(3)+' bit',orange)})
+graph.innerHTML=g;stat.textContent='保留 '+I.toFixed(3)+' bit　｜　条件熵 '+(1-I).toFixed(3)+' bit　｜　总耗时 '+T+' 分　｜　净时间税 '+(T-document.getElementById('save').value)+' 分'
+}
+function pick(i){selected=i;document.querySelectorAll('g[role]').forEach(a=>a.classList.toggle('sel',a.id==='n'+i));let n=nodes[i],t=tax[i-7]
+info.innerHTML=n?'<small>'+n[3]+'</small><h2>'+n[0]+'</h2><p>'+n[4]+'</p><p><b>DUAL CYCLE 推理示例　</b>'+n[5]+'</p>'+(n[6]?'<a href="'+urls[n[6]-1]+'">查看出处'+(i===3?'（二手讨论）':'')+' ↗</a>':''):'<small>REFERENCE TAX</small><h2>'+t[0]+'</h2><p>'+t[2]+'</p>'}
+function slider(id,name,v,max,u){return '<label>'+name+'<output>'+v+u+'</output><input type=range id="'+id+'" min=0 max='+max+' value='+v+' oninput="this.previousElementSibling.value=this.value+\''+u+'\';draw()"></label>'}
+function init(){fields.innerHTML=tax.map((n,i)=>'<div><b>'+n[0]+'</b>'+slider('e'+i,'擦除率',[5,2,0,10,15][i],100,'%')+slider('t'+i,'时间',[15,10,5,8,2][i],60,'分')+'</div>').join('')+'<div><b>避免重复劳动</b>'+slider('save','节省',10,120,'分')+'</div>';draw();pick(5);board.scrollLeft=0}
+reset.onclick=init;clean.onclick=()=>{for(let i=0;i<5;i++){let a=document.getElementById('e'+i);a.value=0;a.oninput()}}
+step.onclick=()=>{pick(selected>=6?0:selected+1);board.scrollLeft=Math.max(0,pos[selected][0]*graph.clientWidth/1100-24)}
+init()
+</script></html>
