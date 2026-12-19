@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="362" viewBox="0 0 1120 362" role="img" aria-labelledby="title desc">
+  <title id="title">Project TAIL｜收到呼喚，尾巴受阻</title>
+  <desc id="desc">背面視圖。四格中尾巴與椅背位置不變，第一次亮燈、間隔、第二次亮燈，最後熄滅。只確認收到呼喚。</desc>
+  <defs>
+    <style>
+      text {font-family:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#192f40}
+      .label {font-size:23px;text-anchor:middle;font-weight:bold}
+      .meta {font-family:"DejaVu Sans",sans-serif;font-size:18px;letter-spacing:2px;fill:#986037}
+    </style>
+    <linearGradient id="body" x2=".95" y2=".45"><stop stop-color="#8aadad"/><stop offset=".62" stop-color="#487481"/><stop offset="1" stop-color="#385664"/></linearGradient>
+    <g id="robot">
+      <ellipse cx="103" cy="179" rx="94" ry="9" fill="#e2e5de"/>
+      <rect x="34" y="130" width="32" height="47" rx="15" fill="#213b49"/>
+      <rect x="120" y="130" width="32" height="47" rx="15" fill="#213b49"/>
+      <path d="M55 74Q32 78 29 135Q30 159 55 159H130Q156 159 156 138Q155 79 131 74Z" fill="url(#body)" stroke="#1f4250" stroke-width="3"/>
+      <path d="M56 83H128" stroke="#1e3847" stroke-width="13" stroke-linecap="round"/>
+      <path d="M39 34L44 6Q45 -1 53 6L74 22H111L132 5Q139 -1 141 9L146 35" fill="#4c7a7d" stroke="#234857" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="27" y="21" width="131" height="61" rx="26" fill="url(#body)" stroke="#234857" stroke-width="3"/>
+      <path d="M43 34Q50 27 64 27H117" fill="none" stroke="#b4cbbe" stroke-width="3" stroke-linecap="round"/>
+      <path d="M65 69H120" stroke="#294c56" stroke-width="3" stroke-linecap="round"/>
+      <rect x="69" y="96" width="47" height="18" rx="9" fill="#213b49"/>
+      <circle cx="92" cy="137" r="14" fill="#203c49"/>
+      <path d="M92 137C94 179 172 176 174 136S147 54 191 31" fill="none" stroke="#1b3947" stroke-width="19" stroke-linecap="round"/>
+      <path d="M92 137C94 179 172 176 174 136S147 54 191 31" fill="none" stroke="#6f9198" stroke-width="13" stroke-linecap="round"/>
+      <path d="M161 87L175 84M162 104L176 101M163 69L176 74" stroke="#375667" stroke-width="6"/>
+      <path d="M191 31Q200 22 215 28L226 37" stroke="#78878a" fill="none" stroke-width="7" stroke-linecap="round"/>
+      <path d="M189 32L197 27" stroke="#ba723a" stroke-width="12" stroke-linecap="round"/>
+      <path d="M208 82V176" stroke="#8c654a" stroke-width="9" stroke-linecap="round"/>
+      <rect x="193" y="62" width="28" height="68" rx="10" fill="#d7b488" stroke="#916b48" stroke-width="2"/>
+      <path d="M201 72V113" stroke="#f1d6ae" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="lit">
+      <rect x="73" y="99" width="39" height="12" rx="6" fill="#ffcd65"/>
+      <path d="M56 98L63 102M56 113L63 109M122 101L129 97M122 109L129 113" stroke="#ffdc88" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1120" height="362" fill="#faf8f1"/>
+  <path d="M0 6H1120" stroke="#176864" stroke-width="12"/>
+  <text x="43" y="60" font-size="29" font-weight="bold">條尾郁唔到，背燈應兩下。</text>
+  <text class="meta" x="1078" y="57" text-anchor="end">PT-TAIL-01   /   FIG. 02</text>
+  <path d="M44 81H1078 M294 102V328 M560 102V328 M826 102V328" fill="none" stroke="#c8d4ce" stroke-width="1.5"/>
+  <g transform="translate(49 102)"><use xlink:href="#robot"/><use xlink:href="#lit"/><text x="112" y="223" class="label">01　亮起</text></g>
+  <g transform="translate(315 102)"><use xlink:href="#robot"/><text x="112" y="223" class="label">02　間隔</text></g>
+  <g transform="translate(581 102)"><use xlink:href="#robot"/><use xlink:href="#lit"/><text x="112" y="223" class="label">03　再亮</text></g>
+  <g transform="translate(847 102)"><use xlink:href="#robot"/><text x="112" y="223" class="label">04　熄滅</text></g>
+</svg>
