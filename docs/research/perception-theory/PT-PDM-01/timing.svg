@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 462" width="960" height="462" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">同样痛了 24 天，发作次数有何不同？</title>
+  <desc id="desc">思想实验。三行各有 24 个等大的绿色方格，依次表示 12 次各 2 天、6 次各 4 天及 1 次连续 24 天的疼痛。组间留白仅分隔发作，不表示间隔长短。图中没有临床数据，连续 24 天不代表正常经期。</desc>
+  <rect width="960" height="462" rx="18" fill="#fff" stroke="#d1e2da" stroke-width="2"/>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" fill="#153d34">
+    <text x="36" y="63" font-size="38" font-weight="700">同样痛了 24 天，发作次数有何不同？</text>
+    <rect x="772" y="23" width="150" height="52" rx="26" fill="#e2f3e9"/>
+    <text x="847" y="59" font-size="26" font-weight="600" text-anchor="middle" fill="#116953">思想实验</text>
+    <text x="38" y="116" font-size="26" fill="#33584e">每格代表 1 个疼痛日。组间留白只分隔发作，不表示间隔长短。</text>
+    <path d="M38 143H922 M38 223H922 M38 303H922 M38 383H922" stroke="#d5e2dd" stroke-width="1.5"/>
+    <text x="38" y="193" font-size="29" font-weight="600">12 次 × 2 天</text>
+    <g id="row-1" transform="translate(228 165)" fill="#116953">
+      <g transform="translate(0 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(59 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(118 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(177 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(236 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(295 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(354 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(413 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(472 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(531 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(590 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(649 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+      </g>
+    </g>
+    <text x="38" y="273" font-size="29" font-weight="600">6 次 × 4 天</text>
+    <g id="row-2" transform="translate(228 245)" fill="#116953">
+      <g transform="translate(0 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+        <rect x="46" width="20" height="36" rx="3"/>
+        <rect x="69" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(105 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+        <rect x="46" width="20" height="36" rx="3"/>
+        <rect x="69" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(210 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+        <rect x="46" width="20" height="36" rx="3"/>
+        <rect x="69" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(315 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+        <rect x="46" width="20" height="36" rx="3"/>
+        <rect x="69" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(420 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+        <rect x="46" width="20" height="36" rx="3"/>
+        <rect x="69" width="20" height="36" rx="3"/>
+      </g>
+      <g transform="translate(525 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+        <rect x="46" width="20" height="36" rx="3"/>
+        <rect x="69" width="20" height="36" rx="3"/>
+      </g>
+    </g>
+    <text x="38" y="353" font-size="29" font-weight="600">1 次 × 24 天</text>
+    <g id="row-3" transform="translate(228 325)" fill="#116953">
+      <g transform="translate(0 0)">
+        <rect x="0" width="20" height="36" rx="3"/>
+        <rect x="23" width="20" height="36" rx="3"/>
+        <rect x="46" width="20" height="36" rx="3"/>
+        <rect x="69" width="20" height="36" rx="3"/>
+        <rect x="92" width="20" height="36" rx="3"/>
+        <rect x="115" width="20" height="36" rx="3"/>
+        <rect x="138" width="20" height="36" rx="3"/>
+        <rect x="161" width="20" height="36" rx="3"/>
+        <rect x="184" width="20" height="36" rx="3"/>
+        <rect x="207" width="20" height="36" rx="3"/>
+        <rect x="230" width="20" height="36" rx="3"/>
+        <rect x="253" width="20" height="36" rx="3"/>
+        <rect x="276" width="20" height="36" rx="3"/>
+        <rect x="299" width="20" height="36" rx="3"/>
+        <rect x="322" width="20" height="36" rx="3"/>
+        <rect x="345" width="20" height="36" rx="3"/>
+        <rect x="368" width="20" height="36" rx="3"/>
+        <rect x="391" width="20" height="36" rx="3"/>
+        <rect x="414" width="20" height="36" rx="3"/>
+        <rect x="437" width="20" height="36" rx="3"/>
+        <rect x="460" width="20" height="36" rx="3"/>
+        <rect x="483" width="20" height="36" rx="3"/>
+        <rect x="506" width="20" height="36" rx="3"/>
+        <rect x="529" width="20" height="36" rx="3"/>
+      </g>
+    </g>
+    <text x="38" y="434" font-size="25" fill="#33584e">三种情形均为假设。连续 24 天只作对照，不代表正常经期。</text>
+  </g>
+</svg>
