@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="1100" viewBox="0 0 1120 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Project TAIL｜五種主動尾段與光電複合纜線</title>
+  <desc id="desc">左側接機身，中央依次為貓尾、靈長類尾、狐尾、龍尾、鯨尾。右側從防折過渡段引出被動收放纜。下方剖面示意光纖、電源、承力及護套。</desc>
+  <defs>
+    <style>
+      text {font-family:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;fill:#162d3b}
+      .top {font-family:"DejaVu Sans",sans-serif;font-size:20px;letter-spacing:3px;font-weight:bold}
+      .meta {font-size:20px;fill:#3e626a}
+      .row {font-size:30px;font-weight:bold}
+      .number {font-family:"DejaVu Sans",sans-serif;font-size:18px;fill:#986037;letter-spacing:2px}
+      .signal {stroke:#b9f3e8;stroke-width:3;stroke-linecap:round;fill:none}
+      .grid {stroke:#c8d4ce;stroke-width:1.4;fill:none}
+    </style>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#78939c"/><stop offset=".45" stop-color="#496b79"/><stop offset="1" stop-color="#223d50"/>
+    </linearGradient>
+    <linearGradient id="copper" x2="0" y2="1">
+      <stop stop-color="#f2b377"/><stop offset=".6" stop-color="#cf7646"/><stop offset="1" stop-color="#934830"/>
+    </linearGradient>
+    <g id="end">
+      <path d="M252 -27H273Q291 -27 291 -9V9Q291 27 273 27H252Z" fill="#d9dfda" stroke="#829595" stroke-width="2"/>
+      <path d="M266 -17V17" stroke="#a4b5b6" stroke-width="3"/>
+      <rect x="280" y="-19" width="24" height="38" rx="6" fill="#263e4c"/>
+      <path d="M877 0 C942 0 961 38 1015 23 Q1048 14 1056 -15" stroke="#78878a" fill="none" stroke-width="12" stroke-linecap="round"/>
+      <path d="M877 -17 Q894 -17 924 -7 V7 Q894 17 877 17Z" fill="#ba723a"/>
+      <rect x="868" y="-19" width="14" height="38" rx="4" fill="#223947"/>
+      <path d="M1056 -30V0" stroke="#344b54" stroke-width="11" stroke-linecap="round"/>
+      <path class="grid" d="M52 72H1068"/>
+    </g>
+  </defs>
+  <rect width="1120" height="1100" fill="#faf8f1"/>
+  <path d="M0 0H1120V12H0Z" fill="#176864"/>
+  <text x="52" y="61" class="top">PROJECT TAIL</text>
+  <text x="1068" y="61" text-anchor="end" class="number">PT-TAIL-01   /   FIG. 01</text>
+  <text x="50" y="129" font-size="46" font-weight="bold">一條纜線，五種尾巴</text>
+  <text x="1068" y="122" text-anchor="end" class="meta">概念示意 · 非等比例</text>
+  <path d="M52 154H1068" stroke="#193e49" stroke-width="2"/>
+  <text x="52" y="191" class="meta">外形與動作</text>
+  <text x="273" y="191" text-anchor="middle" class="meta">機身</text>
+  <text x="568" y="191" text-anchor="middle" class="meta">主動尾段</text>
+  <text x="881" y="191" text-anchor="middle" class="meta">防折</text>
+  <text x="1058" y="191" text-anchor="end" class="meta">被動收放</text>
+  <path class="grid" d="M52 207H1068 M304 207V927 M868 207V927" stroke-dasharray="4 7"/>
+  <g transform="translate(0 279)">
+    <text x="52" y="-32" class="number">01</text><text x="51" y="6" class="row">貓尾</text><text x="52" y="41" class="meta">小幅輕擺</text>
+    <path d="M285 -14C418 -17 419 32 537 32S683 -59 791 -47C838 -42 846 -9 880 -9V9C825 9 831 -24 784 -28C691 -33 675 56 533 56S405 13 285 14Z" fill="url(#shell)"/>
+    <path d="M303 0C418 0 420 43 535 43S690 -48 789 -37C830 -33 837 0 869 0" class="signal"/>
+    <path d="M736 -39L740 -20M756 -45L760 -26M777 -46L779 -28" stroke="#172c43" stroke-width="6" opacity=".6"/>
+    <path d="M728 -51Q756 -64 791 -60M743 -4Q766 -15 791 -14" stroke="#bf6e39" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <use xlink:href="#end"/>
+  </g>
+  <g transform="translate(0 423)">
+    <text x="52" y="-32" class="number">02</text><text x="51" y="6" class="row">靈長類尾</text><text x="52" y="41" class="meta">沿途避障</text>
+    <path d="M291 0 C405 0 369 -45 476 -45 S546 44 641 44 S716 -31 779 -31 S817 0 877 0" stroke="#185957" fill="none" stroke-width="32" stroke-linecap="round"/>
+    <path d="M291 -3 C405 -3 369 -48 476 -48 S546 41 641 41 S716 -34 779 -34 S817 -3 877 -3" stroke="#398983" fill="none" stroke-width="18"/>
+    <path d="M291 0 C405 0 369 -45 476 -45 S546 44 641 44 S716 -31 779 -31 S817 0 877 0" class="signal"/>
+    <path d="M532 20L547 39 532 58 M744 22L759 41 744 60" stroke="#b8c6bf" fill="none" stroke-width="3"/>
+    <use xlink:href="#end"/>
+  </g>
+  <g transform="translate(0 567)">
+    <text x="52" y="-32" class="number">03</text><text x="51" y="6" class="row">狐尾</text><text x="52" y="41" class="meta">柔性外罩</text>
+    <path d="M290 -12C445 6 466 -72 626 -59Q682 -57 733 -40L711 -40Q779 -28 818 -11L795 -14L879 -7V7Q810 22 769 36L781 28Q718 59 589 59L612 51Q546 64 444 34L461 34C404 32 347 14 290 12Z" fill="url(#copper)"/>
+    <path d="M717 -44L708 -25L740 -28L714 1L745 0L700 33L719 28L685 53Q744 48 781 28L769 36Q810 22 878 7V-7L795 -14L818 -11Q775 -29 717 -44Z" fill="#f0d6ad"/>
+    <path d="M423 2Q554 -48 653 -38M509 27Q593 48 678 29M400 13Q490 29 560 21" fill="none" stroke="#eabc82" stroke-width="3"/>
+    <path d="M302 0C465 21 524 -32 663 -10S782 4 871 0" fill="none" stroke="#743f2e" stroke-width="7"/>
+    <path d="M302 0C465 21 524 -32 663 -10S782 4 871 0" class="signal"/>
+    <use xlink:href="#end"/>
+  </g>
+  <g transform="translate(0 711)">
+    <text x="52" y="-32" class="number">04</text><text x="51" y="6" class="row">龍尾</text><text x="52" y="41" class="meta">分節轉向</text>
+    <path d="M290 0C425 0 452 55 576 19S705 -44 792 -13Q839 0 878 0" fill="none" stroke="#224548" stroke-width="31"/>
+    <g fill="#35847c" stroke="#183e45" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M298 -25L368 -22L353 31L298 25Z"/>
+      <path d="M369 -20L431 -8L406 44L354 30Z"/>
+      <path d="M430 -7L489 1L469 56L406 43Z"/>
+      <path d="M491 2L555 -4L543 50L469 56Z"/>
+      <path d="M555 -4L610 -27L610 27L543 50Z"/>
+      <path d="M611 -26L670 -48L677 2L610 28Z"/>
+      <path d="M671 -47L727 -51L742 -5L677 2Z"/>
+      <path d="M728 -49L778 -39L790 5L742 -5Z"/>
+      <path d="M779 -38L832 -24L830 13L791 5Z"/>
+      <path d="M832 -22L873 -15V15L830 13Z"/>
+    </g>
+    <path d="M368 -22L353 31M431 -8L406 43M489 1L469 55M555 -4L543 50M610 -26L610 26M670 -47L677 1M727 -49L742 -5M778 -38L790 5M832 -21L830 12" stroke="#cfaa65" stroke-width="5"/>
+    <path d="M300 0C425 0 452 55 576 19S705 -44 792 -13Q839 0 872 0" class="signal"/>
+    <use xlink:href="#end"/>
+  </g>
+  <g transform="translate(0 855)">
+    <text x="52" y="-32" class="number">05</text><text x="51" y="6" class="row">鯨尾</text><text x="52" y="41" class="meta">展翼接駁</text>
+    <path d="M285 -20C421 -20 552 24 675 -2C745 -17 770 -65 851 -61C836 -29 831 -14 875 0C823 12 829 40 852 62C747 64 748 10 660 25C516 53 401 14 285 20Z" fill="url(#shell)"/>
+    <path d="M720 -1Q778 -14 823 -46M703 12Q762 14 824 49M375 2Q552 33 664 13" fill="none" stroke="#89b4c0" stroke-width="3"/>
+    <path d="M303 0C500 12 551 38 676 9S789 2 875 0" class="signal"/>
+    <use xlink:href="#end"/>
+  </g>
+  <g transform="translate(113 1012)">
+    <circle r="60" fill="#263e4c"/><circle r="48" fill="#dfc789"/><circle r="40" fill="#eeece2"/>
+    <circle cx="-17" cy="-9" r="16" fill="#bc683a"/><circle cx="18" cy="-9" r="16" fill="#bc683a"/>
+    <circle cy="20" r="12" fill="#17595c"/><circle cy="20" r="6" fill="#b9f3e8"/>
+  </g>
+  <text x="207" y="997" font-weight="bold" font-size="25">光電複合纜線</text>
+  <text x="207" y="1037" class="meta">橫截面示意</text>
+  <circle cx="469" cy="987" r="8" fill="#bc683a"/><text x="491" y="994" class="meta">供電與回流導體</text>
+  <circle cx="469" cy="1035" r="8" fill="#17595c"/><text x="491" y="1042" class="meta">雙向光纖</text>
+  <circle cx="799" cy="987" r="8" fill="#d1b065"/><text x="821" y="994" class="meta">承力層</text>
+  <circle cx="799" cy="1035" r="8" fill="#263e4c"/><text x="821" y="1042" class="meta">耐磨護套</text>
+</svg>

@@ -47,6 +47,7 @@
 | 感知理论与模型辨识 | [假如大自然真的按照我的假說運作，我有沒有能力認出它？](research/perception-theory/PT-LL-01-B/README.md) |
 | 感知理论与产地及风味 | [Project TROPIC 与 Project FLAVOUR](research/perception-theory/PT-TF-01/README.md) |
 | 感知理论与隐私 | [Project HIDE｜Willa Cather 的焚化爐、醫療照片與六項私隱選擇](research/perception-theory/PT-HIDE-01/README.md) |
+| 感知理论与具身智能 | [Project TAIL｜尾巴計劃・小灰出任首席工業設計顧問](research/perception-theory/PT-TAIL-01/README.md) |
 | 感知理论与内在冲突 | [我矛盾故我人｜矛盾的產生、感知與共存](research/perception-theory/PT-CONTRA-01/README.md) |
 | 感知理论与判断 | [ONE SENTENCE、UNBOUND 与 ERGO｜同一笔记录，有几种可能？](research/perception-theory/PT-OS-UB-ERGO/README.md) |
 | 感知理论与动物行为 | [主人戒烟，猫咪都戒烟？](research/perception-theory/PT-CAT-01/README.md) |
