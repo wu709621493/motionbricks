@@ -264,6 +264,22 @@ $$
 
 😏哩个钢琴可以。88到176，应该可以满足不少需求。就将project crossover的设计用SVPL形式展现出来，将我们的对话平铺直叙地展现在我们的公开分支内的新调用申请。
 
+## 06　暂停与续谈
+
+**孟城**
+
+暂停一下
+
+**助手**
+
+好，暂停😚
+
+已创建[公开分支](https://github.com/wu709621493/motionbricks/tree/public/pt-crossover-20261220)，并提交对话原文。SVPL 设计尚未提交，调用申请尚未创建。
+
+**孟城**
+
+我想再加d挑战性。在数拟空间内进行176组合型钢琴的共鸣设计，双手大音域跨度弹奏时亦应该有比较符合钢琴共鸣的声音。继续
+
 ## 对话来源
 
 - [Christopher Seed](https://www.lefthandedpiano.org/contact-c1se) · [Géza Losó](https://gezaloso.de/ueber-mich.html) · [Blüthner 结构说明，第 14 页](https://www.pianobuyer.com/_files/ugd/111d39_061ce8089737413ba34924cdd8f0a45c.pdf#page=14)
