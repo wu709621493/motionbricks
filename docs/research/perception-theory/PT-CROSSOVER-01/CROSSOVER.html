@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSSOVER · 越界钢琴</title>
+<style>
+body{margin:0 auto;max-width:730px;background:#112526;color:#f4eddc;padding:6vw 5vw;font:17px/1.6 system-ui}
+small,output{color:#9ce2cb;letter-spacing:.07em}h1{font:normal clamp(36px,8vw,72px) Georgia;margin:14px 0}p{color:#c3cfca}
+section{border-top:1px solid #53716b;padding:22px 0}button{font:inherit;color:#122728;background:#a4e2ce;padding:10px 15px;border:0;border-radius:6px;margin:5px 3px;cursor:pointer}
+button:active,button[aria-pressed=true]{background:#ffca85}input[type=range]{width:100%;accent-color:#ffca85}
+strong{font:normal 28px Georgia;color:#ffca85}label{display:block;margin:10px 0}output{display:block;margin-top:12px}
+</style>
+<small>PT / CROSSOVER　01　 ·　声学试听</small>
+<h1>隔五个八度</h1>
+<p>左手越过中央 C，按住实体 C6，发出 C2。右手在它旁边弹 E6、G6、C7。留意第 6 秒，两手都已松开，踏板还没放。</p>
+<section>
+<label><input id="ped" type="checkbox" checked> 延音踏板踩到 6.55 秒</label>
+<button data-i="0">A　直达声</button><button data-i="1">B　加入共鸣</button><button data-i="2">C　只听共鸣</button>
+<p>A、B 共用琴槌声部和踏板时序。踩踏板时 B 衰减 1.2 dB 匹配整体响度，C 单独放大约 12 dB。松开踏板后重新点选播放，未踩踏板的版本保持原始增益。</p>
+</section>
+<section>
+<small>88 键 × 左右手　/　拖动选键</small>
+<label for="key" id="read"></label>
+<input type="range" id="key" min="21" max="108" value="84">
+<button id="left"></button><button id="right"></button>
+<p>同一键换手再弹。滑到 C4，两手同音。越接近两端，换手时的音程越大。单音试听使用共鸣，松键时间为 0.8 秒。</p>
+<button id="stop">停止</button><output id="status" aria-live="polite">离线合成 · 请从低音量开始</output>
+</section>
+<small>24 kHz　/　单声道　/　97 组虚拟弦</small>
+<p>此处用乐谱和按钮提供手别。原型没有启用摄像头。最远的跨手位置只展示数学映射。</p>
+<script>
+const rate=24000, TAU=Math.PI*2;
+const pitch=(key,hand)=>hand==='L'?120-key:key;
+const label=m=>['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][m%12]+(Math.floor(m/12)-1);
+const freq=m=>440*2**((m-69)/12);
+function partial(m,k){
+  const b=.000065+.00018*2**((m-72)/12)+.00006*2**((36-m)/12);
+  return k*freq(m)*Math.sqrt((1+b*k*k)/(1+b));
+}
+// [time, physical key, hand, key duration, velocity fraction]
+const score=[
+  [0,84,'L',2.38,.83],[.42,88,'R',.28,.56],[.8,91,'R',.23,.64],
+  [1.2,96,'R',.26,.73],[1.72,91,'R',.32,.51],
+  [2.8,89,'L',1.22,.72],[3.1,84,'R',.24,.64],[3.43,88,'R',.22,.56],
+  [3.8,91,'R',.26,.69],[4.32,84,'L',1.55,.83],[4.65,91,'R',.36,.56],
+  [5.04,96,'R',.45,.72],[5.46,88,'R',.36,.53]
+];
+function render(events=score, pedal=true, seconds=8, lift=6.55){
+  const N=Math.round(seconds*rate), dry=new Float64Array(N), wet=new Float64Array(N);
+  const open=new Map();
+  for(const [start,key,h,dur,v] of events){
+    const m=pitch(key,h), first=Math.round(start*rate);
+    if(!open.has(m)) open.set(m,[]);
+    open.get(m).push([first,Math.round((start+dur)*rate)]);
+    const end=m>=90?seconds:(pedal&&start+dur<lift?lift:start+dur);
+    const release=Math.round((end-start)*rate);
+    const strings=m<31?[0]:m<48?[-.48,.48]:[-.82,0,.91];
+    for(let k=1;k<=60;k++){
+      const f=partial(m,k);
+      if(f>10000) break;
+      const amp=v**1.45*Math.sin(k*Math.PI/8.4)*Math.exp(-f/(950+4300*v))/
+        (k**.96*strings.length)*(m<32?1.22:1);
+      const decay=.57+f/1030+k*.068;
+      for(const cents of strings){
+        const w=TAU*f*2**(cents/1200)/rate, c=Math.cos(w), s=Math.sin(w);
+        const r=Math.exp(-decay*(cents===0?.89:1.08)/rate);
+        let x=amp,y=0, attack=1, fast=1;
+        const limit=Math.min(N-first,release+rate*.34,rate*10/decay);
+        for(let i=0;i<limit;i++){
+          dry[first+i]+=y*(1-attack)*(.58+.42*fast);
+          const a=i<release?r:r*.9985;
+          const next=a*(x*c-y*s);
+          y=a*(y*c+x*s); x=next; attack*=.976; fast*=.9996;
+        }
+      }
+    }
+  }
+  // One shared modal bank. The damper gate follows the sounding pitch.
+  const cut=Math.round(lift*rate);
+  for(let m=12;m<=108;m++){
+    const spans=open.get(m)||[];
+    if(!pedal && m<90 && !spans.length) continue;
+    const gate=new Uint8Array(N);
+    gate.fill(1,0,m>=90?N:pedal?cut:0);
+    for(const [a,b] of spans) gate.fill(1,a,b);
+    for(let k=1;k<=6;k++){
+      const f=partial(m,k);
+      if(f>9500) break;
+      const w=TAU*f/rate, c=Math.cos(w), s=Math.sin(w);
+      const free=Math.exp(-(.96+f/1250+.15*k)/rate);
+      const strength=.000019/Math.sqrt(k);
+      let x=0,y=0;
+      for(let i=0;i<N;i++){
+        const a=gate[i]?free:.998;
+        const next=a*(x*c-y*s)+(gate[i]?dry[i]*strength:0);
+        y=a*(y*c+x*s); x=next;
+        wet[i]+=x;
+      }
+    }
+  }
+  const mix=new Float32Array(N), solo=new Float32Array(N), direct=new Float32Array(N);
+  for(let i=0;i<N;i++){
+    const gain=.47*Math.min(1,(N-i)/(.16*rate));
+    direct[i]=gain*dry[i]; solo[i]=gain*wet[i]; mix[i]=direct[i]+solo[i];
+  }
+  return [direct,mix,solo];
+}
+const $=id=>document.getElementById(id);
+let ctx,source;
+const cache={};
+function stop(){
+  if(source){source.onended=null;source.stop();source=null}
+  $('status').textContent='已停止';
+}
+async function play(i,hand){
+  stop();
+  ctx=ctx||new AudioContext();
+  await ctx.resume();
+  const pedal=$('ped').checked, key=+$('key').value;
+  const samples=hand?render([[0,key,hand,.8,.62]],pedal,3,1.9)[1]:
+    (cache[pedal]||(cache[pedal]=render(score,pedal)))[i];
+  const buf=ctx.createBuffer(1,samples.length,rate);
+  buf.copyToChannel(samples,0);
+  const gain=ctx.createGain();
+  gain.gain.value=hand ? .68:i===2?4:pedal&&i===1?10**(-1.2/20):1;
+  source=ctx.createBufferSource();source.buffer=buf;source.connect(gain);gain.connect(ctx.destination);
+  $('status').textContent=hand?'发声 '+label(pitch(key,hand)):'正在播放 '+['A','B','C'][i]+(pedal?' · 踩踏板':' · 无踏板');
+  source.onended=()=>{source=null;$('status').textContent='播放结束'};
+  source.start();
+}
+function update(){
+  const k=+$('key').value;
+  $('read').textContent='实体键 '+label(k)+'　·　第 '+(k-20)+' 键';
+  $('left').textContent='左手　'+label(pitch(k,'L'));
+  $('right').textContent='右手　'+label(pitch(k,'R'));
+}
+$('key').oninput=update; update();
+$('stop').onclick=stop;
+$('left').onclick=()=>play(1,'L');$('right').onclick=()=>play(1,'R');
+for(const b of document.querySelectorAll('[data-i]')) b.onclick=()=>play(+b.dataset.i);
+</script></html>
