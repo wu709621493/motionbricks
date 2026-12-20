@@ -43,6 +43,7 @@
 | 感知理论与生理功能 | [Project DUAL CYCLE｜勃起反应与规律月经能否共存？](research/perception-theory/PT-DC-01/README.md) |
 | 感知理论与生殖 | [Project GENESIS｜一次射精，我们究竟记录了什么？](research/perception-theory/PT-GENESIS-01/README.md) |
 | 感知理论与疼痛 | [痛经过去了，身体还会用同样的方式应对下一次吗？](research/perception-theory/PT-PDM-01/README.md) |
+| 感知理论与音乐 | [Project CROSSOVER｜越界钢琴与五个八度的共鸣](research/perception-theory/PT-CROSSOVER-01/README.md) |
 | 感知理论与自主查证 | [Natural Detective、OpenWantedCases 与 Lost Track](research/perception-theory/PT-ND-01/README.md) |
 | 感知理论与科研选题 | [從零到二｜科研的五個層次與「本部門承認負數」](research/perception-theory/PT-ZT-01/README.md) |
 | 感知理论与科研思维 | [纵云梯、引用时间税与 SVPL 科研思维画布](research/perception-theory/PT-CL-01/README.md) |
