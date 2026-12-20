@@ -1,9 +1,13 @@
 ---
 name: openirb
-description: 核查婚姻、婚外性、亲密关系与家庭调查的统计口径、研究伦理和公开宣传。用户要求OpenIRB审阅此类研究、问卷、出轨率或家庭影响主张时使用；分开经验事实、机制假设与日常关系伦理。
+description: 用 Mergible 核对 GitHub PR 检查、导航冲突与公开文案。核查婚姻、婚外性、亲密关系与家庭调查的统计口径、研究伦理和公开宣传。用户要求OpenIRB审阅此类研究、问卷、出轨率或家庭影响主张时使用；分开经验事实、机制假设与日常关系伦理。
 ---
 
-# OpenIRB：亲密关系与家庭研究扩展
+# OpenIRB
+
+处理 GitHub 文案 PR 时，读取 [Mergible](mergible/README.md)。仅在审阅亲密关系和家庭研究时使用以下扩展。
+
+## 亲密关系与家庭研究扩展
 
 读取 [references/relationship-family-ethics.md](references/relationship-family-ethics.md)，按其六节流程核查定义、抽样、时间窗、拒答编码、关系约定和参与者保护。将本模块作为科研伦理核查在社会行为研究中的扩展，不为个人亲密生活签发审批或道德许可。
 
