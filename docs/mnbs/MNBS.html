@@ -1,0 +1,70 @@
+<!doctype html><html lang=zh-Hans><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MNBS · 最小营养基集</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 5%;max-width:1060px;background:#f7f6ef;color:#153b39;font:16px/1.7 system-ui}small,b,a{color:#166961}h1{font-size:clamp(28px,5vw,48px);margin:10px 0}h2{font-size:20px}section{padding:18px 22px;border:1px solid #ccd9ce;background:white;border-radius:14px;margin:16px 0}header{background:#103e3b;color:white;border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-around}strong{display:block;color:#b9efca;font-size:31px}label{display:block;padding:7px 0;cursor:pointer}input{accent-color:#12665c;width:17px;height:17px;vertical-align:middle}button{background:#12665c;color:white;border:none;border-radius:8px;padding:10px 15px;cursor:pointer}article{padding:9px 0;border-bottom:1px solid #dee7df}a{display:inline-block;margin-right:12px}#note{color:#8f401e;font-weight:600}p{margin:9px 0}summary{cursor:pointer}code{overflow-wrap:anywhere}
+</style>
+<small>MNBS　/　研究原型 0.1　　•　　2026.12.21</small>
+<h1>最小营养基集</h1>
+<p>从人体要完成的功能往回追，哪些物质需要直接从饮食获得？</p>
+<header aria-live=polite><div>候选营养类别<strong id=n></strong></div><div>模型内最少直接输入<strong id=m></strong></div><div>编码基因数 ÷ 直接输入数<strong id=r></strong></div></header>
+<section><h2>01　改变可用的代谢路径</h2>
+默认模拟健康成人维持期，忽略储备变化，日照贡献极低。勾选即改变假设。各项为思考实验，不能用来制定饮食或补充剂方案。
+<form id=f>
+<label><input type=checkbox id=tr> 色氨酸有足够余量，可完全覆盖烟酸当量需求</label>
+<label><input type=checkbox id=uv> 皮肤合成已满足全部维生素 D 需求</label>
+<label><input type=checkbox id=pa> PAH 活性严重不足，酪氨酸需要外源供应</label>
+<label><input type=checkbox id=se> SECISBP2 缺陷，单靠膳食无法恢复目标硒蛋白功能</label>
+<label><input type=checkbox id=cr> 将必需性有争议的铬也列入需求</label>
+</form><button id=reset>恢复基线</button> <button id=save>导出当前 CSV</button>
+<p id=note></p><div id=paths></div></section>
+<section><h2>02　直接输入清单</h2><div id=list></div><p>各项按功能类别计数。维生素可有多种化学形式，一种盐也能同时贡献两种离子。硫由含硫氨基酸提供，钴随 B12 计入。水按需求单列。</p></section>
+<section><h2>03　如何算「最小」</h2>
+<p>固定其余输入，只让烟酸、维生素 D、酪氨酸三个直接输入自由进出。枚举全部 8 个子集，按允许的路径反复加入可生成的产物，直到集合不再变化。筛掉未满足全部目标的组合，保留项数最少者。</p>
+<p>目标始终包含酪氨酸和足够的硒蛋白功能。PAH 缺陷情景仍保留苯丙氨酸需求，实际还有摄入上限。硒蛋白功能采用二值近似，无解只表示本模型缺少足够路径。无解时下方清单仍展示其他需求。</p>
+<p>GENCODE v50 主染色体蛋白编码基因数 19,442。数量级差为 log₁₀(19,442 / k)，k 为模型直接输入项数。两种目录的条目数只反映规模，不衡量信息熵、基因依赖关系或可压缩性。</p>
+<details><summary>如果把描述都写成比特呢？</summary><p id=bits></p><p>两边都略去解码规则和元数据。营养表还借用了外部字典，未记录结构、立体化学、吸收率和时序。更换编码即可改变比值。</p></details>
+<p>未验证能量、总氮、纤维、剂量上下限、吸收、竞争、组织分布、时间及长期结局。下一步要用具体原料的贡献矩阵和代谢通量，在全部上下限内最小化原料种数。当前模型不能证明人体存在固定的最小配方。</p></section>
+<section><h2>04　核查依据</h2>
+<a href="https://www.gencodegenes.org/human/stats.html">GENCODE</a>
+<a href="https://www.genome.gov/genetics-glossary/Base-Pair">NHGRI 基因组</a>
+<a href="https://www.msdmanuals.com/professional/nutritional-disorders/nutrition-general-considerations/overview-of-nutrition">MSD 营养</a>
+<a href="https://medlineplus.gov/ency/article/002399.htm">维生素</a>
+<a href="https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/">胆碱</a>
+<a href="https://ods.od.nih.gov/factsheets/Chromium-Consumer/">铬</a>
+<a href="https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/">烟酸</a>
+<a href="https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/">维生素 D</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6331359/">PAH</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11301568/">硒蛋白</a></section>
+<script>
+const el=id=>document.getElementById(id),on=id=>el(id).checked
+let csv
+function run(){
+let groups={'必需氨基酸':'组氨酸 异亮氨酸 亮氨酸 赖氨酸 甲硫氨酸 苯丙氨酸 苏氨酸 色氨酸 缬氨酸','必需脂肪酸':'亚油酸 α-亚麻酸','维生素':'A D E K C B1 B2 B3 B5 B6 B7 B9 B12','常量矿物质':'钠 氯 钾 钙 磷 镁','微量元素':'铁 锌 铜 锰 碘 硒 钼'+(on('cr')?' 铬':''),'其他':'胆碱 水','条件必需氨基酸':'酪氨酸'}
+let all=Object.values(groups).join(' ').split(' '),opt=['B3','D','酪氨酸'],fixed=all.filter(x=>!opt.includes(x)),best=null,ok=null
+for(let i=0;i<8;i++){
+let inputs=fixed.concat(opt.filter((x,j)=>i&(1<<j))),s=new Set(inputs),len
+do{len=s.size
+if(on('tr')&&s.has('色氨酸'))s.add('B3')
+if(on('uv'))s.add('D')
+if(!on('pa')&&s.has('苯丙氨酸'))s.add('酪氨酸')
+if(!on('se')&&s.has('硒'))s.add('硒蛋白功能')
+}while(len!==s.size)
+if(all.every(x=>s.has(x))&&(!best||inputs.length<best.length)){best=inputs;ok=s.has('硒蛋白功能')}
+}
+let k=best.length
+el('n').textContent=all.length-1+Number(on('pa'))
+el('m').textContent=ok?k:'无解'
+el('r').textContent=ok?(19442/k).toFixed(1)+' 倍':'—'
+el('note').textContent=ok?'目录规模相差 '+Math.log10(19442/k).toFixed(3)+' 个数量级。':'硒摄入可满足，硒蛋白功能目标仍未满足。增加硒供应无法解除这个限制。'
+el('paths').innerHTML=['色氨酸 → 烟酸当量','皮肤合成 → 维生素 D','苯丙氨酸 → 酪氨酸'].map((v,i)=>'<article>'+v+'　<b>'+(best.includes(opt[i])?'需直接供给产物':'已由路径覆盖')+'</b></article>').join('')
+csv=[['类别','项目','来源','硒蛋白目标','色氨酸有余量','皮肤合成充足','PAH严重不足','SECISBP2缺陷','纳入铬']]
+el('list').innerHTML=Object.entries(groups).map(([g,v])=>{
+let a=v.split(' '),d=a.filter(x=>best.includes(x))
+for(let x of a)csv.push([g,x,d.includes(x)?'直接输入':'内源覆盖',ok?'满足':'未满足',...['tr','uv','pa','se','cr'].map(z=>Number(on(z)))])
+return d.length?'<article><b>'+g+' · '+d.length+'</b><br>'+d.join('　')+'</article>':''}).join('')
+el('bits').textContent=ok?'单倍体约 30 亿碱基对，按每位 2 bit 约 60 亿 bit。假设每项用 16 bit 字典编号及 32 bit 标准单位日需求量，表长 '+k*48+' bit，前者约为后者 '+(6e9/(48*k)).toExponential(2)+' 倍。这里只估算字段容量，未填入剂量。':'当前无可行清单。'
+}
+el('f').onchange=run
+el('reset').onclick=()=>{el('f').reset();run()}
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv.map(x=>x.join(',')).join('\r\n')],{type:'text/csv'}));a.download='MNBS.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+run()
+</script></html>
