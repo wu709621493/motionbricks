@@ -35,6 +35,7 @@
 
 | 主题 | 入口 |
 | --- | --- |
+| 感知理论与具身智能 | [Project KEYBODY｜從方向鍵到具身智能](research/perception-theory/PT-KEYBODY/README.md) |
 | 感知理论与文明传承 | [Project ONE SENTENCE｜天雷定心匣与七级石阶](research/perception-theory/PT-OS-01/README.md) |
 | 感知理论与时间判断 | [削足适履、妊娠时间直觉、性教育史与死咒](research/perception-theory/PT-FOUR-01/README.md)　[妊娠时间尺度追踪方案](research/perception-theory/PT-FOUR-01/gestation.md) |
 | 感知理论与生育决策 | [Project FIRST TIME｜知识的成熟时间与选择权的期限](research/perception-theory/PT-FT-01/README.md) |
