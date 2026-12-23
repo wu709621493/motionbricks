@@ -1,0 +1,122 @@
+[
+  {
+    "id": "A",
+    "kind": "value",
+    "shown": "4",
+    "op": ">=",
+    "cutoff": "4",
+    "claim": "yes",
+    "raw": "4.217",
+    "mode": "half_up",
+    "steps": "",
+    "interval": "[3.5,4.5)",
+    "chain": [
+      "4"
+    ],
+    "direct": "4",
+    "status": "SUPPORTED",
+    "display_pass": true,
+    "raw_pass": true,
+    "sensitive": true,
+    "path_matches": true,
+    "flip": false,
+    "direction": null,
+    "rounding_explains_conflict": false
+  },
+  {
+    "id": "B",
+    "kind": "value",
+    "shown": "4",
+    "op": ">=",
+    "cutoff": "4",
+    "claim": "yes",
+    "raw": "3.848",
+    "mode": "half_up",
+    "steps": "",
+    "interval": "[3.5,4.5)",
+    "chain": [
+      "4"
+    ],
+    "direct": "4",
+    "status": "CONTRADICTED",
+    "display_pass": true,
+    "raw_pass": false,
+    "sensitive": true,
+    "path_matches": true,
+    "flip": true,
+    "direction": "gain",
+    "rounding_explains_conflict": true
+  },
+  {
+    "id": "C",
+    "kind": "value",
+    "shown": "4",
+    "op": ">=",
+    "cutoff": "4",
+    "claim": "yes",
+    "raw": "3.716",
+    "mode": "half_up",
+    "steps": "",
+    "interval": "[3.5,4.5)",
+    "chain": [
+      "4"
+    ],
+    "direct": "4",
+    "status": "CONTRADICTED",
+    "display_pass": true,
+    "raw_pass": false,
+    "sensitive": true,
+    "path_matches": true,
+    "flip": true,
+    "direction": "gain",
+    "rounding_explains_conflict": true
+  },
+  {
+    "id": "D",
+    "kind": "value",
+    "shown": "4",
+    "op": ">=",
+    "cutoff": "4",
+    "claim": "yes",
+    "raw": "3.522",
+    "mode": "half_up",
+    "steps": "",
+    "interval": "[3.5,4.5)",
+    "chain": [
+      "4"
+    ],
+    "direct": "4",
+    "status": "CONTRADICTED",
+    "display_pass": true,
+    "raw_pass": false,
+    "sensitive": true,
+    "path_matches": true,
+    "flip": true,
+    "direction": "gain",
+    "rounding_explains_conflict": true
+  },
+  {
+    "id": "E",
+    "kind": "value",
+    "shown": "4",
+    "op": ">=",
+    "cutoff": "4",
+    "claim": "yes",
+    "raw": "4.032",
+    "mode": "half_up",
+    "steps": "",
+    "interval": "[3.5,4.5)",
+    "chain": [
+      "4"
+    ],
+    "direct": "4",
+    "status": "SUPPORTED",
+    "display_pass": true,
+    "raw_pass": true,
+    "sensitive": true,
+    "path_matches": true,
+    "flip": false,
+    "direction": null,
+    "rounding_explains_conflict": false
+  }
+]

@@ -1,0 +1,11 @@
+test_edge (test_rounding.Test.test_edge) ... ok
+test_examples (test_rounding.Test.test_examples) ... ok
+test_grid (test_rounding.Test.test_grid) ... ok
+test_invalid (test_rounding.Test.test_invalid) ... ok
+test_reverse (test_rounding.Test.test_reverse) ... ok
+test_summary (test_rounding.Test.test_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.976s
+
+OK

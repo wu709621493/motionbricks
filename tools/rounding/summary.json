@@ -1,0 +1,11 @@
+{
+  "n": 5,
+  "missing_raw": 0,
+  "incompatible_path": 0,
+  "paired": 5,
+  "gain": 3,
+  "loss": 0,
+  "net_percentage_points": 60.0,
+  "contradicted_claims": 3,
+  "explained_conflicts": 3
+}
