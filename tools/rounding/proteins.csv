@@ -1,0 +1,6 @@
+id,kind,shown,op,cutoff,claim,raw,mode,steps
+A,value,4,>=,4,yes,4.217,half_up,
+B,value,4,>=,4,yes,3.848,half_up,
+C,value,4,>=,4,yes,3.716,half_up,
+D,value,4,>=,4,yes,3.522,half_up,
+E,value,4,>=,4,yes,4.032,half_up,
