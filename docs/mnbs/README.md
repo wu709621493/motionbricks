@@ -12,6 +12,8 @@ Minimum Nutritional Basis Set · 研究原型 0.1 · 2026-12-21
 
 [研究专题 H1–H9｜人類生殖功能的營養門檻、勞動機械化與生物節律](./reproductive-energy-h1-h9.zh-Hant.md)（繁體中文）讨论生殖功能恢复的迟滞假说、洗衣机械化的能量差额与月相研究。
 
+[研究专题 MNBS-DA H1–H15｜唇顎裂、營養供應與胚胎發育不同步](./developmental-asynchrony-h1-h15.zh-Hant.md)（繁體中文）讨论如何区分未接触与融合失败，并列出端粒、细胞谱系和动态影像的证据边界。
+
 ## 从硒开始
 
 假设膳食已经提供了硒，为什么人体仍可能缺乏硒蛋白？[欧洲甲状腺协会 2024 年指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC11301568/)记载，SECISBP2 缺陷患者补硒后，血浆硒浓度可以恢复，循环硒蛋白缺乏和 T4 向 T3 转换障碍却仍然存在。
